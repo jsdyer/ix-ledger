@@ -1,7 +1,7 @@
 {
   "id": "ix-ledger",
   "title": "IX Ledger",
-  "description": "Compare Canadian internet exchanges across dated snapshots and find which networks appeared, left or changed their listed connections.",
+  "description": "Pick a Canadian internet exchange and two dates. Follow the bands to see which networks appeared, disappeared or changed their listed connections.",
   "category": "liminal-tools",
   "tags": [
     "peering",

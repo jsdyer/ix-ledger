@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build a browser tool using Python's standard library; no network required."""
+from datetime import date
 from html import escape
 import json
 from pathlib import Path
@@ -58,6 +59,11 @@ def build(root=ROOT):
             if placeholder not in page:
                 raise ValueError(f"Missing template placeholder: {placeholder}")
             page = page.replace(placeholder, escape(tool[key], quote=True))
+        status = json.loads((stage / "data/status.json").read_text(encoding="utf-8"))
+        for key in ("retrieved", "end"):
+            day = date.fromisoformat(status[key])
+            page = page.replace("{{" + key.upper() + "}}", day.isoformat())
+            page = page.replace("{{" + key.upper() + "_LABEL}}", f"{day:%B} {day.day}, {day.year}")
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")

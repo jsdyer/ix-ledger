@@ -5,8 +5,12 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Compare the two editions, then choose Appeared to inspect the individual networks behind the change.
+VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone.
 <!-- /coolcode:guide -->
+
+The diagram counts each ASN once per snapshot. Shared bands span both dates. Short bands show listings seen on just one date. The four group totals always describe the whole exchange. Name and second-exchange filters narrow the table and its CSV only. The smaller bars compare reported interface speeds on one scale across the visible rows. Missing rates remain labelled.
+
+Last updated gives the UTC retrieval date of the latest data refresh. The adjacent snapshot date is the latest archived observation available here. Neither date claims that every listing changed that day.
 
 The launch has seven archive editions between 2018 and 2026. The November 18 edition has 28 Canadian exchanges and 931 distinct ASN/exchange pairs. Dates between the stored editions have no observation here. An exchange missing entirely from one edition receives an unknown baseline. A recorded exchange with zero listed networks can legitimately have zero members.
 

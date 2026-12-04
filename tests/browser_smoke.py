@@ -1,4 +1,4 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+"""Exercise IX Ledger at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -32,11 +32,26 @@ def main():
                 page.wait_for_function("document.querySelector('#title').textContent.includes('VANIX')")
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
-                assert page.locator('#stats strong').first.inner_text() == '79'
+                assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']
+                assert page.locator('#flow path').count()==4
+                changed=page.locator('#groups [data-kind=changed]')
+                changed.focus()
+                page.keyboard.press('Enter')
+                assert changed.get_attribute('aria-pressed')=='true'
+                assert page.locator('#records tbody tr').count()==int(changed.locator('b').inner_text())
+                assert page.locator('.speed .fill').count()>0
+                page.reload()
+                page.wait_for_selector('#records tbody tr')
+                assert changed.get_attribute('aria-pressed')=='true'
+                changed.click()
+                assert page.input_value('#change')=='all'
+                page.locator('#flow path[data-kind=added]').dispatch_event('click')
+                assert page.input_value('#change')=='added'
                 page.select_option('#change','added')
                 assert page.locator('#records tbody tr').count() > 0
                 page.fill('#query','unmatched-string')
                 assert page.locator('#records tbody tr').count() == 0
+                assert page.is_disabled('#export')
                 page.fill('#query','')
                 with page.expect_download() as out:
                     page.click('#export')
@@ -45,6 +60,16 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.set_viewport_size({"width":320,"height":800})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                assert page.evaluate("document.querySelector('.scroll').scrollWidth<=document.querySelector('.scroll').clientWidth")
+                page.select_option('#to','2018-11-01')
+                assert page.is_hidden('#flow')
+                page.select_option('#exchange',label='CANIX Charlottetown')
+                assert page.is_hidden('#groups')
+                assert page.is_disabled('#change')
+                page.click('#range')
+                assert page.locator('#stats strong').last.inner_text()!='No record'
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

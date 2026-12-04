@@ -1,7 +1,69 @@
-<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>Canadian Internet Exchange Network Comparison · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Canadian Internet Exchange Network Comparison · CoolCode</title>
+<link rel="stylesheet" href="./style.css?v=flow1">
+<script type="module" src="./app.mjs?v=flow1"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
-</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to results</a><header><nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav><div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p></div></header><main id="main"><p class="meta" id="stamp" role="status">Opening the published records…</p><noscript>This application uses JavaScript. The source guide above links the public records.</noscript>
-<div class="filters"><label>Internet exchange<select id="exchange"></select></label><label>Earlier snapshot<select id="from"></select></label><label>Later snapshot<select id="to"></select></label></div><h2 id="title"></h2><p id="coverage"></p><div class="statgrid" id="stats"></div><section class="panel"><h2>Membership across snapshots</h2><div id="timeline" class="bars"></div></section>
-<section class="panel"><h2>Network changes</h2><div class="filters"><label>Show<select id="change"><option value="all">All recorded networks</option><option value="added">Appeared</option><option value="removed">Disappeared</option><option value="changed">Listed connection changed</option><option value="same">Same listed connection</option></select></label><label>Absent from this other exchange on the later date<select id="outside"></select></label><label>Network name or ASN<input type="search" id="query" placeholder="Try AS852"></label></div><p id="matches" aria-live="polite"></p><div class="scroll"><table id="records"></table></div><p><button type="button" id="export">Download this comparison (.csv)</button></p></section>
-<section class="panel"><h2>How to read an exchange record</h2><p>Each member is a distinct ASN with a listed operational interface at the exchange. Speeds sum the positive interface rates in PeeringDB. Shared connections and unreported speeds limit what the sum can establish. Traffic volume and bilateral peering agreements require other measurements.</p><p>Appeared and disappeared describe the difference between the selected source dates. If an exchange is absent in one edition, its comparison has an unknown baseline.</p><p id="sources"></p></section><p class="fine" id="archive-credit"></p></main><footer><p><a href="https://coolcode.ca/report/?tool=ix-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to results</a>
+<header>
+<nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav>
+<div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
+<p class="updated" data-coolcode-data-date>Last updated <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
+</div>
+</header>
+<main id="main">
+<p class="meta" id="stamp" role="status">Opening the published records…</p>
+<noscript>This application uses JavaScript. The source guide above links the public records.</noscript>
+<div class="filters dates">
+<label>Internet exchange<select id="exchange"></select></label>
+<label>Earlier snapshot<select id="from"></select></label>
+<label>Later snapshot<select id="to"></select></label>
+</div>
+<section class="panel comparison" aria-labelledby="title">
+<h2 id="title" tabindex="-1"></h2>
+<p id="coverage" aria-live="polite"></p>
+<button type="button" hidden id="range"></button>
+<div class="ends" id="stats"></div>
+<div id="flow"></div>
+<p id="hint">Thicker bands mean more networks. Select a group to filter the list below, or select it again to clear.</p>
+<div class="groups" id="groups" role="group" aria-label="Filter networks by change">
+<button type="button" data-kind="changed" aria-controls="records">Connection changed <b></b></button>
+<button type="button" data-kind="same" aria-controls="records">Same connection <b></b></button>
+<button type="button" data-kind="removed" aria-controls="records">Disappeared <b></b></button>
+<button type="button" data-kind="added" aria-controls="records">Appeared <b></b></button>
+</div>
+<div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
+</section>
+<section class="panel">
+<h2 id="networks" tabindex="-1">Network changes</h2>
+<div class="filters">
+<label>Show<select id="change">
+<option value="all">All recorded networks</option>
+<option value="added">Appeared</option>
+<option value="removed">Disappeared</option>
+<option value="changed">Listed connection changed</option>
+<option value="same">Same listed connection</option>
+</select></label>
+<label>Absent from this other exchange on the later date<select id="outside"></select></label>
+<label>Network name or ASN<input type="search" id="query" placeholder="Try AS852"></label>
+</div>
+<p id="matches" aria-live="polite"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Matching networks and listed interfaces"><table role="table" id="records"></table></div>
+<p><button type="button" id="export">Download this comparison (.csv)</button></p>
+</section>
+<section class="panel"><h2>Membership across snapshots</h2><div id="timeline" class="bars"></div></section>
+<section class="panel"><h2>How to read an exchange record</h2>
+<p>Internet exchanges let independent networks exchange traffic. PeeringDB identifies each network by its autonomous system number (ASN). An organization can have several ASNs.</p>
+<p>The bands count ASNs with listed operational interfaces. A band reaching both dates means the ASN appears in both snapshots. A short band appears at just one end. A listing could have changed several times between dates.</p>
+<p>A connection counts as changed when the number of listed interfaces, their total reported speed or the number of missing rates differs. A name change alone keeps the ASN in the same connection group. The directory cannot tell us how much traffic flowed or which networks exchanged traffic with one another.</p>
+<p id="sources"></p>
+</section><p class="fine" id="archive-credit"></p>
+</main><footer><p><a href="https://coolcode.ca/report/?tool=ix-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>
