@@ -1,6 +1,6 @@
 import {get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=flow1';
+import {drawComparison,networkFields} from './visual.mjs?v=flow2';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};

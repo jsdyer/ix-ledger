@@ -45,7 +45,8 @@ export function drawComparison(a,b,from,to,rows,selected,names){
   summary='Both dates are the same. Pick a different snapshot to compare changes.';
  }else{
   const net=flow.net===0?'No net change':fmt(Math.abs(flow.net))+(flow.net>0?' more':' fewer')+(Math.abs(flow.net)===1?' network':' networks')+' in the later list';
-  summary=net+'. Of the '+fmt(flow.shared)+' listed on both dates, '+fmt(flow.counts.changed)+' changed their reported interfaces or speeds.';
+  summary=net+'. '+plural(flow.shared,'network')+' appeared on both dates. ';
+  summary+=flow.counts.changed?plural(flow.counts.changed,'shared listing')+' changed in interface count or reported speed.':'No shared listing changed in interface count or reported speed.';
  }
  get('coverage').textContent=summary;
  const show=!!flow&&from!==to&&rows.length>0;

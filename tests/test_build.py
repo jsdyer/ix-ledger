@@ -32,7 +32,7 @@ class BuildTests(unittest.TestCase):
         self.assertNotIn('{{', page)
         self.assertIn('href="./style.css?v=flow1"', page)
         status=json.loads((self.root/'web/data/status.json').read_text())
-        self.assertIn('data-coolcode-data-date',page)
+        self.assertIn('data-coolcode-data-date>Data retrieved',page)
         for field in ('retrieved','end'):
             self.assertIn('datetime="'+status[field]+'"',page)
         self.assertFalse((self.root / "dist/private.txt").exists())
