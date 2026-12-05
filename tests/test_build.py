@@ -28,9 +28,11 @@ class BuildTests(unittest.TestCase):
         build(self.root)
         page = (self.root / "dist/index.html").read_text()
         self.assertIn('&lt;img', page)
-        self.assertNotIn('<img', page)
+        self.assertNotIn('<img src=x', page)
+        self.assertIn('href="./exchange.svg"', page)
+        self.assertTrue((self.root / 'dist/exchange.svg').is_file())
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css?v=flow1"', page)
+        self.assertIn('href="./style.css?v=exchange"', page)
         status=json.loads((self.root/'web/data/status.json').read_text())
         self.assertIn('data-coolcode-data-date>Data retrieved',page)
         for field in ('retrieved','end'):

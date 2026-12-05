@@ -1,13 +1,41 @@
-import {get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs';
+import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=flow2';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
+// Rank distinct member ASNs in the later edition. Preserve keyboard focus
+// when the active exchange changes without replacing the ranking.
+function rankExchanges(date, selected) {
+ const list=get('leaders');
+ if(list.dataset.date!==date){
+  const top=[...editions.get(date).values()].sort((a,b)=>
+   b.members.length-a.members.length || a.name.localeCompare(b.name)).slice(0,4);
+  get('rank-date').textContent=date+' · Select an exchange to compare';
+  list.replaceChildren(...top.map(exchange=>{
+   const button=node('button'),bar=node('span',null,'meter');
+   button.type='button';
+   button.dataset.exchange=exchange.id;
+   bar.style.setProperty('--share',100*exchange.members.length/Math.max(1,top[0].members.length)+'%');
+   button.append(node('span',exchange.name),bar,node('strong',fmt(exchange.members.length)));
+   button.setAttribute('aria-label',exchange.name+', '+exchange.members.length+' listed networks');
+   button.onclick=()=>{
+    get('exchange').value=exchange.id;
+    render('exchange');
+    get('title').focus();
+   };
+   return button;
+  }));
+  list.dataset.date=date;
+  list.closest('section').hidden=!top.length;
+ }
+ for(const button of list.children)button.setAttribute('aria-pressed',Number(button.dataset.exchange)===selected);
+}
 function render(cause){
  let from=get('from').value,to=get('to').value;
  if(from>to){if(cause==='from')get('to').value=from;else get('from').value=to;from=get('from').value;to=get('to').value}
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
+ rankExchanges(to,key);
  const previous=get('outside').options.length?get('outside').value:initial.get('outside');
  options('outside',[['','No exchange filter'],...[...editions.get(to).values()].filter(x=>x.id!==key).map(x=>[x.id,x.name])],previous);
  // Without a later exchange listing the cross-exchange filter has no meaning.
@@ -28,6 +56,7 @@ function render(cause){
  range.onclick=()=>{get('from').value=first;get('to').value=last;render('range');get('title').focus()};
  barlist('timeline',available.map(d=>[d,editions.get(d).get(key).members.length]));
  visible=usable(rows,get('change').value,get('query').value,other);
+ get('reset').hidden=get('change').value==='all'&&!other&&!get('query').value;
  get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+other.name+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
  table('records',['Network','Change',from,to],networkFields(visible,from,to,names,a,b));
  get('records').parentElement.scrollTop=0;
@@ -52,5 +81,11 @@ async function start(){const state=await data('status');dates=state.dates;
   };
  }
  for(const id of ids)get(id).addEventListener(id==='query'?'input':'change',()=>render(id));
+ get('reset').onclick=()=>{
+  get('query').value=get('outside').value='';
+  get('change').value='all';
+  render('reset');
+  get('networks').focus();
+ };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
 }start().catch(failure);

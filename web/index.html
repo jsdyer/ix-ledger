@@ -4,9 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}">
-<title>Canadian Internet Exchange Network Comparison · CoolCode</title>
-<link rel="stylesheet" href="./style.css?v=flow1">
-<script type="module" src="./app.mjs?v=flow2"></script>
+<title>Canadian Internet Exchange Membership History | IX Ledger</title>
+<meta property="og:title" content="IX Ledger · Canadian Internet Exchange Membership History">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta property="og:url" content="https://coolcode.ca/ix-ledger/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17183c">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
+<link rel="stylesheet" href="./style.css?v=exchange">
+<script type="module" src="./app.mjs?v=exchange"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -14,9 +20,14 @@
 <a class="skip" href="#main">Skip to results</a>
 <header>
 <nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav>
-<div class="hero"><h1>{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
+<div class="hero"><div class="intro"><h1 class="signature"><img width="64" height="64" src="./exchange.svg" alt="">{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
 <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
 </div>
+<section class="leaders" hidden aria-labelledby="ranking">
+<h2 id="ranking">Exchanges with the most networks</h2>
+<p id="rank-date"></p>
+<div id="leaders"></div>
+</section></div>
 </header>
 <main id="main">
 <p class="meta" id="stamp" role="status">Opening the published records…</p>
@@ -54,6 +65,7 @@
 <label>Absent from this other exchange on the later date<select id="outside"></select></label>
 <label>Network name or ASN<input type="search" id="query" placeholder="Try AS852"></label>
 </div>
+<button id="reset" type="button" hidden>Clear network filters</button>
 <p id="matches" aria-live="polite"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="Matching networks and listed interfaces"><table role="table" id="records"></table></div>
 <p><button type="button" id="export" disabled>Download this comparison (.csv)</button></p>

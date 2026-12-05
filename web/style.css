@@ -79,3 +79,31 @@ footer{max-width:76rem;margin:auto;padding:0 clamp(1rem,4vw,3.5rem)}
 #flow path{stroke:none}
 #flow path.selected{stroke:#122529;stroke-width:2px}
 @media(max-width:380px){.filters.dates{grid-template-columns:1fr 1fr}.dates select{font-size:.88rem}}
+
+/* A compact directory beside the comparison, coloured like the exchange ports. */
+:root{--ink:#17183c;--accent:#413ca0;--mute:#555971;--line:#c7c9dc;--paper:#fff;color:var(--ink);background:#f2f3fa}
+header{background:linear-gradient(112deg,#13132f,#252553);border-bottom:4px solid #6bf1cf}
+nav{border-color:#515279;font-size:.9rem}
+nav a,.hero .updated{color:#d7dcf7}
+.hero{display:grid;grid-template-columns:1.5fr minmax(18rem,1fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;padding-block:1.6rem}
+.signature{display:flex;align-items:center;gap:.85rem}
+.signature img{border:1px solid #616190;border-radius:15px}
+.hero .updated{font-size:.8rem}
+.leaders{padding:.9rem 1.1rem;background:#141431;border:1px solid #515279;border-radius:.8rem}
+.leaders h2{margin:0;color:#fff;font-size:1.05rem}
+.leaders p{margin:.15rem 0 .45rem;font-size:.86rem;color:#c4c6df}
+.leaders button{display:grid;grid-template-columns: minmax(5.5rem,1.1fr) 1fr 3ch;gap:.65rem;align-items:center;width:100%;text-align:left;background:none;border:0;min-height:44px;padding:.25rem;font-size:.9rem;overflow-wrap:anywhere}
+.leaders button:hover,.leaders button:focus-visible{background:#333363}
+.leaders button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.25em;--bar:#ffab73}
+.leaders strong{text-align:right;font-variant-numeric:tabular-nums}
+.meter{height:.52rem;background:linear-gradient(to right,var(--bar,#6bf1cf) var(--share),#38375a var(--share));border-radius:1rem}
+.panel,.filters :is(input,select),button{border-radius:.55rem}
+.comparison{border-top:4px solid var(--accent)}
+th{background:#e8e9f8}
+#reset{background:white;color:var(--accent)}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;gap:1rem;padding-block:1.1rem}
+ .signature img{width:48px;height:48px}
+ .leaders{padding:.7rem .85rem}
+ .hero .updated{font-size:.78rem}
+}

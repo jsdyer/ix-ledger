@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -52,7 +53,10 @@ def main():
                 page.fill('#query','unmatched-string')
                 assert page.locator('#records tbody tr').count() == 0
                 assert page.is_disabled('#export')
-                page.fill('#query','')
+                page.click('#reset')
+                assert not page.input_value('#query')
+                assert page.input_value('#change')=='all'
+                assert page.is_hidden('#reset')
                 with page.expect_download() as out:
                     page.click('#export')
                 assert out.value.suggested_filename.endswith('.csv')
@@ -65,6 +69,14 @@ def main():
                 assert page.evaluate("document.querySelector('.scroll').scrollWidth<=document.querySelector('.scroll').clientWidth")
                 page.select_option('#to','2018-11-01')
                 assert page.is_hidden('#flow')
+                assert '2018-11-01' in page.inner_text('#rank-date')
+                leaders = page.locator('#leaders button')
+                assert leaders.count() == 4
+                totals = [int(t.replace(',', '')) for t in page.locator('#leaders strong').all_inner_texts()]
+                assert totals == sorted(totals, reverse=True)
+                leaders.first.click()
+                assert page.input_value('#exchange') == leaders.first.get_attribute('data-exchange')
+                assert leaders.first.get_attribute('aria-pressed') == 'true'
                 page.select_option('#exchange',label='CANIX Charlottetown')
                 assert page.is_hidden('#groups')
                 assert page.is_disabled('#change')
