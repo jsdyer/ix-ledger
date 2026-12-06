@@ -127,3 +127,8 @@
 #exchange-note{margin-top:-.5rem}
 .hero .leaders button{grid-template-columns:minmax(0,2fr) minmax(2rem,1fr) 3ch;overflow-wrap:anywhere}
 @media(min-width:760px){.filters.dates{grid-template-columns:minmax(0,2.4fr) repeat(2,minmax(10rem,1fr))}}
+
+.region-note{margin:.65rem 0 1rem;border-left:3px solid #38917f;padding:.35rem .85rem;background:#fff;color:var(--ink)}
+.region-note summary{color:var(--accent);padding:.3rem 0}
+.region-note p,.region-note ul{max-width:85ch}
+.region-note li+li{margin-top:.55rem}

@@ -1,4 +1,5 @@
-import {networkView} from './network.mjs?v=places';
+import {networkView} from './network.mjs?v=regions';
+import {regionNote} from './region-note.mjs';
 import {label,shortName} from './exchange-names.mjs';
 import {exchangePicker} from './exchange-picker.mjs';
 import {pricing,hasSchedule} from './pricing.mjs?v=fees2';
@@ -106,6 +107,7 @@ async function start(){
   document.title='Canadian network map by company or ASN | IX Ledger';
   return networkView(editions);
  }
+ get('exchange-map').after(regionNote(editions,false));
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
  const choices=[...all.values()].sort((a,b)=>a.name.localeCompare(b.name));
  const latest=editions.get(dates.at(-1));

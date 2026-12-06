@@ -1,5 +1,6 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
 import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=fees2';
+import {regionNote} from './region-note.mjs';
 import {cityPlot} from './city-plot.mjs';
 import {label as exchangeLabel} from './exchange-names.mjs';
 import {cities} from './network-map.mjs';
@@ -184,6 +185,7 @@ export function networkView(editions){
   initialized=true;
   panel.classList.add('panel');panel.setAttribute('aria-labelledby','net-title');
   panel.innerHTML=layout;panel.hidden=false;
+  get('net-map').after(regionNote(editions,true));
   const dates=[...editions.keys()],entries=directory(editions);
   const search=get('net-search'),from=get('net-from'),to=get('net-to');
   search.value=initial.get('network')??'Akamai';

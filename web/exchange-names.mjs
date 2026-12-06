@@ -21,6 +21,7 @@ const descriptions=new Map(Object.entries({
 const provinces=new Map(Object.entries({
  Vancouver:'BC',Calgary:'AB',Edmonton:'AB',Saskatoon:'SK',Regina:'SK',Winnipeg:'MB',
  Waterloo:'ON',Toronto:'ON',Bradford:'ON',Ottawa:'ON',Beauharnois:'QC',Montreal:'QC',
+ "St. John's":'NL','St. John’s':'NL',Whitehorse:'YT',Yellowknife:'NT',Iqaluit:'NU',
  'Quebec City':'QC','Saint John':'NB',Moncton:'NB',Charlottetown:'PE',Halifax:'NS',
 }));
 export function place(ix){
@@ -39,4 +40,24 @@ export function longName(ix){
 }
 export function label(ix){
  return shortName(ix)+(longName(ix)?' — '+longName(ix):'');
+}
+
+const regions=new Map(Object.entries({
+ BC:'British Columbia',AB:'Alberta',SK:'Saskatchewan',MB:'Manitoba',ON:'Ontario',QC:'Quebec',
+ NB:'New Brunswick',NS:'Nova Scotia',PE:'Prince Edward Island',NL:'Newfoundland and Labrador',
+ YT:'Yukon',NT:'the Northwest Territories',NU:'Nunavut',
+}));
+
+// Count the whole archive independently of the current network and two dates.
+// Unrecognized cities make a claim of geographic absence unsafe.
+export function regionalCoverage(editions){
+ const seen=new Set(),unknown=new Set(),ids=new Set();
+ for(const records of editions.values())for(const ix of records.values()){
+  ids.add(ix.id);
+  const city=cityName(ix.city),code=provinces.get(city);
+  if(code)seen.add(code);else unknown.add(city);
+  if(city==='Ottawa'&&/Gatineau/i.test(ix.city))seen.add('QC');
+ }
+ const missing=[...regions].filter(([code])=>!seen.has(code)).map(([,name])=>name);
+ return {count:ids.size,covered:seen.size,total:regions.size,missing,unknown:[...unknown]};
 }

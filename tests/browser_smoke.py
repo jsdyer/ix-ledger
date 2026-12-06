@@ -218,6 +218,11 @@ def main():
                 assert not page.locator('#exchange-map').evaluate('e=>e.open')
                 page.goto(base+'#exchange-map')
                 page.wait_for_selector('#exchange-plot svg')
+                page.click('.region-note summary')
+                assert 'Saint John is in New Brunswick' in page.inner_text('.region-note')
+                assert 'Dempster Fibre Line' in page.inner_text('.region-note')
+                assert page.locator('.region-note li a').count()==3
+                page.click('.region-note summary')
                 assert 'FVIXP · Montreal, QC — Free Virtual Internet Exchange' in page.inner_text('#exchange')
                 page.click('#exchange-plot button[data-city="Montreal"]')
                 assert 'mapCity=Montreal' in page.url
@@ -235,6 +240,10 @@ def main():
                 page.goto(base+'?network=Akamai'+span+'#network')
                 page.wait_for_selector('#net-map')
                 assert page.is_hidden('#exchange-view')
+                page.click('#network .region-note summary')
+                assert 'only shows matching listings' in page.inner_text('#network .region-note')
+                assert page.locator('#network .region-note a[href="./#exchange-map"]').count()==1
+                page.click('#network .region-note summary')
                 assert page.locator('#net-asns input:checked').count()==2
                 assert '800 Gbps' in page.inner_text('#net-stats')
                 assert '90 Gbps' in page.inner_text('#net-stats')
