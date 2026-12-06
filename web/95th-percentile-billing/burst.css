@@ -34,3 +34,27 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{padding:.45rem .2rem;text-align:right;border-bottom:1px solid #c6c8d7}
 th:first-child,caption{text-align:left}
 @media(max-width:420px){table{font-size:.8rem}select{display:block;margin:.4rem 0}.plot div{height:7.5rem}}
+.intro{font-size:1.15rem;max-width:64ch}
+[hidden]{display:none!important}
+.mini{height:9rem;display:grid;grid-template-columns:repeat(2,minmax(2.6rem,1fr)) repeat(18,1fr);gap:clamp(1px,.5vw,5px);align-items:end;padding:2.5rem .55rem .7rem;background:#131a36;color:white;border-radius:.6rem}
+.mini span{background:#75cdbb;height:10%;font:bold .95rem system-ui;text-align:center;line-height:0;text-indent:0;position:relative;padding:0;white-space:nowrap}
+.mini span.spike{height:100%;background:#ffbe67}
+.mini span:first-child{background:repeating-linear-gradient(135deg,#827f96 0 4px,#454763 4px 8px)}
+.mini span:nth-child(2){outline:2px solid white;outline-offset:2px}
+.mini span:nth-child(-n+2){display:flex;justify-content:center;align-items:flex-start}
+.mini span b{transform:translateY(-1.1rem)}
+.legend{display:flex;gap:.6rem 1.5rem;flex-wrap:wrap;font-size:.93rem;margin-top:.5rem}
+.legend span:nth-child(2){font-weight:800}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.pair button{padding:.85rem .45rem;line-height:1.35}
+.pair strong,.pair span{display:block}
+.pair strong{font-size:clamp(1rem,3vw,1.55rem);margin:.4rem 0}
+.pair span,.hint{font-size:.94rem;font-weight:400}
+.pair button[aria-pressed=true]::before{content:'✓ '}
+.result{border:0;border-bottom:1px solid #737c98;padding:0 0 1rem;margin-bottom:1rem}
+.key{display:grid;grid-template-columns:4fr 5fr;gap:0}
+.key span:first-child{width:auto;text-align:center}
+.key span:last-child{padding-left:4%;font-weight:bold;color:#a1f4dd}
+.plot div:nth-child(-n+4) i{background-image:repeating-linear-gradient(135deg,#131a3688 0 4px,transparent 4px 8px)}
+#demo,#twenty{scroll-margin-top:1rem}
+@media(max-width:390px){.pair button{font-size:.88rem}.pair span{font-size:.82rem}.result strong{font-size:1.45rem}}

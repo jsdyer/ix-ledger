@@ -345,14 +345,24 @@ def bursts(page,base):
         page.set_viewport_size(dict(width=width,height=940))
         page.goto(base+'95th-percentile-billing/')
         page.wait_for_selector('#more')
+        assert page.locator('#mini span').count()==20
+        page.click('[data-spikes="2"]')
+        assert 'second survives' in page.inner_text('#lesson')
+        page.click('[data-spikes="1"]')
+        assert '0.6 Gbps' in page.inner_text('#lesson')
         assert page.inner_text('#p95')=='0.6 Gbps'
+        assert '$1,250' in page.inner_text('#compare')
+        page.click('#pair [data-n="433"]')
+        assert '$2,250' in page.inner_text('#compare')
+        assert 'above' in page.inner_text('#why')
+        page.click('#pair [data-n="432"]')
         page.click('#more')
-        assert page.inner_text('#price')=='$1,750'
+        assert page.inner_text('#price')=='$1,750 CAD'
         page.select_option('#plan','2')
-        assert page.inner_text('#price')=='$15,000'
+        assert page.inner_text('#price')=='$15,000 CAD'
         page.goto(page.locator('#share').evaluate('e=>e.href'))
         page.click('#less')
-        assert page.inner_text('#price')=='$9,000'
+        assert page.inner_text('#price')=='$9,000 CAD'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         page.locator('#listings a[href*="priceAsn"]').first.click()
         page.locator('#pricing a[href*="95th-percentile"]').first.click()

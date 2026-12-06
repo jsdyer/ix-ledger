@@ -6,7 +6,7 @@ Choose an exchange and a pair of dated PeeringDB snapshots. See unique member AS
 
 <!-- coolcode:guide -->
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
-Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
+Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
 <!-- /coolcode:guide -->
 
 ## Follow a network across Canada
@@ -27,7 +27,7 @@ On 6 December 2026 we checked ARIN registrations for [New Glasgow](https://rdap.
 
 ## Burstable service
 
-[Try the 95th percentile calculator](https://coolcode.ca/ix-ledger/95th-percentile-billing/). The offline build joins the latest Toronto listings to a count of single interfaces at 10 or 100 Gbps. These illustrate speeds only. The example uses two fictional traffic levels in one direction and nearest rank over 8,640 complete intervals. No member traffic is inferred. Example links contain just a plan index and busy reading count.
+[Try the 95th percentile calculator](https://coolcode.ca/ix-ledger/95th-percentile-billing/). The offline build joins the latest Toronto listings to a count of single interfaces at 10 or 100 Gbps. These illustrate speeds only. The example uses two fictional traffic levels in one direction and nearest rank over 8,640 complete intervals. No member traffic is inferred. The two examples display annual rates side by side. The first-year illustration adds installation and assumes that rate all year. Example links contain just a plan index and busy reading count.
 
 Review the [TorIX fee table](https://www.torix.ca/pricing/) and its linked service guide (especially pages 8 and 11–12) together when rates change. The weekly schedule fingerprint checks the price text and PDF link. Review the PDF contents and actual measurement terms manually. Update web/data/pricing.json, scripts/bursts.py, the standalone copy and examples, then run the regular tests. An unverified price page or expired year shows a warning. Existing full-rate subtotals remain unchanged.
 
