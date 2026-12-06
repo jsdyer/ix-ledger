@@ -1,9 +1,14 @@
-"""Reduce a dated CAIDA PeeringDB archive to the reported Canadian exchange presence."""
+"""Refresh Canadian exchange listings and the separate TorIX traffic history."""
 import argparse
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
+
+if __package__:
+    from . import torix
+else:
+    import torix
 
 DATA = Path(__file__).resolve().parents[1] / "web/data"
 BASE = "https://data.caida.org/datasets/peeringdb-v2"
@@ -43,8 +48,16 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--date", type=date.fromisoformat)
     p.add_argument("--file", type=Path)
+    p.add_argument("--torix-only", action="store_true", help="Check only the TorIX traffic table")
     args = p.parse_args()
     now = datetime.now(timezone.utc).date()
+    if args.torix_only and (args.date or args.file):
+        p.error("--torix-only cannot be combined with --date or --file")
+    DATA.mkdir(parents=True, exist_ok=True)
+    if args.torix_only or not (args.date or args.file):
+        checked = torix.refresh(DATA / "torix.json", now)
+        if args.torix_only:
+            return 0 if checked else 1
     day = args.date or now - timedelta(days=2)
     if args.file:
         dump = json.loads(args.file.read_bytes())
@@ -52,7 +65,6 @@ def main():
         with urlopen(Request(edition_url(day), headers={"User-Agent": "CoolCode exchange ledger"}), timeout=150) as r:
             dump = json.load(r)
     exchanges = reduce_edition(dump)
-    DATA.mkdir(parents=True, exist_ok=True)
     compact(DATA / (str(day) + ".json"), exchanges)
     dates = sorted(q.stem for q in DATA.glob("????-??-??.json"))
     last = json.loads((DATA / (dates[-1]+".json")).read_text())
@@ -60,4 +72,4 @@ def main():
                                     "exchanges": len(last),"memberships": sum(len(x["members"]) for x in last)})
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

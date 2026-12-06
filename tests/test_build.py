@@ -32,7 +32,7 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./exchange.svg"', page)
         self.assertTrue((self.root / 'dist/exchange.svg').is_file())
         self.assertNotIn('{{', page)
-        self.assertIn('href="./style.css?v=exchange"', page)
+        self.assertIn('href="./style.css?v=traffic1"', page)
         status=json.loads((self.root/'web/data/status.json').read_text())
         self.assertIn('data-coolcode-data-date>Data retrieved',page)
         for field in ('retrieved','end'):

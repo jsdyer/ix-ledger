@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
-<link rel="stylesheet" href="./style.css?v=exchange">
-<script type="module" src="./app.mjs?v=exchange"></script>
+<link rel="stylesheet" href="./style.css?v=traffic1">
+<script type="module" src="./app.mjs?v=traffic1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -39,6 +39,7 @@
 </div>
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2>
+<a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <p id="coverage" aria-live="polite"></p>
 <button type="button" hidden id="range"></button>
 <div class="ends" id="stats"></div>
@@ -51,6 +52,39 @@
 <button type="button" data-kind="added" aria-controls="records">Appeared <b></b></button>
 </div>
 <div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
+</section>
+<section class="panel" id="traffic" hidden aria-labelledby="tx-heading">
+<p class="tx-kicker">Toronto Internet Exchange · Traffic history</p>
+<h2 id="tx-heading" tabindex="-1">How did the TorIX traffic record change?</h2>
+<p>How much traffic has TorIX handled at its busiest? Compare its highest published milestone by each date with the networks and port speeds listed in PeeringDB.</p>
+<div id="tx-body" hidden>
+<div id="tx-examples"></div>
+<div id="tx-facts"></div>
+<p id="tx-story" aria-live="polite"></p>
+<div class="tx-console">
+<div class="tx-options"><label for="tx-day">Explore the record by date</label><label><input type="checkbox" id="tx-full"> Start in 2004</label></div>
+<p>Tap the chart or move the slider. Step between records and directory snapshots with the arrows.</p>
+<div class="tx-chart">
+<span id="tx-high"></span><span id="tx-low"></span>
+<svg id="tx-plot" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"></svg><span id="tx-mark" hidden></span>
+</div>
+<input type="range" id="tx-day">
+<div class="tx-axis"><span id="tx-start"></span><span id="tx-end"></span></div>
+<div class="tx-step"><button id="tx-prev" aria-label="Previous record or snapshot">←</button><strong id="tx-when"></strong><button id="tx-next" aria-label="Next record or snapshot">→</button></div>
+<div class="tx-readings" role="status" aria-atomic="true">
+<div>━ Standing traffic record<strong id="tx-record"></strong></div>
+<div>┃ Last directory snapshot by this date<strong id="tx-listing"></strong></div>
+</div>
+<button id="tx-biggest"></button>
+<p id="tx-context"></p><button id="tx-around"></button>
+</div>
+<p>A flat line means no new published record. TorIX samples traffic across peer ports every five minutes. Listed port speeds describe connections. These figures cannot show which networks carried the traffic, what caused a new record or how busy an individual port was.</p>
+<details id="tx-log-details"><summary id="tx-count"></summary><ol id="tx-log"></ol></details>
+<p><a id="tx-share">Link to this TorIX date comparison</a> · <a href="#title">Compare the network bands ↑</a> · <a href="#networks">Inspect network changes ↓</a></p>
+<details><summary>How the dates and records work</summary><p class="fine">We use TorIX’s “View as table” dates, interpreting months 0–11 as January–December. We keep the highest threshold per day. A same-day milestone may follow the directory snapshot. Network filters below leave these exchange totals unchanged. The largest increase compares consecutive published record days in the table, including the record already standing at the start. The two dates can be months apart.</p></details>
+<p id="tx-source"></p>
+</div>
+<p id="tx-status" class="fine">Opening the TorIX table…</p>
 </section>
 <section class="panel">
 <h2 id="networks" tabindex="-1">Network changes</h2>

@@ -1,6 +1,7 @@
-import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs';
+import {traffic} from './traffic.mjs';
+import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic1';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=flow2';
+import {drawComparison,networkFields} from './visual.mjs?v=traffic1';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
@@ -47,6 +48,9 @@ function render(cause){
  get('title').textContent=name.name+(name.city?' · '+name.city:'');
  const rows=compare(a,b);
  drawComparison(a,b,from,to,rows,get('change').value,names);
+ traffic(key,from,to,a,b,rows,editions,(left,right)=>{
+  get('from').value=left;get('to').value=right;render('dates');
+ });
  const available=dates.filter(d=>editions.get(d).has(key));
  const first=available[0],last=available.at(-1);
  const range=get('range');
@@ -88,4 +92,8 @@ async function start(){const state=await data('status');dates=state.dates;
   get('networks').focus();
  };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
-}start().catch(failure);
+}
+const openTraffic=location.hash==='#traffic';
+start().then(()=>{
+ if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
+}).catch(failure);

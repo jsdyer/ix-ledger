@@ -82,6 +82,38 @@ def main():
                 assert page.is_disabled('#change')
                 page.click('#range')
                 assert page.locator('#stats strong').last.inner_text()!='No record'
+                assert page.is_hidden('#traffic')
+                page.select_option('#exchange','24')
+                page.click('#tx-examples button:first-child')
+                assert page.locator('#tx-facts strong').all_inner_texts()==['2,539 Gbps','2,654 Gbps']
+                assert '115 Gbps' in page.inner_text('#tx-story')
+                assert '233 networks' in page.inner_text('#tx-story')
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                direct=page.locator('#tx-share').get_attribute('href')
+                page.click('#tx-prev')
+                assert '2,539' in page.inner_text('#tx-record')
+                page.check('#tx-full')
+                page.locator('#tx-day').press('Home')
+                assert 'No earlier snapshot' in page.inner_text('#tx-listing')
+                page.uncheck('#tx-full')
+                page.select_option('#from','2018-11-01')
+                assert '559 Gbps' in page.inner_text('#tx-facts')
+                page.click('#tx-biggest')
+                assert page.is_enabled('#tx-around')
+                page.click('#tx-around')
+                assert page.input_value('#from')=='2023-11-01'
+                assert page.input_value('#to')=='2025-11-01'
+                page.select_option('#from','2025-11-01')
+                assert page.locator('#tx-facts strong').count()==1
+                assert '17 Sept 2024' in page.inner_text('#tx-facts') or '17 Sep 2024' in page.inner_text('#tx-facts')
+                page.select_option('#exchange','863')
+                assert page.is_hidden('#traffic') and page.is_hidden('#traffic-jump')
+                page.goto(direct)
+                page.wait_for_selector('#tx-facts strong')
+                assert '115 Gbps' in page.inner_text('#tx-story')
+                assert page.url.endswith('#traffic')
+                page.fill('#query','unmatched-string')
+                assert '233 networks' in page.inner_text('#tx-story')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

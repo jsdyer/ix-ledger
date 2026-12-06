@@ -107,3 +107,45 @@ th{background:#e8e9f8}
  .leaders{padding:.7rem .85rem}
  .hero .updated{font-size:.78rem}
 }
+
+/* TorIX uses mint for measured records and amber for directory dates. */
+#traffic{border-top:4px solid #08776b;scroll-margin-top:1rem}
+#traffic[hidden],#traffic [hidden],#traffic-jump[hidden]{display:none}
+#traffic-jump{display:inline-block;margin:.35rem 0;font-weight:700}
+.tx-kicker{color:#09645e;font:700 .8rem ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;margin:.25rem 0}
+#tx-heading{margin:.45rem 0}
+#tx-examples,.tx-options,.tx-axis,.tx-step{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+#tx-examples{justify-content:start;margin:1rem 0}
+#traffic button{min-height:44px}
+#tx-examples button:disabled{opacity:1;background:#e4f4ee;color:#154c43;border-color:#40877a}
+#tx-facts,.tx-readings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.8rem}
+.tx-card{display:grid;padding:1rem;border:1px solid #bcc9d5;border-radius:.65rem;background:#f6f9fc;font-variant-numeric:tabular-nums}
+.tx-card strong{font-size:clamp(1.55rem,4vw,2.3rem);color:#006459;letter-spacing:-.04em}
+.tx-card small{margin-bottom:.6rem;color:#38525d}
+#tx-story{font-size:1.06rem;max-width:78ch}
+.tx-console{background:#111934;color:#fff;border-radius:.75rem;padding:clamp(.9rem,3vw,1.6rem);font-variant-numeric:tabular-nums}
+.tx-console p,.tx-axis{font-size:.88rem;color:#c3d4eb}
+.tx-options label:first-child{font-weight:750;font-size:1.15rem}
+.tx-options input{width:1.15rem;height:1.15rem;vertical-align:middle;accent-color:#63ebcc}
+.tx-chart{height:190px;position:relative;margin:0 .55rem;background:repeating-linear-gradient(to bottom,#35405b 0 1px,transparent 1px 40px)}
+#tx-plot{display:block;width:100%;height:100%;cursor:crosshair;overflow:visible}
+#tx-high,#tx-low{position:absolute;left:0;font:700 .8rem ui-monospace,monospace;background:#111934d9;padding:2px 4px;pointer-events:none}
+#tx-high{top:0}#tx-low{bottom:31px}
+#tx-mark{width:15px;height:15px;border:3px solid white;background:#067765;border-radius:50%;position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+#tx-day{width:calc(100% - 2 * var(--inset,0%));display:block;margin:0 auto;padding:0;min-height:36px;accent-color:#75efdb;cursor:pointer}
+.tx-step{justify-content:center;margin:.7rem 0}
+.tx-step button{border:1px solid #9dacc8;background:#243556;color:white;font-size:1.2rem;min-width:45px}
+.tx-step strong{text-align:center;min-width:8rem}
+.tx-readings>div{color:#65f1d0;border-top:2px solid currentColor;padding-top:.5rem;font-size:.9rem}
+.tx-readings>div+div{color:#ffb167}
+.tx-readings strong{display:block;color:white;font-size:1.04rem}
+#tx-log{max-height:18rem;overflow:auto}
+@media print{.tx-console{print-color-adjust:exact}}
+
+.tx-step{flex-wrap:nowrap;gap:.3rem}
+.tx-step strong{min-width:0}
+#tx-around,#tx-biggest{background:#253656;border:1px solid #8fa5c7;color:white;white-space:normal;text-align:left}
+#tx-biggest{margin-top:1rem;color:#82f3dc}
+#tx-around:disabled{display:none}
+#tx-context{margin:.85rem 0 .35rem}
+#tx-examples button{white-space:normal}

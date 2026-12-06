@@ -17,7 +17,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CAIDA’s dated PeeringDB archives record exchange locations, network names and self-reported interface speeds.",
+    "detail": "CAIDA’s dated PeeringDB archives record exchange locations, network names and self-reported interface speeds. TorIX also publishes aggregate traffic milestones for Toronto.",
     "cadence": "Weekly",
     "probes": [
       {
@@ -39,6 +39,13 @@
           "retrieved"
         ],
         "label": "Data retrieved"
+      },
+      {
+        "url": "https://coolcode.ca/ix-ledger/data/torix.json",
+        "path": [
+          "checked"
+        ],
+        "label": "TorIX traffic table checked"
       }
     ]
   }

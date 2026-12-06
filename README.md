@@ -5,7 +5,7 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-The four exchanges at the top have the most distinct listed ASNs on the later date. Select one to load it with your dates. Clear network filters restores the full list and CSV for the current comparison. VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone.
+The four exchanges at the top have the most distinct listed ASNs on the later date. Select one to load it with your dates. Clear network filters restores the full list and CSV for the current comparison. VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone. Choose TorIX to compare its traffic record on your two dates. Move along the chart to find a record increase and inspect the network snapshots around that day.
 <!-- /coolcode:guide -->
 
 The diagram counts each ASN once per snapshot. Shared bands span both dates. Short bands show listings seen on just one date. The four group totals always describe the whole exchange. Name and second-exchange filters narrow the table and its CSV only. The smaller bars compare reported interface speeds on one scale across the visible rows. Missing rates remain labelled.
@@ -19,6 +19,16 @@ The collector joins each netixlan record to its exchange LAN and exchange, limit
 Data are derived from PeeringDB, via [CAIDA’s PeeringDB archive](https://www.caida.org/catalog/datasets/peeringdb/) and its [dated downloads](https://data.caida.org/datasets/peeringdb-v2/). Every comparison links its two source files and live exchange record. The weekly workflow records one additional edition. Run `python scripts/refresh.py --date YYYY-MM-DD` to add a specific day. A failed import leaves the existing live site in place.
 
 Use `node --test tests/*.test.mjs`, `python -m unittest discover -s tests` and `python scripts/build.py` for local checks and an offline site build.
+
+## Toronto traffic records
+
+[Compare 11 and 18 November 2026](https://coolcode.ca/ix-ledger/?exchange=24&from=2026-11-11&to=2026-11-18#traffic). The standing milestone rose from 2,539 to 2,654 Gbps. All 233 ASNs retained the same listed connection totals. Three interface speeds were missing on both dates. The directory cannot attribute the increase to any network or establish utilization.
+
+Only PeeringDB exchange 24 loads this panel. It uses the [Toronto Internet Exchange traffic statistics](https://www.torix.ca/traffic-statistics/) **View as table** under the year-over-year chart. The chart cache can lag the table. TorIX reports five-minute samples across peer ports. The table lists whole Gbps thresholds. We interpret month numbers 0 through 11 as January through December. The December 6 import matched all 2,654 supplied rows. Those collapse to 219 calendar days. We group by date before sorting because several thresholds can share a day and the 1,093 row is out of date order.
+
+Both cards use the highest published threshold reached on or before the selected date. A milestone on the same date may have occurred after the directory snapshot. Stepping back shows the last directory observation available by that day. No member count is inferred before the first snapshot. The earlier date is excluded when counting new records. The later date is included. Starting in 2004 extends only the chart. The comparison link keeps the two snapshot dates and omits table filters.
+
+The weekly refresh checks TorIX alongside PeeringDB. Run `python scripts/refresh.py --torix-only` to check the table separately. Historical imports with `--date` or `--file` leave it alone. The checked date in `web/data/torix.json` is independent of the last milestone and PeeringDB dates. A failed TorIX check retains the verified series and date with a warning. Inspect source changes before accepting corrections. Run the normal tests, build and browser smoke check, then publish through the existing Pages workflow. No new credentials are needed.
 
 ## Archive citation
 
