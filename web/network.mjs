@@ -1,11 +1,11 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
-import {directory,matching,presetSelection,footprint,totals,columns,exportRows} from './network-model.mjs';
+import {directory,matching,presetSelection,footprint,totals,columns,exportRows} from './network-model.mjs?v=2';
 import {cities,outlines} from './network-map.mjs';
-import {networkPricing,networkSubtotal} from './pricing.mjs';
-import {spectrumContext} from './spectrum.mjs';
+import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=2';
+import {spectrumContext} from './spectrum.mjs?v=2';
 
 const initial=new URLSearchParams(location.search);
-const presets=['Meta','Amazon','Apple','Akamai','Cloudflare','Rogers','TELUS'];
+import {featured,groups,aliases} from './network-presets.mjs';
 const count=(n,s)=>fmt(n)+' '+s+(n===1?'':'s');
 const rate=n=>fmt(n)+' Gbps';
 const calendar=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -137,7 +137,11 @@ function exchangeCard(row,from,to,max){
   listing.append(label,speedBlock(a,row.a.ix,from,max,'early'),speedBlock(b,row.b.ix,to,max,'late'));
   card.append(listing);
  }
- if(row.b.members.length)card.append(networkPricing(row.id,row.b.members,from,to));
+ if(row.b.members.length&&hasSchedule(row.id)){
+  const fees=node('details',null,'net-row-fees');
+  fees.append(node('summary','See comparable port fees at '+row.name),networkPricing(row.id,row.b.members,from,to));
+  card.append(fees);
+ }
  return card;
 }
 
@@ -152,6 +156,8 @@ const layout=`
   <label>Later snapshot<select id="net-to"></select></label>
  </div>
  <div id="net-picks" aria-label="Example networks" role="group"></div>
+ <details id="net-more"><summary>More networks, banks and public institutions</summary></details>
+ <p id="net-alias" class="fine" hidden></p>
  <div class="net-nav" id="net-jumps">
   <button type="button" data-target="net-map">Map ↓</button>
   <button type="button" data-target="net-fees">Port fees ↓</button>
@@ -167,12 +173,15 @@ const layout=`
   <div id="net-stats"></div>
   <p id="net-story"></p>
   <div id="net-map" tabindex="-1"></div>
-  <div id="net-fees" tabindex="-1"></div>
+
   <p class="fine" id="net-coverage"></p>
   <div class="actions"><button type="button" id="net-export">Download all cities (.csv)</button><a id="net-share">Link to this network view</a></div>
   <h3 id="net-heading" tabindex="-1"></h3>
   <p class="fine">Choose an exchange or an ASN listing to open the exchange comparison. Bars use one scale across all cities. Fee examples use the later listings and public prices. They cannot tell us what anyone paid.</p>
   <div id="net-results"></div>
+  <details id="net-costs"><summary>What could these connections cost?</summary>
+   <p id="net-schedules" class="fine"></p><div id="net-fees" tabindex="-1"></div>
+  </details>
   <div id="net-context"></div>
   <button type="button" data-target="net-search">Change network ↑</button>
   <p id="net-sources" class="fine"></p>
@@ -238,8 +247,11 @@ export function networkView(editions){
    share();
   }
   function selectMatches(preset='',specified=null){
+   const alias=aliases.get(search.value.trim().toLowerCase());
+   get('net-alias').hidden=!alias;
+   get('net-alias').textContent=alias?'Including listings for '+alias+'. Check the ASN names below. These listings cover whole networks and cannot isolate traffic for one app.':'';
    matches=matching(entries,search.value);
-   selection=specified===null?presetSelection(matches,preset):new Set(matches.filter(m=>specified.has(m.asn)).map(m=>m.asn));
+   selection=specified===null?presetSelection(matches,preset||search.value.trim()):new Set(matches.filter(m=>specified.has(m.asn)).map(m=>m.asn));
    get('net-selection').hidden=!matches.length;
    const boxes=get('net-asns');
    boxes.replaceChildren(...matches.map(m=>{
@@ -261,11 +273,31 @@ export function networkView(editions){
    }
    bulk.replaceChildren(button('Select all',()=>checkAll(true)),button('Clear selection',()=>checkAll(false)));
    boxes.scrollTop=0;
-   for(const b of get('net-picks').children)press(b,b.textContent.toLowerCase()===search.value.trim().toLowerCase());
+   for(const b of panel.querySelectorAll('#net-picks button,#net-more button'))press(b,b.textContent.toLowerCase()===search.value.trim().toLowerCase());
    render();
   }
-  for(const jump of panel.querySelectorAll('[data-target]'))jump.onclick=()=>jumpTo(jump.dataset.target);
-  for(const name of presets)get('net-picks').append(button(name,()=>{search.value=name;city='';selectMatches(name)}));
+  get('net-schedules').replaceChildren(scheduleLabel,' ',link('See the fee guide and Meta example','./port-fees/'));
+  for(const jump of panel.querySelectorAll('[data-target]'))jump.onclick=()=>{
+   if(jump.dataset.target==='net-fees')get('net-costs').open=true;
+   jumpTo(jump.dataset.target);
+  };
+  function addPick(parent,name){
+   const pick=button(name,()=>{
+    search.value=name;city='';selectMatches(name);
+    if(parent!==get('net-picks')){
+     get('net-more').open=false;
+     get('net-more').querySelector('summary').focus({preventScroll:true});
+     get('net-status').scrollIntoView({block:'nearest'});
+    }
+   });
+   parent.append(pick);
+  }
+  for(const name of featured)addPick(get('net-picks'),name);
+  for(const [label,names] of groups){
+   const row=node('div',null,'net-presets');
+   for(const name of names)addPick(row,name);
+   get('net-more').append(node('h3',label),row);
+  }
   search.oninput=()=>{city='';selectMatches(search.value.trim().toLowerCase()==='meta'?'Meta':'')};
   from.onchange=()=>{if(from.value>to.value)to.value=from.value;render()};
   to.onchange=()=>{if(from.value>to.value)from.value=to.value;render()};

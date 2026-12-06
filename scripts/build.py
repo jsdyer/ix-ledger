@@ -73,6 +73,12 @@ def build(root=ROOT):
         (stage / "data/editions.json").write_text(
             json.dumps(dict(status, editions=editions), ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")
+        checks = json.loads((stage / "data/fee-checks.json").read_text())
+        pending = [key.upper() for key, value in checks.items() if value["status"] != "matched"]
+        warning = ("The latest schedule check needs review for " + ", ".join(pending) +
+                   ". Use the dated examples below and confirm prices at the linked sources.") if pending else ""
+        guide = stage / "port-fees/index.html"
+        guide.write_text(guide.read_text(encoding="utf-8").replace("{{FEE_WARNING}}", escape(warning)), encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

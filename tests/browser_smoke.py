@@ -185,6 +185,8 @@ def main():
                 assert page.locator('#net-asns input:checked').count()==2
                 assert '800 Gbps' in page.inner_text('#net-stats')
                 assert '90 Gbps' in page.inner_text('#net-stats')
+                assert not page.locator('#net-costs').evaluate('el=>el.open')
+                page.click('#net-jumps button[data-target=net-fees]')
                 checks=json.loads((ROOT/'dist/data/fee-checks.json').read_text())
                 if all(checks[k]['status']=='matched' for k in ['torix','vanix']):
                     assert '$54,500–$71,000' in page.inner_text('#net-fees .fee-number')
@@ -201,11 +203,27 @@ def main():
                     page.click('#net-picks button:text-is("'+preset+'")')
                     assert page.is_visible('#net-map') and page.locator('#net-results a').count()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.click('#net-more summary')
+                page.click('#net-more button:text-is("RBC")')
+                assert page.locator('#net-asns input:checked').count()==2
                 page.fill('#net-search','AS20940')
                 assert page.locator('#net-asns input:checked').count()==1
                 with page.expect_download() as out:
                     page.click('#net-export')
                 assert out.value.suggested_filename.endswith('.csv')
+                page.goto(base+'?exchange=24'+span)
+                page.wait_for_selector('#networks')
+                assert page.is_hidden('#price-asn')
+                assert page.evaluate("document.querySelector('#networks').getBoundingClientRect().top < document.querySelector('#fee-label').getBoundingClientRect().top")
+                page.goto(base+'port-fees/')
+                page.locator('a[href*="priceAsn=32934"]').click()
+                page.wait_for_selector('#price-asn')
+                assert page.input_value('#price-asn')=='32934' and '$105,000' in page.inner_text('#pricing')
+                for key,phrase in [('639','Calgary'),('703','Manitoba'),('1829','Saskatoon')]:
+                    page.goto(base+'?exchange='+key+span+'#extra-pricing')
+                    page.wait_for_selector('#extra-asn')
+                    assert phrase in page.inner_text('#extra-pricing')
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 page.goto(base+'?exchange=24'+span+'&priceAsn=20940#pricing')
                 page.wait_for_selector('#price-asn')
                 assert '8×' in page.inner_text('#pricing .member-history')

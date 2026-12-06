@@ -95,3 +95,11 @@
 #net-search{scroll-margin-top:4rem}
 #net-map:focus-visible,#net-fees:focus-visible,#net-heading:focus-visible{outline:3px solid #da822c;outline-offset:3px}
 @container (max-width:470px){#net-map>button{float:none;margin-left:0}}
+#net-more{margin:.4rem 0 1rem}
+#net-more h3{margin:1rem 0 .3rem;font-size:1rem}
+.net-presets{display:flex;flex-wrap:wrap;gap:.45rem}
+.net-presets button{background:#fff;border:1px solid #7775a4;color:#38327c}
+.net-presets button:hover{background:#f2f2fc}
+.net-presets button[aria-pressed=true]{background:#40388e;color:#fff}
+#net-costs{margin:1rem 0;padding:1rem;border:1px solid #bac6d3;border-radius:.65rem}
+.net-row-fees{margin-top:.7rem;font-size:.94rem}

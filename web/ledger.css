@@ -14,3 +14,8 @@
 .member-track i{display:block;height:100%;background:#28685e}
 @media(max-width:740px){.member-history li{grid-template-columns:1fr 1fr;gap:.25rem}.member-track,.member-history li .fine{grid-column:1/-1}}
 .hero .ledger-example{font-size:1rem}.ledger-example a{color:#a7f6e3;font-weight:700}
+#fee-panel[hidden],#extra-pricing[hidden]{display:none}
+#fee-panel{margin:1rem 0;background:white;border:1px solid #babed0;border-radius:.65rem}
+#fee-label{padding:1rem;font-weight:750}
+#fee-panel .panel{margin:0}
+.fee-guide{margin:.65rem 0 1rem}

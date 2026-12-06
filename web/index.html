@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
 <link rel="stylesheet" href="./style.css?v=traffic3">
-<link rel="stylesheet" href="./network.css?v=1">
+<link rel="stylesheet" href="./network.css?v=2">
 <link rel="stylesheet" href="./pricing.css?v=1">
-<link rel="stylesheet" href="./ledger.css?v=1">
-<script type="module" src="./app.mjs?v=network1"></script>
+<link rel="stylesheet" href="./ledger.css?v=2">
+<script type="module" src="./app.mjs?v=network2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -28,7 +28,6 @@
 <a id="exchange-mode" href="?exchange=863#main">Compare an exchange</a>
 <a id="network-mode" href="?network=Akamai#network">Map a network</a>
 </nav>
-<p class="ledger-example"><a href="?exchange=24&amp;from=2018-11-01&amp;to=2026-12-01&amp;priceAsn=20940#pricing">What would Akamai’s 400 Gbps cost at TorIX? →</a></p>
 <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
 </div>
 <section class="leaders" hidden aria-labelledby="ranking">
@@ -49,7 +48,6 @@
 </div>
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2>
-<a id="price-jump" hidden>Explore network upgrades and port fees ↓</a>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>
@@ -65,8 +63,6 @@
 </div>
 <div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
 </section>
-<section id="pricing" class="panel" hidden></section>
-<section id="vanix-pricing" class="panel" hidden></section>
 <section class="panel" id="traffic" hidden aria-labelledby="tx-heading">
 <p class="tx-kicker">Toronto Internet Exchange · Traffic history</p>
 <h2 id="tx-heading" tabindex="-1">How did the TorIX traffic record change?</h2>
@@ -163,6 +159,13 @@
 <div class="scroll" tabindex="0" role="region" aria-label="Matching networks and listed interfaces"><table role="table" id="records"></table></div>
 <p><button type="button" id="export" disabled>Download this comparison (.csv)</button></p>
 </section>
+<details id="fee-panel" hidden>
+<summary id="fee-label">Network history and port fees</summary>
+<section id="pricing" class="panel" hidden></section>
+<section id="vanix-pricing" class="panel" hidden></section>
+<section id="extra-pricing" class="panel" hidden></section>
+</details>
+<p class="fine fee-guide"><a href="./port-fees/">Which exchanges publish fees? See what Meta’s TorIX listing would cost at public rates.</a></p>
 <section class="panel"><h2>Membership across snapshots</h2><div id="timeline" class="bars"></div></section>
 <section class="panel"><h2>How to read an exchange record</h2>
 <p>Internet exchanges let independent networks exchange traffic. PeeringDB identifies each network by its autonomous system number (ASN). An organization can have several ASNs.</p>

@@ -13,7 +13,7 @@ const later=byId([ix(1,'New name','Montreal',[[2,'Meta',1,400000,0],[3,'Meta wes
 const index=directory(new Map([['2018',earlier],['2026',later]]));
 
 test('historical names follow the same ASN and numeric lookup is exact',()=>{
- assert.deepEqual(matching(index,' fAcEbOoK ').map(m=>m.name),['Meta']);
+ assert.deepEqual([...presetSelection(matching(index,' fAcEbOoK '),'Facebook')],[2,3]);
  assert.deepEqual(matching(index,'AS 2').map(m=>m.asn),[2]);
  assert.deepEqual(matching(index,'3').map(m=>m.asn),[3]);
  assert.deepEqual(matching(index,'  '),[]);
@@ -60,4 +60,24 @@ test('reviewed Akamai comparison preserves Prolexic unknowns and maps both dates
  assert.equal(torix.a.gbps,50);
  assert.equal(torix.b.gbps,400);
  assert.equal(torix.b.missing,1);
+});
+
+import {featured,groups} from '../web/network-presets.mjs';
+import {bidders} from '../web/spectrum.mjs';
+test('every quick pick has an actual listing on at least one example date',()=>{
+ const a=snapshot('2018-11-01'),b=snapshot('2026-12-01'),entries=directory(new Map([['a',a],['b',b]]));
+ const names=[...featured,...groups.flatMap(([,items])=>items)];
+ assert.equal(new Set(names).size,names.length);
+ for(const name of names){
+  const selection=presetSelection(matching(entries,name),name);
+  assert.ok(footprint(a,b,selection).rows.length,name);
+ }
+ assert.deepEqual(matching(entries,'RBC').map(m=>m.asn),[16729,399409]);
+ assert.ok(matching(entries,'TikTok').some(m=>m.asn===396986));
+});
+test('ISED winning counts exclude transitioned licences and use final assignment-inclusive prices',()=>{
+ const totals=Object.fromEntries(bidders.map(([,name,n,price,code])=>[code,[n,price]]));
+ assert.deepEqual(totals.SOG,[18,14538000]);
+ assert.deepEqual(totals.VF,[6,4822000]);
+ assert.deepEqual(totals.IR,[8,483000]);
 });

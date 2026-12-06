@@ -1,5 +1,7 @@
 import {listedRate} from './model.mjs?v=flow1';
 
+import {aliases} from './network-presets.mjs';
+
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
 // Follow an ASN across spelling and branding changes. A name match does not
@@ -19,16 +21,17 @@ export function directory(editions){
 }
 
 export function matching(entries,query){
- const q=fold(query.trim());
+ const raw=fold(query.trim());
+ const q=fold(aliases.get(raw)||raw);
  if(!q)return [];
  const numeric=q.match(/^(?:as(?:n)?\s*)?(\d+)$/);
  return entries.filter(item=>numeric?item.asn===Number(numeric[1]):
-  [...item.names].some(n=>fold(n).includes(q)));
+  [...item.names].some(n=>fold(n).includes(q)||fold(n).includes(raw)));
 }
 
 export function presetSelection(items,preset){
  // A plain substring search also finds Equinix Metal. Keep every match visible.
- return new Set(items.filter(m=>preset!=='Meta'||[...m.names].some(n=>/\bmeta\b/i.test(n))).map(m=>m.asn));
+ return new Set(items.filter(m=>!['meta','facebook','instagram'].includes(preset?.toLowerCase())||[...m.names].some(n=>/\b(meta|facebook)\b/i.test(n))).map(m=>m.asn));
 }
 
 export function cityName(raw){

@@ -3,16 +3,17 @@
 // identify related carriers by reviewed ARIN registrations, never by substring.
 const source='https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/spectrum-allocation/spectrum-auctions/spectrum-auction-publications/3500-mhz-auction-final-results';
 const total=8911563543;
-const bidders=[
- [[812],'Rogers Communications Canada Inc.',325,3325600269],
- [[577],'Bell Mobility Inc.',271,2074088697], // Bell Canada network, related mobile bidder
- [[852,54841],'TELUS Communications Inc.',142,1947488091],
- [[5769],'Vidéotron ltée',294,829966483],
- [[11290],'Cogeco Connexion Inc.',38,295091254],
- [[4540],'Sogetel inc.',15,14538000],
- [[396420],'Valley Fiber Ltd.',8,4808000],
- [[32277],'TBayTel',4,1106743],
- [[33164],'Iristel Inc.',8,483219],
+export const bidders=[
+ [[812],'Rogers Communications Canada Inc.',325,3325600269,'RO'],
+ [[577],'Bell Mobility Inc.',271,2074088697,'BEL'], // Bell Canada network, related mobile bidder
+ [[852,54841],'TELUS Communications Inc.',142,1947488091,'TEL'],
+ [[5769],'Vidéotron ltée',294,829966483,'VID'],
+ [[11290],'Cogeco Connexion Inc.',38,295091254,'COG'],
+ [[803],'Saskatchewan Telecommunications',68,145083974,'ST'],
+ [[4540],'Sogetel inc.',18,14538000,'SOG'],
+ [[396420],'Valley Fiber Ltd.',6,4822000,'VF'],
+ [[32277],'TBayTel',4,1106743,'TB'],
+ [[33164],'Iristel Inc.',8,483000,'IR'],
 ];
 const money=n=>'$'+n.toLocaleString('en-CA');
 function element(tag,text){
@@ -33,7 +34,7 @@ export function spectrumContext(asns){
  const box=element('aside');
  box.className='net-spectrum';
  box.append(element('h3','What did the carrier bid for wireless spectrum?'));
- for(const [ids,name,count,price] of matches){
+ for(const [ids,name,count,price,code] of matches){
   const p=element('p',name+' won '+count+' licences for ');
   p.append(element('strong',money(price)),', '+(100*price/total).toFixed(2)+'% of the national auction total.');
   const bar=element('meter');
@@ -46,7 +47,7 @@ export function spectrumContext(asns){
   const labels=ids.filter(id=>selected.has(id)).map(id=>link('AS'+id,'https://rdap.arin.net/registry/autnum/'+id));
   const related=element('small','Related network'+(labels.length===1?'':'s')+' in ARIN · ');
   labels.forEach((a,i)=>related.append(i?' · ':'',a));
-  p.append(bar,related);
+  p.append(bar,link('Map the service areas won by this bidder →','https://coolcode.ca/spectrum-explorer/3500-mhz-auction/?bidder='+code),element('br'),related);
   box.append(p);
  }
  box.append(element('p','Canada’s 2021 auction for the 3500 MHz band totalled CAD '+money(total)+'. These one-time auction prices cover spectrum licences across service areas. They are separate from exchange fees and stay fixed as you change snapshot dates.'));

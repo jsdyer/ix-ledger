@@ -1,7 +1,10 @@
 import {node,get,fmt,link,data,initial} from './ui.mjs?v=traffic3';
-import {examples,quote,packageName,subtotal} from './pricing-model.mjs';
+import {examples,quote,packageName,subtotal} from './pricing-model.mjs?v=2';
 import {vanixPricing,examples as vanixExamples} from './vanix-fees.mjs';
 
+import {extraSchedules,extraExamples,extraNetworkPricing} from './extra-fees.mjs';
+export const hasSchedule=id=>[24,863].includes(Number(id))||Object.hasOwn(extraSchedules,id);
+export const scheduleLabel='Toronto and Vancouver publish port rates. Calgary lists setup charges and optional support. Winnipeg charges by membership. Saskatoon lists a 10 Gbps service without naming the currency. The subtotal includes only comparable mandatory annual charges in Canadian dollars.';
 const money=n=>'$'+n.toLocaleString('en-CA',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const speed=m=>!m?'No listing':m[4]?(m[3]?fmt(m[3]/1000)+' Gbps known · ':'')+'Speed incomplete':fmt(m[3]/1000)+' Gbps';
@@ -34,6 +37,7 @@ function source(card,check){
 
 // One line per ASN. Combining totals before pricing would invent a shared order.
 export function networkPricing(exchangeId,members,from=get('net-from')?.value,to=get('net-to')?.value){
+ if(extraSchedules[exchangeId])return extraNetworkPricing(Number(exchangeId),members,from,to);
  if(Number(exchangeId)===863)return vanixPricing(members,from,to);
  const box=node('div',null,'fee-summary');
  if(Number(exchangeId)!==24||!members?.length){
@@ -199,7 +203,7 @@ export function networkSubtotal(rows,to){
  const box=node('div',null,'fee-total');
  box.textContent='Checking which listings have comparable annual prices…';
  load().then(({card,checks})=>{
-  const result=subtotal(rows,card,checks,vanixExamples);
+  const result=subtotal(rows,card,checks,vanixExamples,extraSchedules,extraExamples);
   const {priced,skipped}=result,count=priced.length+skipped.length;
   box.replaceChildren(node('h3','2026 port price examples · All cities'));
   if(!count){box.append(node('p','No selected listings on '+date(to)+'.'));return}
@@ -209,8 +213,8 @@ export function networkSubtotal(rows,to){
    const breakdown=priced.length>5?node('details'):node('div');
    if(priced.length>5)breakdown.append(node('summary','Included in the calculation ('+priced.length+')'));
    for(const r of priced){
-    const row=line(listing(r),band(r)),credit=node('small');
-    credit.append(link('Schedule',r.id===24?card.source:'https://vanix.ca/fee-schedule/'),' checked '+date(r.checked));
+    const row=line(listing(r),band(r)+(r.high===0?' required annually · setup extra':'')),credit=node('small');
+    credit.append(link('Schedule',extraSchedules[r.id]?.source||(r.id===24?card.source:'https://vanix.ca/fee-schedule/')),' checked '+date(r.checked));
     row.append(credit);
     breakdown.append(row);
    }

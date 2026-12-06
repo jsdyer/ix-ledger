@@ -16,3 +16,12 @@ class Checks(unittest.TestCase):
             result=fees.check('2026-12-06',lambda url:page.replace('500','501') if 'torix' in url else 'Verify your browser')
             self.assertEqual(result['torix']['status'],'changed')
             self.assertEqual(result['vanix']['status'],'unavailable')
+
+    def test_prose_fee_sections_ignore_unrelated_faq_edits(self):
+        page = '<h4>How much do ports cost?</h4><p>$500</p><h4>Support</h4>'
+        for key in ('yycix', 'yxeix'):
+            self.assertEqual(fees.fingerprint(page, key), fees.fingerprint(page + 'News', key))
+            self.assertNotEqual(fees.fingerprint(page, key), fees.fingerprint(page.replace('500','600'), key))
+            with self.assertRaises(ValueError):
+                fees.fingerprint('Unrelated page', key)
+        fees.fingerprint('<section>Membership fee $1200</section>', 'mbix')

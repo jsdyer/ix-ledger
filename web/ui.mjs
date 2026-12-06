@@ -18,10 +18,10 @@ export const initial=new URLSearchParams(globalThis.location?.search);
 export function share(ids){
  const q=new URLSearchParams();
  for(const id of ids)if(get(id).value)q.set(id,get(id).value);
- const hash=['#traffic','#ratios','#pricing','#vanix-pricing'].includes(location.hash)&&
+ const hash=['#traffic','#ratios','#pricing','#vanix-pricing','#extra-pricing'].includes(location.hash)&&
   !get(location.hash.slice(1)).hidden?location.hash:'';
  const priceAsn=new URLSearchParams(location.search).get('priceAsn');
- if(priceAsn&&['#pricing','#vanix-pricing'].includes(hash))q.set('priceAsn',priceAsn);
+ if(priceAsn&&['#pricing','#vanix-pricing','#extra-pricing'].includes(hash))q.set('priceAsn',priceAsn);
  if(hash==='#ratios'){
   const current=new URLSearchParams(location.search);
   for(const key of ['snapshot','half','sameDay'])if(current.has(key))q.set(key,current.get(key));

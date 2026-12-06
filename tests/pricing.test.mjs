@@ -70,3 +70,9 @@ test('earlier-only rows contribute neither cost nor a missing later listing',()=
  assert.deepEqual(subtotal(earlier,card,{torix:matched,vanix:matched},vanixExamples),
   {priced:[],skipped:[],low:null,high:null});
 });
+
+test('Meta guide arithmetic matches the pinned directory and reviewed TorIX packages',()=>{
+ const member=JSON.parse(readFileSync(new URL('../web/data/2026-12-01.json',import.meta.url))).find(x=>x.id===24).members.find(m=>m[0]===32934);
+ assert.deepEqual(member.slice(2),[4,1200000,0]);
+ assert.deepEqual(examples(card,member).map(o=>{const q=quote(o);return [q.annual,q.setup]}),[[105000,1500],[108000,6000],[135000,6000]]);
+});

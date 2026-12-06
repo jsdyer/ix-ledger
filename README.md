@@ -5,7 +5,7 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Toronto and Vancouver show what comparable ports would cost at published rates. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
+Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 <!-- /coolcode:guide -->
 
 ## Follow a network across Canada
@@ -14,13 +14,19 @@ Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, t
 
 For selected carriers the network view links ISED’s final 2021 3500 MHz auction results to the related company. These are national spectrum awards. They never enter the exchange price calculation. Review bidder names, ASNs and official links in `web/spectrum.mjs` when revising these historical examples.
 
+The quick picks and common search aliases live in `web/network-presets.mjs`. Keep the main row short. Test new examples against the archived listings and label historical absences. An app alias such as YouTube opens the wider provider network. No individual app traffic can be inferred.
+
 ## Public port fees
+
+[Compare the five schedules and the Meta example](https://coolcode.ca/ix-ledger/port-fees/). Fees are collapsed under Network changes. Direct links to a price example open it. The network view puts the optional subtotal below exchange listings.
+
+[YYCIX](https://www.yycix.ca/faq.html) charges installation and offers optional support. Its required recurring charge is zero for supported examples. [MBIX](https://mbix.org/fees/) charges per member, which cannot be counted from ASNs. [YXEIX](https://www.yxeix.ca/faq.html) does not specify currency. Winnipeg and Saskatoon stay outside the CAD subtotal.
 
 [Explore AS20940 at TorIX](https://coolcode.ca/ix-ledger/?exchange=24&from=2018-11-01&to=2026-12-01&priceAsn=20940#pricing). The history shows first and last observations and intervening listing changes. Shares divide known member speed by known exchange speed on each date. Changes between observations can be missed. No upgrade date, actual wiring or bill is inferred.
 
 The [TorIX schedule](https://www.torix.ca/pricing/) and [VANIX schedule](https://vanix.ca/fee-schedule/) give comparable Canadian-dollar examples. Interface counts can differ from physical port counts. Public full-rate packages with the same total speed need not be available at the same site. Historical listings can be priced at the stated schedule for comparison. Actual orders, installation waivers, backup links, taxes, facility cross-connects and equipment can change the bill. Unknown speeds and unsupported packages receive no price. The network subtotal covers all cities in the selection and skips schedules that failed their latest check or changed. VANIX separately shows historical published rates.
 
-The ordinary weekly refresh checks the main text and PDF links on each HTML fee page against reviewed fingerprints in `scripts/reviewed-fees.json`. A changed page or failed check warns readers and leaves the last reviewed schedule intact. This check detects page changes, including unrelated text edits. It cannot verify a replacement PDF at an unchanged URL or infer new terms. Review changes manually against the official schedule, revise `web/data/pricing.json` or `web/vanix-fees.mjs`, update the review date, examples and tests, then record the new fingerprint. Run `python -c "from scripts.fee_checks import check; from scripts.refresh import compact, DATA; from datetime import datetime, timezone; compact(DATA/'fee-checks.json', check(datetime.now(timezone.utc).date()))"` to print fingerprints and regenerate the status file. Recheck after updating the baseline. Build and test before publishing. No visitor request contacts the fee pages unless a source link is followed.
+The ordinary weekly refresh checks the relevant text and PDF links on each HTML fee page against reviewed fingerprints in `scripts/reviewed-fees.json`. A changed page or failed check warns readers and leaves the last reviewed schedule intact. This check detects page changes, including unrelated text edits. It cannot verify a replacement PDF at an unchanged URL or infer new terms. Review changes manually against the official schedule, revise the dated guide in `web/port-fees/index.html` and the affected schedule in `web/data/pricing.json`, `web/vanix-fees.mjs` or `web/extra-fees.mjs`, update the review date, examples and tests, then record the new fingerprint. Run `python -c "from scripts.fee_checks import check; from scripts.refresh import compact, DATA; from datetime import datetime, timezone; compact(DATA/'fee-checks.json', check(datetime.now(timezone.utc).date()))"` to print fingerprints and regenerate the status file. Recheck after updating the baseline. Build and test before publishing. No visitor request contacts the fee pages unless a source link is followed.
 
 ## Exchange comparisons
 

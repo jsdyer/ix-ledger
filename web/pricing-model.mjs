@@ -35,23 +35,26 @@ export function packageName({plan,orders}){
 
 // Both fee sources below describe 2026. Updating either schedule to another year
 // requires a matching year on the other side before combining annual examples.
-export function subtotal(rows,card,checks,vanixExamples){
+export function subtotal(rows,card,checks,vanixExamples,extraSchedules={},extraExamples=()=>[]){
  const priced=[],skipped=[];
  for(const {id,name,city,b} of rows){
-  const key=id===24?'torix':id===863?'vanix':null;
+  const extra=extraSchedules[id];
+  const key=id===24?'torix':id===863?'vanix':extra?.key;
   const check=checks?.[key];
   for(const member of b.members){
    const item={id,name,city,asn:member[0]};
    const reasons=[];
    if(member[4])reasons.push('missing speed');
    if(!key)reasons.push('no fee schedule here');
+   else if(extra&&!extra.subtotal)reasons.push(extra.reason);
+   else if(extra&&extra.year!==2026)reasons.push('different fee year');
    else if(check?.status==='changed')reasons.push('schedule changed');
    else if(check?.status!=='matched'||!/^\d{4}-\d{2}-\d{2}$/.test(check.checked??''))reasons.push('schedule unverified');
    else if(key==='torix'&&card.year!==2026)reasons.push('different fee year');
    if(reasons.length){skipped.push({...item,reason:reasons.join(' and ')});continue}
    const prices=key==='torix'?examples(card,member).map(o=>quote(o).annual):
-    vanixExamples(member).map(o=>o.annual);
-   if(!prices.length||!prices.every(p=>Number.isFinite(p)&&p>0)){
+    (extra?extraExamples(id,member):vanixExamples(member)).map(o=>o.annual);
+   if(!prices.length||!prices.every(p=>Number.isFinite(p)&&(p>0||(key==='yycix'&&p===0)))){
     skipped.push({...item,reason:'no matching service example'});
     continue;
    }

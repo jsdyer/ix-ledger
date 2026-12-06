@@ -1,9 +1,10 @@
-import {networkView} from './network.mjs?v=1';
-import {pricing} from './pricing.mjs';
+import {networkView} from './network.mjs?v=2';
+import {pricing,hasSchedule} from './pricing.mjs?v=2';
+import {extraPanel} from './extra-fees.mjs';
 import {vanixPanel} from './vanix-fees.mjs';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=network1';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=network2';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query'];
@@ -42,11 +43,15 @@ function render(cause){
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
  const history=(box,asn)=>showMemberHistory(box,editions,key,asn,from,to);
+ const priceTarget=key===24?'pricing':key===863?'vanix-pricing':hasSchedule(key)?'extra-pricing':null;
+ const panel=get('fee-panel');
+ panel.hidden=!priceTarget;
+ get('fee-label').textContent=name.name+' · Network speed history and public fees';
+ if(!cause&&location.hash==='#'+priceTarget)panel.open=true;
  pricing(key,from,to,a,b,history);
  vanixPanel(key,from,to,a,b,history);
- const priceTarget=key===24?'pricing':key===863?'vanix-pricing':null;
- get('price-jump').hidden=!priceTarget;
- get('price-jump').href='#'+(priceTarget||'');
+ extraPanel(key,from,to,a,b,history);
+ if(!cause&&priceTarget&&location.hash==='#'+priceTarget)requestAnimationFrame(()=>get(priceTarget).scrollIntoView());
  get('network-mode').href='?'+new URLSearchParams({network:'Akamai',from,to})+'#network';
  const previous=get('outside').options.length?get('outside').value:initial.get('outside');
  options('outside',[['','No exchange filter'],...[...editions.get(to).values()].filter(x=>x.id!==key).map(x=>[x.id,x.name])],previous);
@@ -112,6 +117,13 @@ async function start(){
  };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
 }
+window.addEventListener('hashchange',()=>{
+ const id=location.hash.slice(1);
+ if(['pricing','vanix-pricing','extra-pricing'].includes(id)&&!get(id).hidden){
+  get('fee-panel').open=true;
+  get(id).scrollIntoView();
+ }
+});
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
