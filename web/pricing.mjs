@@ -63,9 +63,14 @@ export function networkPricing(exchangeId,members,from=get('net-from')?.value,to
    }
    box.append(row);
   }
-  box.append(node('div','Same total speed, before setup and extras. Actual bills are unknown.'),source(card,check));
+  box.append(node('div','Same total speed, before setup and extras. Actual bills are unknown.'),burstLink(members.find(m=>m[3]===100000)),source(card,check));
  }).catch(()=>{box.textContent='TorIX prices unavailable.'});
  return box;
+}
+
+function burstLink(member){
+ const plan=member?.[2]===1&&member[3]===100000&&!member[4]?1:0;
+ return link('Can a short traffic spike change the price? Try TorIX’s 95th percentile rule.','./95th-percentile-billing/?plan='+plan);
 }
 
 function line(label,value){
@@ -174,6 +179,7 @@ export function pricing(key,from,to,a,b,showHistory){
      node('p','Full-rate primary service · '+range(options)+' per year before setup, tax and facility costs.'));
     if(options.every(o=>o.orders>1))result.append(node('p','These examples repeat a published package at its list price. TorIX would need to confirm availability and pricing for multiple orders.','fine'));
     drawBill(result,options);
+    result.append(burstLink(member));
    }
    dates.replaceChildren(...pairs.map(([d,m],i)=>{
     const button=node('button',date(d)+' · '+speed(m));button.type='button';

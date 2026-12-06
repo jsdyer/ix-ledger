@@ -1,7 +1,7 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
 import {directory,matching,presetSelection,footprint,totals,columns,exportRows} from './network-model.mjs?v=2';
 import {cities,outlines} from './network-map.mjs';
-import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=2';
+import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=burst';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
 const initial=new URLSearchParams(location.search);

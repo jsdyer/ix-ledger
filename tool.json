@@ -1,7 +1,7 @@
 {
   "id": "ix-ledger",
   "title": "IX Ledger",
-  "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records and public fees at five exchanges.",
+  "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records, public fees at five exchanges and 95th percentile billing.",
   "category": "liminal-tools",
   "tags": [
     "peering",
@@ -13,6 +13,8 @@
     "ASN lookup",
     "network map",
     "port pricing",
+    "95th percentile billing",
+    "burstable ports",
     "Akamai",
     "Amazon",
     "Meta"

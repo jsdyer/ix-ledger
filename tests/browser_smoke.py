@@ -241,11 +241,31 @@ def main():
                 page.locator('#records a[aria-label="Map AS20940 across Canada"]').click()
                 page.wait_for_selector('#net-search')
                 assert page.input_value('#net-search')=='AS20940'
+                bursts(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")
         finally:
             server.shutdown()
+
+
+def bursts(page,base):
+    for width in [320,1200]:
+        page.set_viewport_size(dict(width=width,height=940))
+        page.goto(base+'95th-percentile-billing/')
+        page.wait_for_selector('#more')
+        assert page.inner_text('#p95')=='0.6 Gbps'
+        page.click('#more')
+        assert page.inner_text('#price')=='$1,750'
+        page.select_option('#plan','2')
+        assert page.inner_text('#price')=='$15,000'
+        page.goto(page.locator('#share').evaluate('e=>e.href'))
+        page.click('#less')
+        assert page.inner_text('#price')=='$9,000'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.locator('#listings a[href*="priceAsn"]').first.click()
+        page.locator('#pricing a[href*="95th-percentile"]').first.click()
+        assert '95th-percentile' in page.url
 
 
 if __name__ == "__main__":

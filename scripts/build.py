@@ -77,6 +77,8 @@ def build(root=ROOT):
         pending = [key.upper() for key, value in checks.items() if value["status"] != "matched"]
         warning = ("The latest schedule check needs review for " + ", ".join(pending) +
                    ". Use the dated examples below and confirm prices at the linked sources.") if pending else ""
+        from bursts import publish
+        publish(stage,status["end"],editions[status["end"]],checks.get("torix",{}))
         guide = stage / "port-fees/index.html"
         guide.write_text(guide.read_text(encoding="utf-8").replace("{{FEE_WARNING}}", escape(warning)), encoding="utf-8")
         (stage / ".nojekyll").touch()

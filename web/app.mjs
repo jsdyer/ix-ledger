@@ -1,5 +1,5 @@
-import {networkView} from './network.mjs?v=2';
-import {pricing,hasSchedule} from './pricing.mjs?v=2';
+import {networkView} from './network.mjs?v=burst';
+import {pricing,hasSchedule} from './pricing.mjs?v=burst';
 import {extraPanel} from './extra-fees.mjs';
 import {vanixPanel} from './vanix-fees.mjs';
 import {showMemberHistory} from './member-history.mjs';

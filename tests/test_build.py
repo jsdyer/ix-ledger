@@ -50,6 +50,17 @@ class BuildTests(unittest.TestCase):
         for day, rows in snapshots.items():
             self.assertEqual(rows, json.loads((data / f"{day}.json").read_text()))
 
+    def test_burst_example_links_and_changed_price_warning(self):
+        checks=self.root/'web/data/fee-checks.json'
+        data=json.loads(checks.read_text())
+        data['torix']['status']='changed'
+        checks.write_text(json.dumps(data))
+        build(self.root)
+        page=(self.root/'dist/95th-percentile-billing/index.html').read_text()
+        self.assertIn('flagged the price page',page)
+        self.assertIn('priceAsn=',page)
+        self.assertNotIn('{{',page)
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

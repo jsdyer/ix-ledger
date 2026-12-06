@@ -6,6 +6,7 @@ Choose an exchange and a pair of dated PeeringDB snapshots. See unique member AS
 
 <!-- coolcode:guide -->
 Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
+Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
 <!-- /coolcode:guide -->
 
 ## Follow a network across Canada
@@ -15,6 +16,12 @@ Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, t
 For selected carriers the network view links ISED’s final 2021 3500 MHz auction results to the related company. These are national spectrum awards. They never enter the exchange price calculation. Review bidder names, ASNs and official links in `web/spectrum.mjs` when revising these historical examples.
 
 The quick picks and common search aliases live in `web/network-presets.mjs`. Keep the main row short. Test new examples against the archived listings and label historical absences. An app alias such as YouTube opens the wider provider network. No individual app traffic can be inferred.
+
+## Burstable service
+
+[Try the 95th percentile calculator](https://coolcode.ca/ix-ledger/95th-percentile-billing/). The offline build joins the latest Toronto listings to a count of single interfaces at 10 or 100 Gbps. These illustrate speeds only. The example uses two fictional traffic levels in one direction and nearest rank over 8,640 complete intervals. No member traffic is inferred. Example links contain just a plan index and busy reading count.
+
+Review the [TorIX fee table](https://www.torix.ca/pricing/) and its linked service guide (especially pages 8 and 11–12) together when rates change. The weekly schedule fingerprint checks the price text and PDF link. Review the PDF contents and actual measurement terms manually. Update web/data/pricing.json, scripts/bursts.py, the standalone copy and examples, then run the regular tests. An unverified price page or expired year shows a warning. Existing full-rate subtotals remain unchanged.
 
 ## Public port fees
 

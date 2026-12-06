@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How 95th percentile billing works at TorIX | IX Ledger</title>
+<meta name="description" content="Try a traffic spike on a Toronto Internet Exchange port. See why a 10 Gbps connection can cost $750 or $1,750 a year and which reading makes the difference.">
+<link rel="canonical" href="https://coolcode.ca/ix-ledger/95th-percentile-billing/">
+<meta property="og:title" content="Can five more minutes change the price of an internet port?">
+<meta property="og:description" content="Move the traffic slider and watch the 95th percentile cross the Toronto Internet Exchange service threshold.">
+<meta property="og:url" content="https://coolcode.ca/ix-ledger/95th-percentile-billing/">
+<meta property="og:type" content="website">
+<link rel="icon" href="../exchange.svg"><link rel="stylesheet" href="burst.css">
+<script type="module" src="burst.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head><body data-tool="ix-ledger"><main>
+<nav><a href="../">← IX Ledger</a><a href="../port-fees/">Compare exchange fees</a><a href="#listings">Real network listings</a></nav>
+<header><img alt="" src="../exchange.svg" width="62" height="62"><div><small>Toronto Internet Exchange · 2026</small>
+<h1>Can five more minutes change the price of an internet port?</h1></div></header>
+<p>A network can buy a 10 Gbps port at TorIX for <strong>$750 a year</strong> and send traffic at the full speed in short bursts. If its 95th percentile consistently exceeds 1 Gbps, TorIX moves it to the <strong>$1,750</strong> tier. Try moving just one reading across the cutoff.</p>
+<section id="demo" data-rates="{{RATES}}" hidden>
+<h2>Give the network a busy month</h2>
+<label>Port and optics<select id="plan"><option value="0">10 Gbps</option><option value="1">100 Gbps · LR1</option><option value="2">100 Gbps · LR4</option></select></label>
+<p id="pattern"></p>
+<div class="buttons"><button data-n="12">One busy hour</button><button data-n="432">36 hours</button><button data-n="433">36 hours + 5 min</button><button data-n="576">48 hours</button></div>
+<label for="busy">Total busy time in 30 days · <b id="duration"></b></label>
+<input type="range" min="0" max="864" value="432" id="busy">
+<div class="buttons"><button id="less">− 5 min</button><button id="more">+ 5 min</button></div>
+<div class="scope">
+<small>All 8,640 readings · highest traffic first</small>
+<div class="strip" aria-hidden="true"></div>
+<p id="counts"></p>
+<small>At the cutoff · Gbps above each rank ↓</small>
+<div class="plot" aria-hidden="true" id="plot"></div>
+<div class="key"><span>← Set aside</span><span>Keep →</span></div>
+<div class="result" role="status" aria-atomic="true"><div><small>Reading 433 · 95th percentile</small><strong id="p95"></strong></div><div><small>Illustrative annual tier · CAD</small><strong id="price"></strong></div><p id="why"></p></div>
+</div>
+<p id="compare"></p><a id="share">Link to this example</a>
+</section>
+<section><h2>How does the 95th percentile work?</h2>
+<p>Imagine one traffic reading every five minutes for 30 days. Sort the 8,640 readings from busiest to quietest. Set aside the top 432, or 5%. The highest reading left, number 433, is the 95th percentile in this example. The busy intervals can be scattered through the month.</p>
+<p>Suppose traffic usually runs at 0.6 Gbps and jumps to 6 Gbps for exactly 36 hours. All 432 high readings drop out. Add one more busy interval and the first reading left jumps to 6 Gbps. The peak speed stays the same.</p>
+<p><strong>This is a teaching example.</strong> We use one direction, complete five-minute intervals and the nearest-rank method. Confirm sampling, traffic direction, review periods and upgrade timing with TorIX. A single simulated month cannot predict an invoice or a guaranteed amount of free burst time.</p></section>
+<section><h2>What does TorIX charge for burstable service?</h2>
+<table><caption>Annual CAD per port · G means Gbps</caption><thead><tr><th>Port</th><th>Limit at 95th</th><th>Burst tier</th><th>Full tier</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<p>Each example excludes $500 installation, tax, equipment and facility charges. The 100 Gbps options use different optical hardware and depend on location. TorIX excludes burstable service from its discounted backup port add-on.</p>
+<p>Reviewed 6 December 2026. {{NOTE}} <a href="https://www.torix.ca/pricing/">TorIX prices</a> · <a href="https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11">2026 guide to burstable service</a></p></section>
+<section id="listings"><h2>Can you tell which networks pay the lower price?</h2>
+<p>PeeringDB shows interface speeds. A listing can represent a bundle and reveals neither the traffic readings nor the contract. Follow a network to compare its listing with full-rate prices. The traffic above is fictional.</p>{{EXAMPLES}}</section>
+<footer>Calculations stay in this page. Example links include the port option and busy interval count. <a href="https://coolcode.ca/">CoolCode</a></footer>
+</main></body></html>
