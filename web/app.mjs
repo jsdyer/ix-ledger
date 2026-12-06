@@ -1,4 +1,4 @@
-import {networkView} from './network.mjs?v=burst';
+import {networkView} from './network.mjs?v=cities';
 import {pricing,hasSchedule} from './pricing.mjs?v=burst';
 import {extraPanel} from './extra-fees.mjs';
 import {vanixPanel} from './vanix-fees.mjs';

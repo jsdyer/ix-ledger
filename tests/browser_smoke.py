@@ -13,6 +13,42 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_city_picks(page,base):
+    page.goto(base+'?network=Microsoft&from=2026-11-30&to=2026-12-01#network')
+    page.wait_for_selector('#net-asns input:checked')
+    assert 'December 2016' in page.inner_text('#net-identity')
+    page.fill('#net-search','LinkedIn')
+    assert page.is_hidden('#net-body')
+    page.click('#net-recover')
+    assert 'TorIX' in page.inner_text('#net-results')
+    assert page.locator('#net-asns input:checked').input_value()=='14413'
+    page.select_option('#net-from','2026-11-30')
+    page.select_option('#net-to','2026-12-01')
+    page.click('#net-more summary')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert page.locator('#net-more [data-name="Zoom"]').count()==0
+    page.click('#net-more [data-name="Town of New Glasgow"]')
+    assert page.input_value('#net-from')=='2026-11-30'
+    assert 'Nova Scotia' in page.inner_text('#net-identity')
+    assert sorted(page.locator('#net-map button[data-city]').evaluate_all('bs=>bs.map(b=>b.dataset.city).filter(Boolean)'))==['Halifax','Toronto']
+    page.click('#net-more summary')
+    page.click('#net-more [data-name="Sun Life"]')
+    assert page.input_value('#net-from')=='2018-11-01'
+    assert 'AS46156' in page.inner_text('#net-identity')
+    assert 'QIX' in page.inner_text('#net-results')
+    page.reload()
+    page.wait_for_selector('#net-map')
+    assert page.input_value('#net-search')=='Sun Life'
+    assert page.locator('#net-more [data-name="Sun Life"]').get_attribute('aria-pressed')=='true'
+    page.fill('#net-search','Shaw')
+    assert page.locator('#net-asns input:checked').count()==1
+    assert page.locator('#net-asns input:checked').input_value()=='6327'
+    page.click('#net-more summary')
+    page.click('#net-more [data-name="Yahoo"]')
+    assert 'VANIX' in page.inner_text('#net-results')
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -204,13 +240,22 @@ def main():
                     assert page.is_visible('#net-map') and page.locator('#net-results a').count()
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 page.click('#net-more summary')
-                page.click('#net-more button:text-is("RBC")')
+                page.click('#net-more [data-name="RBC"]')
                 assert page.locator('#net-asns input:checked').count()==2
                 page.fill('#net-search','AS20940')
                 assert page.locator('#net-asns input:checked').count()==1
                 with page.expect_download() as out:
                     page.click('#net-export')
                 assert out.value.suggested_filename.endswith('.csv')
+                # Replay this archive cutoff so a future Zoom expansion or Sun Life
+                # return cannot invalidate the historical map regression.
+                pinned=json.loads((ROOT/'dist/data/editions.json').read_text())
+                pinned['dates']=[d for d in pinned['dates'] if d<='2026-12-01']
+                pinned['end']=pinned['dates'][-1]
+                pinned['editions']={d:pinned['editions'][d] for d in pinned['dates']}
+                page.route('**/data/editions.json',lambda route:route.fulfill(json=pinned))
+                check_city_picks(page,base)
+                page.unroute('**/data/editions.json')
                 page.goto(base+'?exchange=24'+span)
                 page.wait_for_selector('#networks')
                 assert page.is_hidden('#price-asn')

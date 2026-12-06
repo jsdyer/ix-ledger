@@ -5,7 +5,7 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
+Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
 <!-- /coolcode:guide -->
 
@@ -16,6 +16,14 @@ Move a simulated traffic burst by five minutes to see how the 95th percentile ca
 For selected carriers the network view links ISED’s final 2021 3500 MHz auction results to the related company. These are national spectrum awards. They never enter the exchange price calculation. Review bidder names, ASNs and official links in `web/spectrum.mjs` when revising these historical examples.
 
 The quick picks and common search aliases live in `web/network-presets.mjs`. Keep the main row short. Test new examples against the archived listings and label historical absences. An app alias such as YouTube opens the wider provider network. No individual app traffic can be inferred.
+
+### Which networks span several cities?
+
+[Map the Town of New Glasgow](https://coolcode.ca/ix-ledger/?network=Town+of+New+Glasgow#network), [Yahoo](https://coolcode.ca/ix-ledger/?network=Yahoo#network) or [Sun Life](https://coolcode.ca/ix-ledger/?network=Sun+Life&from=2018-11-01#network). The additional city picks come from a curated candidate list. On each refresh the browser counts distinct exchanges per snapshot after combining matching ASNs. A candidate needs two different known directory cities in one snapshot. Two exchanges in Toronto alone cannot qualify. The ordinary search covers all listings.
+
+The current groups show the latest snapshot’s exchange counts and preserve the chosen dates. Historical buttons explicitly select the snapshot with the most cities (then most exchanges, then latest date) and compare it with the newest one. Absence from a directory cannot establish a disconnection. Review aliases and the dated notes in `web/network-identities.mjs` when names change. Shaw excludes unrelated names such as Shawn by default.
+
+On 6 December 2026 we checked ARIN registrations for [New Glasgow](https://rdap.arin.net/registry/autnum/400200), [Sun Life](https://rdap.arin.net/registry/autnum/46156), [LinkedIn](https://rdap.arin.net/registry/autnum/14413) and [Microsoft](https://rdap.arin.net/registry/autnum/8075). [Microsoft’s annual report](https://www.microsoft.com/investor/reports/ar17/) dates the acquisition. Ownership alone does not combine directory entries.
 
 ## Burstable service
 

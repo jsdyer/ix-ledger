@@ -1,11 +1,12 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
-import {directory,matching,presetSelection,footprint,totals,columns,exportRows} from './network-model.mjs?v=2';
+import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=cities';
 import {cities,outlines} from './network-map.mjs';
 import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=burst';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
 const initial=new URLSearchParams(location.search);
-import {featured,groups,aliases} from './network-presets.mjs';
+import {featured,groups,aliases} from './network-presets.mjs?v=cities';
+import {identity} from './network-identities.mjs';
 const count=(n,s)=>fmt(n)+' '+s+(n===1?'':'s');
 const rate=n=>fmt(n)+' Gbps';
 const calendar=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -156,7 +157,7 @@ const layout=`
   <label>Later snapshot<select id="net-to"></select></label>
  </div>
  <div id="net-picks" aria-label="Example networks" role="group"></div>
- <details id="net-more"><summary>More networks, banks and public institutions</summary></details>
+ <details id="net-more"><summary>More networks across Canada · try New Glasgow, Yahoo or Sun Life</summary></details>
  <p id="net-alias" class="fine" hidden></p>
  <div class="net-nav" id="net-jumps">
   <button type="button" data-target="net-map">Map ↓</button>
@@ -164,6 +165,8 @@ const layout=`
   <button type="button" data-target="net-heading">Exchanges ↓</button>
  </div>
  <p id="net-status" role="status"></p>
+ <button type="button" id="net-recover" hidden></button>
+ <div id="net-identity"></div>
  <fieldset id="net-selection"><legend>Include these network numbers (ASNs)</legend>
   <p>Names match across the full archive. An ASN can change names or owners. Check the matches before combining them.</p>
   <div class="net-nav" id="net-all"></div>
@@ -234,6 +237,21 @@ export function networkView(editions){
     !selection.size?'Select at least one ASN to compare.':
     !found?'No selected ASN appears on either date. Try dates within the listing ranges below.':
     count(selection.size,'ASN')+' selected. Comparing '+day(from.value)+' with '+day(to.value)+'.';
+   get('net-identity').replaceChildren(...identity(selection));
+   const recover=get('net-recover');
+   recover.hidden=true;
+   if(selection.size){
+    const {widest,lastSeen}=spread(editions,selection);
+    const visibleCities=side=>new Set(result.rows.filter(r=>r[side].members.length&&r.city!=='City unlisted').map(r=>r.city)).size;
+    const suggested=widest.cities>Math.max(1,visibleCities('a'),visibleCities('b'))?widest:!found?lastSeen:null;
+    if(suggested){
+     recover.hidden=false;
+     recover.textContent='Compare '+count(suggested.count,'exchange')+' on '+day(suggested.date)+' with the latest snapshot';
+     recover.onclick=()=>{
+      from.value=suggested.date;to.value=dates.at(-1);city='';render();jumpTo('net-map');
+     };
+    }
+   }
    get('net-jumps').hidden=get('net-body').hidden=!found;
    if(found){
     summary(result,from.value,to.value);
@@ -273,7 +291,7 @@ export function networkView(editions){
    }
    bulk.replaceChildren(button('Select all',()=>checkAll(true)),button('Clear selection',()=>checkAll(false)));
    boxes.scrollTop=0;
-   for(const b of panel.querySelectorAll('#net-picks button,#net-more button'))press(b,b.textContent.toLowerCase()===search.value.trim().toLowerCase());
+   for(const b of panel.querySelectorAll('#net-picks button,#net-more button'))press(b,b.dataset.name.toLowerCase()===search.value.trim().toLowerCase());
    render();
   }
   get('net-schedules').replaceChildren(scheduleLabel,' ',link('See the fee guide and Meta example','./port-fees/'));
@@ -281,8 +299,9 @@ export function networkView(editions){
    if(jump.dataset.target==='net-fees')get('net-costs').open=true;
    jumpTo(jump.dataset.target);
   };
-  function addPick(parent,name){
+  function addPick(parent,name,historicalDate=''){
    const pick=button(name,()=>{
+    if(historicalDate){from.value=historicalDate;to.value=dates.at(-1)}
     search.value=name;city='';selectMatches(name);
     if(parent!==get('net-picks')){
      get('net-more').open=false;
@@ -290,9 +309,26 @@ export function networkView(editions){
      get('net-status').scrollIntoView({block:'nearest'});
     }
    });
+   pick.dataset.name=name;
    parent.append(pick);
+   return pick;
   }
   for(const name of featured)addPick(get('net-picks'),name);
+  const more=get('net-more'),{recent,earlier}=cityPicks(editions,entries);
+  function cityGroup(label,items,historical){
+   if(!items.length)return;
+   const row=node('div',null,'net-presets');
+   for(const item of items){
+    const pick=addPick(row,item.name,historical?item.date:'');
+    pick.className='net-city-pick';
+    pick.append(' ',node('small',(historical?day(item.date)+' · ':'')+count(item.count,'exchange')));
+   }
+   more.append(node('h3',label),row);
+  }
+  more.append(node('p','Counts show distinct exchanges on '+day(dates.at(-1))+'. These networks span at least two cities. Pick one to compare your selected dates. Other names, including Toronto-only listings, still work in search.','net-guide'));
+  cityGroup('Three or more exchanges',recent.filter(item=>item.count>=3),false);
+  cityGroup('Two exchanges',recent.filter(item=>item.count===2),false);
+  cityGroup('Earlier maps · compare the date shown with the latest snapshot',earlier,true);
   for(const [label,names] of groups){
    const row=node('div',null,'net-presets');
    for(const name of names)addPick(row,name);

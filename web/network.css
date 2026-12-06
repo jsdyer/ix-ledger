@@ -103,3 +103,10 @@
 .net-presets button[aria-pressed=true]{background:#40388e;color:#fff}
 #net-costs{margin:1rem 0;padding:1rem;border:1px solid #bac6d3;border-radius:.65rem}
 .net-row-fees{margin-top:.7rem;font-size:.94rem}
+#net-more .net-guide{margin:.45rem 0;color:var(--mute);font-size:.92rem}
+.net-presets .net-city-pick{display:inline-flex;align-items:center;gap:.5rem;flex-wrap:wrap;max-width:100%;text-align:left}
+.net-city-pick small{font-size:.8rem;font-weight:600;border-radius:.3rem;padding:.16rem .36rem;background:#e7f5ef;color:#165448}
+.net-identity{border-left:4px solid #157760;background:#eef8f5;padding:.8rem 1rem;margin:.75rem 0;color:#153c37}
+.net-identity p{margin:.25rem 0 .4rem}
+.net-identity a{font-size:.92rem;color:#303181;font-weight:700}
+#net-recover{margin:0 0 .8rem;white-space:normal}

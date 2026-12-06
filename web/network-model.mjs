@@ -1,6 +1,6 @@
 import {listedRate} from './model.mjs?v=flow1';
 
-import {aliases} from './network-presets.mjs';
+import {aliases,candidates} from './network-presets.mjs?v=cities';
 
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 
@@ -31,7 +31,9 @@ export function matching(entries,query){
 
 export function presetSelection(items,preset){
  // A plain substring search also finds Equinix Metal. Keep every match visible.
- return new Set(items.filter(m=>!['meta','facebook','instagram'].includes(preset?.toLowerCase())||[...m.names].some(n=>/\b(meta|facebook)\b/i.test(n))).map(m=>m.asn));
+ const name=preset?.toLowerCase();
+ const exact=name==='shaw'?/\bshaw\b/i:['meta','facebook','instagram'].includes(name)?/\b(meta|facebook)\b/i:null;
+ return new Set(items.filter(m=>!exact||[...m.names].some(n=>exact.test(n))).map(m=>m.asn));
 }
 
 export function cityName(raw){
@@ -76,4 +78,35 @@ export function exportRows(rows,from,to){
   }
  }
  return out;
+}
+
+// Each exchange counts once even if multiple selected ASNs appear there.
+// Never combine cities from different editions to qualify a network.
+export function spread(editions,selection){
+ let latest=null,widest=null,lastSeen=null;
+ for(const [date,exchanges] of editions){
+  const cities=new Set();
+  let count=0;
+  for(const ix of exchanges.values()){
+   if(!ix.members.some(m=>selection.has(m[0])))continue;
+   count++;
+   const city=cityName(ix.city);
+   if(city!=='City unlisted')cities.add(city);
+  }
+  latest={date,count,cities:cities.size};
+  if(count)lastSeen=latest;
+  if(!widest||latest.cities>widest.cities||(latest.cities===widest.cities&&count>=widest.count))widest=latest;
+ }
+ return {latest,widest,lastSeen};
+}
+
+export function cityPicks(editions,entries){
+ const recent=[],earlier=[];
+ for(const name of candidates){
+  const {latest,widest}=spread(editions,presetSelection(matching(entries,name),name));
+  if(latest.cities>=2)recent.push({name,...latest});
+  else if(widest.cities>=2)earlier.push({name,...widest});
+ }
+ for(const group of [recent,earlier])group.sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name));
+ return {recent,earlier};
 }

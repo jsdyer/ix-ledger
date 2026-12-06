@@ -81,3 +81,37 @@ test('ISED winning counts exclude transitioned licences and use final assignment
  assert.deepEqual(totals.VF,[6,4822000]);
  assert.deepEqual(totals.IR,[8,483000]);
 });
+
+import {cityPicks,spread} from '../web/network-model.mjs';
+
+test('city examples count separate exchanges in a single snapshot, excluding Toronto-only names',()=>{
+ const dates=JSON.parse(readFileSync(new URL('../web/data/status.json',import.meta.url))).dates.filter(d=>d<='2026-12-01');
+ const editions=new Map(dates.map(d=>[d,snapshot(d)])),entries=directory(editions);
+ const {recent,earlier}=cityPicks(editions,entries);
+ assert.deepEqual(Object.fromEntries(recent.map(r=>[r.name,r.count])),{
+  CANARIE:6,Eastlink:5,Fastly:4,'Province of New Brunswick':3,RBC:3,
+  Alibaba:2,ByteDance:2,'Cisco Umbrella':2,Fortinet:2,'Purple Cow':2,'Town of New Glasgow':2,Yahoo:2
+ });
+ assert.deepEqual(earlier.map(r=>[r.name,r.date,r.count]),[
+  ['Shaw','2020-05-01',5],['Sun Life','2018-11-01',2],['Twitch','2024-11-01',2]
+ ]);
+ for(const [name,asn] of [['Shaw',6327],['Sun Life',46156],['sunlife',46156],['SLF',46156],
+   ['LinkedIn',14413],['Province of NB',26523],['New Glasgow',400200],['U of T',239]]){
+  assert.deepEqual([...presetSelection(matching(entries,name),name)],[asn],name);
+ }
+ const zoom=spread(editions,new Set([30103]));
+ assert.equal(zoom.latest.count,2);
+ assert.equal(zoom.widest.cities,1);
+});
+
+test('a second city must coexist with the first to qualify, and new editions can change the groups',()=>{
+ const m=[[1,'Dropbox',1,1,0],[2,'Dropbox',1,1,0]];
+ const toronto=ix(1,'A','Toronto',m),west=ix(2,'B','Vancouver',m);
+ const editions=new Map([['a',byId([toronto])],['b',byId([west])]]);
+ const entries=directory(editions);
+ assert.deepEqual(cityPicks(editions,entries),{recent:[],earlier:[]});
+ editions.set('c',byId([west,toronto]));
+ assert.deepEqual(cityPicks(editions,entries).recent,[{name:'Dropbox',date:'c',count:2,cities:2}]);
+ editions.set('d',byId([]));
+ assert.equal(cityPicks(editions,entries).earlier[0].date,'c');
+});
