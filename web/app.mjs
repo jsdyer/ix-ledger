@@ -68,8 +68,10 @@ function render(cause){
  get('export').disabled=!visible.length;
  get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
 }
-async function start(){const state=await data('status');dates=state.dates;
- const bundles=await Promise.all(dates.map(d=>data(d)));editions=new Map(dates.map((d,i)=>[d,new Map(bundles[i].map(x=>[x.id,x]))]));
+async function start(){
+ const state=await data('editions');
+ dates=state.dates;
+ editions=new Map(dates.map(d=>[d,new Map(state.editions[d].map(x=>[x.id,x]))]));
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
  options('exchange',[...all.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>[x.id,x.name]),initial.get('exchange')||'863');
  options('from',dates.map(d=>[d,d]),initial.get('from')||dates.find(d=>editions.get(d).has(Number(get('exchange').value)))||dates[0]);options('to',dates.map(d=>[d,d]),initial.get('to')||dates.at(-1));

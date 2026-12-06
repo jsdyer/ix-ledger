@@ -40,6 +40,16 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_bundle_matches_each_public_snapshot(self):
+        build(self.root)
+        data = self.root / "dist/data"
+        bundle = json.loads((data / "editions.json").read_text())
+        snapshots = bundle.pop("editions")
+        self.assertEqual(bundle, json.loads((data / "status.json").read_text()))
+        self.assertEqual(list(snapshots), bundle["dates"])
+        for day, rows in snapshots.items():
+            self.assertEqual(rows, json.loads((data / f"{day}.json").read_text()))
+
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
         with self.assertRaises(ValueError): metadata(self.root)

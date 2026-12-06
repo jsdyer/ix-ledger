@@ -31,8 +31,11 @@ def main():
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
+                requests = []
+                page.on("request", lambda request: requests.append(request.url))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#title').textContent.includes('VANIX')")
+                assert [url.split('/data/')[-1] for url in requests if '/data/' in url] == ['editions.json']
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']

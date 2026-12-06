@@ -67,6 +67,12 @@ def build(root=ROOT):
         if re.search(r"\{\{[A-Z_]+\}\}", page):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
+        # Fetch the whole comparison in one request, keeping the dated downloads public.
+        editions = {day: json.loads((stage / "data" / f"{date.fromisoformat(day)}.json").read_text(encoding="utf-8"))
+                    for day in status["dates"]}
+        (stage / "data/editions.json").write_text(
+            json.dumps(dict(status, editions=editions), ensure_ascii=False, separators=(",", ":")),
+            encoding="utf-8")
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

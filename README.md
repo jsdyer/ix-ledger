@@ -18,6 +18,8 @@ The collector joins each netixlan record to its exchange LAN and exchange, limit
 
 Data are derived from PeeringDB, via [CAIDA’s PeeringDB archive](https://www.caida.org/catalog/datasets/peeringdb/) and its [dated downloads](https://data.caida.org/datasets/peeringdb-v2/). Every comparison links its two source files and live exchange record. The weekly workflow records one additional edition. Run `python scripts/refresh.py --date YYYY-MM-DD` to add a specific day. A failed import leaves the existing live site in place.
 
+The site build combines all dated PeeringDB snapshots into `dist/data/editions.json` for a single browser request. The individual dated files remain available for download.
+
 Use `node --test tests/*.test.mjs`, `python -m unittest discover -s tests` and `python scripts/build.py` for local checks and an offline site build.
 
 ## Toronto traffic records
