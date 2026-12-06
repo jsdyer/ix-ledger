@@ -6,9 +6,9 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 if __package__:
-    from . import torix
+    from . import torix, fee_checks
 else:
-    import torix
+    import torix, fee_checks
 
 DATA = Path(__file__).resolve().parents[1] / "web/data"
 BASE = "https://data.caida.org/datasets/peeringdb-v2"
@@ -58,6 +58,7 @@ def main():
         checked = torix.refresh(DATA / "torix.json", now)
         if args.torix_only:
             return 0 if checked else 1
+        compact(DATA / "fee-checks.json", fee_checks.check(now))
     day = args.date or now - timedelta(days=2)
     if args.file:
         dump = json.loads(args.file.read_bytes())

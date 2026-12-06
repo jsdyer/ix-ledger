@@ -14,11 +14,14 @@ export function table(id,headers,rows){const head=node('thead'),body=node('tbody
 export function barlist(id,rows){const max=Math.max(1,...rows.map(r=>r[1]));get(id).replaceChildren(...rows.map(([s,v])=>{const row=node('div',null,'bar'),track=node('div',null,'track'),fill=node('i',null,'fill');fill.style.width=(100*v/max)+'%';track.append(fill);row.append(node('span',s),track,node('span',fmt(v)));return row}))}
 export function link(label,url){const a=node('a',label);a.href=url;return a}
 export function csv(name,headers,records){const escape=v=>'"'+String(v??'').replaceAll('"','""')+'"';const content=[headers,...records].map(r=>r.map(escape).join(',')).join('\r\n');const a=node('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/csv;charset=utf-8'}));a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-export const initial=new URLSearchParams(location.search);
+export const initial=new URLSearchParams(globalThis.location?.search);
 export function share(ids){
  const q=new URLSearchParams();
  for(const id of ids)if(get(id).value)q.set(id,get(id).value);
- const hash=['#traffic','#ratios'].includes(location.hash)&&!get('traffic').hidden?location.hash:'';
+ const hash=['#traffic','#ratios','#pricing','#vanix-pricing'].includes(location.hash)&&
+  !get(location.hash.slice(1)).hidden?location.hash:'';
+ const priceAsn=new URLSearchParams(location.search).get('priceAsn');
+ if(priceAsn&&['#pricing','#vanix-pricing'].includes(hash))q.set('priceAsn',priceAsn);
  if(hash==='#ratios'){
   const current=new URLSearchParams(location.search);
   for(const key of ['snapshot','half','sameDay'])if(current.has(key))q.set(key,current.get(key));

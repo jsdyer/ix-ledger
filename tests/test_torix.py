@@ -59,7 +59,7 @@ class TorixTests(unittest.TestCase):
 
     def test_weekly_torix_failure_allows_peeringdb_refresh(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(refresh, "DATA", Path(temp)), \
-                patch.object(torix, "download") as fetch, patch.object(refresh, "urlopen"), \
+                patch.object(torix, "download") as fetch, patch.object(refresh, "urlopen"), patch.object(refresh.fee_checks, "check", return_value={}), \
                 patch.object(refresh, "reduce_edition", return_value=[{"members": []}]), \
                 patch.object(sys, "argv", ["refresh.py"]), patch("builtins.print"):
             path = Path(temp) / "torix.json"

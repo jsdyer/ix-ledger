@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}">
-<title>Canadian Internet Exchange Membership History | IX Ledger</title>
-<meta property="og:title" content="IX Ledger · Canadian Internet Exchange Membership History">
+<title>Canadian Peering Map, Exchange History and Port Fees | IX Ledger</title>
+<meta property="og:title" content="IX Ledger · Canadian Peering Map, Exchange History and Port Fees">
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://coolcode.ca/ix-ledger/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
 <link rel="stylesheet" href="./style.css?v=traffic3">
-<script type="module" src="./app.mjs?v=traffic4"></script>
+<link rel="stylesheet" href="./network.css?v=1">
+<link rel="stylesheet" href="./pricing.css?v=1">
+<link rel="stylesheet" href="./ledger.css?v=1">
+<script type="module" src="./app.mjs?v=network1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -21,6 +24,11 @@
 <header>
 <nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav>
 <div class="hero"><div class="intro"><h1 class="signature"><img width="64" height="64" src="./exchange.svg" alt="">{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
+<nav class="ledger-modes" aria-label="Explore IX Ledger">
+<a id="exchange-mode" href="?exchange=863#main">Compare an exchange</a>
+<a id="network-mode" href="?network=Akamai#network">Map a network</a>
+</nav>
+<p class="ledger-example"><a href="?exchange=24&amp;from=2018-11-01&amp;to=2026-12-01&amp;priceAsn=20940#pricing">What would Akamai’s 400 Gbps cost at TorIX? →</a></p>
 <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
 </div>
 <section class="leaders" hidden aria-labelledby="ranking">
@@ -32,6 +40,8 @@
 <main id="main">
 <p class="meta" id="stamp" role="status">Opening the published records…</p>
 <noscript>This application uses JavaScript. The source guide above links the public records.</noscript>
+<section id="network" hidden></section>
+<div id="exchange-view">
 <div class="filters dates">
 <label>Internet exchange<select id="exchange"></select></label>
 <label>Earlier snapshot<select id="from"></select></label>
@@ -39,6 +49,7 @@
 </div>
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2>
+<a id="price-jump" hidden>Explore network upgrades and port fees ↓</a>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>
@@ -54,6 +65,8 @@
 </div>
 <div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
 </section>
+<section id="pricing" class="panel" hidden></section>
+<section id="vanix-pricing" class="panel" hidden></section>
 <section class="panel" id="traffic" hidden aria-labelledby="tx-heading">
 <p class="tx-kicker">Toronto Internet Exchange · Traffic history</p>
 <h2 id="tx-heading" tabindex="-1">How did the TorIX traffic record change?</h2>
@@ -156,6 +169,6 @@
 <p>The bands count ASNs with listed operational interfaces. A band reaching both dates means the ASN appears in both snapshots. A short band appears at just one end. A listing could have changed several times between dates.</p>
 <p>A connection counts as changed when the number of listed interfaces, their total reported speed or the number of missing rates differs. A name change alone keeps the ASN in the same connection group. The directory cannot tell us how much traffic flowed or which networks exchanged traffic with one another.</p>
 <p id="sources"></p>
-</section><p class="fine" id="archive-credit"></p>
+</section></div><p class="fine" id="archive-credit"></p>
 </main><footer><p><a href="https://coolcode.ca/report/?tool=ix-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>

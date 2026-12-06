@@ -1,4 +1,4 @@
-import {get,node,fmt,portTotal} from './ui.mjs?v=traffic3';
+import {get,node,fmt,portTotal,link} from './ui.mjs?v=traffic3';
 import {membershipFlow,listedRate} from './model.mjs?v=flow1';
 
 const plural=(n,word)=>fmt(n)+' '+word+(n===1?'':'s');
@@ -94,11 +94,21 @@ function speedCell(member,max,when,observed){
  return box;
 }
 
-export function networkFields(rows,from,to,names,a,b){
+export function networkFields(rows,from,to,names,a,b,key,priceTarget){
  const max=Math.max(1,...rows.flatMap(r=>[r.old?.[3]||0,r.now?.[3]||0]))/1000;
  return rows.map(r=>{
   const network=node('div',r.name,'network');
   network.append(node('small','AS'+r.asn));
+  const links=node('div',null,'member-links');
+  const map=link('Map network','?'+new URLSearchParams({network:'AS'+r.asn,from,to})+'#network');
+  map.setAttribute('aria-label','Map AS'+r.asn+' across Canada');
+  links.append(map);
+  if(priceTarget){
+   const fees=link('Port fees','?'+new URLSearchParams({exchange:key,from,to,priceAsn:r.asn})+'#'+priceTarget);
+   fees.setAttribute('aria-label','Compare port fees for AS'+r.asn);
+   links.append(fees);
+  }
+  network.append(links);
   const status=node('span',names[r.change],'status');
   status.dataset.kind=r.change;
   return [network,status,speedCell(r.old,max,from,a),speedCell(r.now,max,to,b)];

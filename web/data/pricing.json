@@ -1,0 +1,26 @@
+{
+  "year": 2026,
+  "checked": "2026-12-06",
+  "source": "https://www.torix.ca/pricing/",
+  "guide": "https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf",
+  "plans": [
+    {"gbps":10,"ports":1,"optics":"","annual":1750,"setup":500,"backup":750},
+    {"gbps":10,"ports":2,"optics":"","annual":3500,"setup":1000,"backup":1500},
+    {"gbps":10,"ports":4,"optics":"","annual":7000,"setup":2000,"backup":3000},
+    {"gbps":25,"ports":1,"optics":"","annual":3500,"setup":500,"backup":1500},
+    {"gbps":100,"ports":1,"optics":"LR1","annual":12000,"setup":500,"backup":3750},
+    {"gbps":100,"ports":2,"optics":"LR1","annual":20400,"setup":1000,"backup":6250},
+    {"gbps":100,"ports":3,"optics":"LR1","annual":28800,"setup":1500,"backup":8750},
+    {"gbps":100,"ports":4,"optics":"LR1","annual":36000,"setup":2000,"backup":11250},
+    {"gbps":100,"ports":1,"optics":"LR4","annual":15000,"setup":500,"backup":3750},
+    {"gbps":100,"ports":2,"optics":"LR4","annual":25000,"setup":1000,"backup":6250},
+    {"gbps":100,"ports":3,"optics":"LR4","annual":35000,"setup":1500,"backup":8750},
+    {"gbps":100,"ports":4,"optics":"LR4","annual":45000,"setup":2000,"backup":11250},
+    {"gbps":400,"ports":1,"optics":"","annual":35000,"setup":500,"backup":11250}
+  ],
+  "subrates": [
+    {"gbps":10,"threshold":1,"optics":"","annual":750,"setup":500},
+    {"gbps":100,"threshold":30,"optics":"LR1","annual":7500,"setup":500},
+    {"gbps":100,"threshold":30,"optics":"LR4","annual":9000,"setup":500}
+  ]
+}

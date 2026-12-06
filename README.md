@@ -5,14 +5,30 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-Choose an exchange and two dates. Select a band to see the networks that appeared, disappeared or changed connections. For TorIX, graph the standing traffic record as a share of listed port speeds. Select a dot to see when the record was set and how many speeds are missing. Filter to matching dates, try the half-speed scenario or download the calculations. The ratio cannot establish actual utilization.
+Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Toronto and Vancouver show what comparable ports would cost at published rates. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 <!-- /coolcode:guide -->
+
+## Follow a network across Canada
+
+[Map Akamai](https://coolcode.ca/ix-ledger/?network=Akamai&from=2018-11-01&to=2026-12-01#network) or enter a name or ASN. The same weekly snapshots power both views. Search matches names across dates and follows the selected ASNs through renames. Check the individual matches before combining them. The exchange cities are approximate. The map uses simplified public-domain Natural Earth 1:50m boundaries for southern Canada. Review city labels in `web/network-map.mjs` when coverage changes. PeeringDB does not identify every private interconnection, facility, traffic path or bilateral agreement. A missing exchange, an absent listing and an undisclosed speed have different meanings. The map, city filter, dated links and CSV let readers inspect the underlying listings.
+
+For selected carriers the network view links ISED’s final 2021 3500 MHz auction results to the related company. These are national spectrum awards. They never enter the exchange price calculation. Review bidder names, ASNs and official links in `web/spectrum.mjs` when revising these historical examples.
+
+## Public port fees
+
+[Explore AS20940 at TorIX](https://coolcode.ca/ix-ledger/?exchange=24&from=2018-11-01&to=2026-12-01&priceAsn=20940#pricing). The history shows first and last observations and intervening listing changes. Shares divide known member speed by known exchange speed on each date. Changes between observations can be missed. No upgrade date, actual wiring or bill is inferred.
+
+The [TorIX schedule](https://www.torix.ca/pricing/) and [VANIX schedule](https://vanix.ca/fee-schedule/) give comparable Canadian-dollar examples. Interface counts can differ from physical port counts. Public full-rate packages with the same total speed need not be available at the same site. Historical listings can be priced at the stated schedule for comparison. Actual orders, installation waivers, backup links, taxes, facility cross-connects and equipment can change the bill. Unknown speeds and unsupported packages receive no price. The network subtotal covers all cities in the selection and skips schedules that failed their latest check or changed. VANIX separately shows historical published rates.
+
+The ordinary weekly refresh checks the main text and PDF links on each HTML fee page against reviewed fingerprints in `scripts/reviewed-fees.json`. A changed page or failed check warns readers and leaves the last reviewed schedule intact. This check detects page changes, including unrelated text edits. It cannot verify a replacement PDF at an unchanged URL or infer new terms. Review changes manually against the official schedule, revise `web/data/pricing.json` or `web/vanix-fees.mjs`, update the review date, examples and tests, then record the new fingerprint. Run `python -c "from scripts.fee_checks import check; from scripts.refresh import compact, DATA; from datetime import datetime, timezone; compact(DATA/'fee-checks.json', check(datetime.now(timezone.utc).date()))"` to print fingerprints and regenerate the status file. Recheck after updating the baseline. Build and test before publishing. No visitor request contacts the fee pages unless a source link is followed.
+
+## Exchange comparisons
 
 The diagram counts each ASN once per snapshot. Shared bands span both dates. Short bands show listings seen on just one date. The four group totals always describe the whole exchange. Name and second-exchange filters narrow the table and its CSV only. The smaller bars compare reported interface speeds on one scale across the visible rows. Missing rates remain labelled.
 
 Data retrieved gives the UTC date of the latest data refresh. The adjacent snapshot date is the latest archived observation available here. Neither date claims that every listing changed that day.
 
-The launch has seven archive editions between 2018 and 2026. The November 18 edition has 28 Canadian exchanges and 931 distinct ASN/exchange pairs. Dates between the stored editions have no observation here. An exchange missing entirely from one edition receives an unknown baseline. A recorded exchange with zero listed networks can legitimately have zero members.
+The archive starts in November 2018. The number of exchanges and the coverage of individual networks vary by date. Dates between the stored editions have no observation here. An exchange missing entirely from one edition receives an unknown baseline. A recorded exchange with zero listed networks can legitimately have zero members.
 
 The collector joins each netixlan record to its exchange LAN and exchange, limiting the result to Canadian exchange records. It ignores deleted records and interfaces explicitly marked nonoperational, groups multiple interfaces by ASN and sums their disclosed positive speeds in decimal Mbps before showing Gbps. Counts describe self-reported directory presence. Unknown interface speeds remain visible. A different ASN can represent a related organization. A listing alone cannot establish bilateral peering, traffic volume or the location of an individual member’s traffic.
 

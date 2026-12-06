@@ -1,0 +1,41 @@
+#pricing{border-top:4px solid #98632b;scroll-margin-top:.75rem}
+#pricing h2{margin:.35rem 0}
+.fee-eyebrow{color:#784514;font:700 .78rem/1.4 ui-monospace,monospace;letter-spacing:.055em}
+.fee-select{display:block;font-weight:700;margin:1rem 0}
+.fee-select select{display:block;width:min(100%,32rem);margin-top:.3rem;font-weight:400}
+.fee-dates{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.2rem 0}
+.fee-dates button,.fee-choice{background:white;color:#342964;border:1px solid #776e99;white-space:normal;min-height:44px}
+.fee-dates button:hover,.fee-choice:hover{outline:2px solid #776e99;outline-offset:1px}
+.fee-dates button[aria-pressed=true],.fee-choice[aria-pressed=true]{background:#403581;color:white;border-color:#403581}
+.fee-dates button[aria-pressed=true]::before,.fee-choice[aria-pressed=true] .fee-name::before{content:'✓ '}
+.fee-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem;align-items:start;margin:1rem 0;font-variant-numeric:tabular-nums}
+.fee-options{display:grid;gap:.65rem;min-width:0}
+.fee-choice{display:flex;flex-wrap:wrap;gap:.35rem .7rem;justify-content:space-between;text-align:left;width:100%;padding:.85rem}
+.fee-track{flex-basis:100%;height:.55rem;border-radius:.2rem;overflow:hidden;background:#e2e6ed}
+.fee-bar{display:block;height:100%;background:#497e70}
+.fee-choice[aria-pressed=true] .fee-track{background:#252149}
+.fee-choice[aria-pressed=true] .fee-bar{background:#7fead1}
+.fee-bill{min-width:0;background:#151c35;color:white;padding:clamp(.8rem,2vw,1.2rem);border-radius:.6rem}
+.fee-check{display:flex;align-items:center;gap:.55rem;cursor:pointer;min-height:44px}
+.fee-check input{accent-color:#7fead1;flex:none;width:1.2rem;height:1.2rem;margin:0}
+.fee-bill h4{color:white;margin:.45rem 0}
+.fee-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .7rem;padding:.25rem 0}
+.fee-bill .fee-line:last-of-type{border-top:1px solid #99a7c0;margin-top:.4rem;color:#80eed1;font-weight:700;font-size:1.25rem}
+.fee-bill small{display:block;color:#d1daec;font-size:.89rem;margin-top:.6rem}
+.fee-bill p{color:#ffce8b;margin:.65rem 0 0}
+.fee-summary{overflow-wrap:anywhere;font-size:.9rem;line-height:1.5}
+.fee-source{font-size:.88rem;margin:.45rem 0}
+.fee-warning{display:block;color:#733c09;background:#fff0ce;padding:.4rem .6rem;border-left:4px solid #a95c12;margin:.5rem 0}
+.fee-warning[hidden]{display:none}
+@media(max-width:680px){.fee-grid{grid-template-columns:minmax(0,1fr)}}
+@media(forced-colors:active){.fee-dates button[aria-pressed=true],.fee-choice[aria-pressed=true]{outline:2px solid Highlight}}
+.fee-short{background:transparent;border:none;padding:.25rem 0;margin-bottom:.5rem;color:var(--accent);text-decoration:underline;text-underline-offset:.2em;text-align:left;white-space:normal}
+.fee-dates{scroll-margin-top:1rem}
+.fee-total{background:#fffbf2;border:1px solid #cdb988;border-left:4px solid #98632b;border-radius:.6rem;margin:1rem 0;padding:clamp(.8rem,2vw,1.2rem);overflow-wrap:anywhere}
+.fee-total h3{margin:0 0 .4rem}
+.fee-total .fee-number{font-size:clamp(1.25rem,3vw,2rem);line-height:1.25;color:#664011;letter-spacing:-.025em}
+.fee-total p{margin:.4rem 0}
+.fee-total .fee-line{border-top:1px solid #dfd4bc;font-variant-numeric:tabular-nums}
+.fee-total .fee-line small{flex-basis:100%;color:var(--mute)}
+.fee-total details{margin:.6rem 0 0}
+.fee-total ul{padding-left:1.2rem;margin:.4rem 0 0}

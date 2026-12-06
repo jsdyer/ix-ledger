@@ -1,14 +1,21 @@
 {
   "id": "ix-ledger",
   "title": "IX Ledger",
-  "description": "Pick a Canadian internet exchange and two dates. Follow the bands to see which networks appeared, disappeared or changed their listed connections.",
+  "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records and public port fees in Toronto and Vancouver.",
   "category": "liminal-tools",
   "tags": [
     "peering",
     "VANIX",
     "CANIX",
     "TorIX",
-    "internet exchanges"
+    "internet exchanges",
+    "PeeringDB",
+    "ASN lookup",
+    "network map",
+    "port pricing",
+    "Akamai",
+    "Amazon",
+    "Meta"
   ],
   "icon": "network",
   "url": "/ix-ledger/",
@@ -17,7 +24,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CAIDA’s dated PeeringDB archives record exchange locations, network names and self-reported interface speeds. TorIX also publishes aggregate traffic milestones for Toronto.",
+    "detail": "CAIDA archives PeeringDB listings and reported speeds. TorIX publishes traffic milestones. Toronto and Vancouver fee schedules show example costs in Canadian dollars.",
     "cadence": "Weekly",
     "probes": [
       {

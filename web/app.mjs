@@ -1,7 +1,11 @@
+import {networkView} from './network.mjs?v=1';
+import {pricing} from './pricing.mjs';
+import {vanixPanel} from './vanix-fees.mjs';
+import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic3';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=network1';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=traffic3';
+import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
@@ -37,6 +41,13 @@ function render(cause){
  if(from>to){if(cause==='from')get('to').value=from;else get('from').value=to;from=get('from').value;to=get('to').value}
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
+ const history=(box,asn)=>showMemberHistory(box,editions,key,asn,from,to);
+ pricing(key,from,to,a,b,history);
+ vanixPanel(key,from,to,a,b,history);
+ const priceTarget=key===24?'pricing':key===863?'vanix-pricing':null;
+ get('price-jump').hidden=!priceTarget;
+ get('price-jump').href='#'+(priceTarget||'');
+ get('network-mode').href='?'+new URLSearchParams({network:'Akamai',from,to})+'#network';
  const previous=get('outside').options.length?get('outside').value:initial.get('outside');
  options('outside',[['','No exchange filter'],...[...editions.get(to).values()].filter(x=>x.id!==key).map(x=>[x.id,x.name])],previous);
  // Without a later exchange listing the cross-exchange filter has no meaning.
@@ -62,7 +73,7 @@ function render(cause){
  visible=usable(rows,get('change').value,get('query').value,other);
  get('reset').hidden=get('change').value==='all'&&!other&&!get('query').value;
  get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+other.name+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
- table('records',['Network','Change',from,to],networkFields(visible,from,to,names,a,b));
+ table('records',['Network','Change',from,to],networkFields(visible,from,to,names,a,b,key,priceTarget));
  get('records').parentElement.scrollTop=0;
  get('jump').textContent='View matching networks ('+fmt(visible.length)+') ↓';
  get('export').disabled=!visible.length;
@@ -72,13 +83,20 @@ async function start(){
  const state=await data('editions');
  dates=state.dates;
  editions=new Map(dates.map(d=>[d,new Map(state.editions[d].map(x=>[x.id,x]))]));
+ get('archive-credit').replaceChildren('The CAIDA UCSD PeeringDB Dataset, '+state.dates[0]+' to '+state.dates.at(-1)+'. ',link('CAIDA dataset record','https://www.caida.org/catalog/datasets/peeringdb/'));
+ get('stamp').textContent=state.exchanges+' exchanges in the latest edition · '+dates.length+' snapshots · Updated weekly';
+ const byNetwork=initial.has('network')||location.hash==='#network';
+ get(byNetwork?'network-mode':'exchange-mode').setAttribute('aria-current','page');
+ get('exchange-view').hidden=byNetwork;
+ if(byNetwork){
+  document.title='Canadian network map by company or ASN | IX Ledger';
+  return networkView(editions);
+ }
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
  options('exchange',[...all.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>[x.id,x.name]),initial.get('exchange')||'863');
  options('from',dates.map(d=>[d,d]),initial.get('from')||dates.find(d=>editions.get(d).has(Number(get('exchange').value)))||dates[0]);options('to',dates.map(d=>[d,d]),initial.get('to')||dates.at(-1));
  if([...get('change').options].some(o=>o.value===initial.get('change')))get('change').value=initial.get('change');
  get('query').value=initial.get('query')||'';
- get('archive-credit').replaceChildren('The CAIDA UCSD PeeringDB Dataset, '+state.dates[0]+' to '+state.dates.at(-1)+'. ',link('CAIDA dataset record','https://www.caida.org/catalog/datasets/peeringdb/'));
- get('stamp').textContent=state.exchanges+' exchanges in the latest edition · '+dates.length+' snapshots · Updated weekly';
  for(const button of get('groups').querySelectorAll('button')){
   button.onclick=()=>{
    get('change').value=get('change').value===button.dataset.kind?'all':button.dataset.kind;

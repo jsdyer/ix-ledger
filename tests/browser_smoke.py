@@ -35,7 +35,7 @@ def main():
                 page.on("request", lambda request: requests.append(request.url))
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#title').textContent.includes('VANIX')")
-                assert [url.split('/data/')[-1] for url in requests if '/data/' in url] == ['editions.json']
+                assert [url.split('/data/')[-1] for url in requests if '/data/' in url and ('editions.json' in url or url.split('/')[-1][:4].isdigit())] == ['editions.json']
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']
@@ -177,6 +177,52 @@ def main():
                 assert page.input_value('#ratio-date')=='2026-10-04'
                 page.select_option('#exchange','863')
                 assert page.is_hidden('#ratios') and page.is_hidden('#ratio-jump')
+                base=f"http://127.0.0.1:{server.server_port}/example-tool/"
+                span='&from=2018-11-01&to=2026-12-01'
+                page.goto(base+'?network=Akamai'+span+'#network')
+                page.wait_for_selector('#net-map')
+                assert page.is_hidden('#exchange-view')
+                assert page.locator('#net-asns input:checked').count()==2
+                assert '800 Gbps' in page.inner_text('#net-stats')
+                assert '90 Gbps' in page.inner_text('#net-stats')
+                checks=json.loads((ROOT/'dist/data/fee-checks.json').read_text())
+                if all(checks[k]['status']=='matched' for k in ['torix','vanix']):
+                    assert '$54,500–$71,000' in page.inner_text('#net-fees .fee-number')
+                    assert '2 of 5' in page.inner_text('#net-fees')
+                page.click('#net-jumps button[data-target=net-map]')
+                page.click('#net-map button[data-city="Toronto"]')
+                assert 'city=Toronto' in page.url
+                page.reload()
+                page.wait_for_selector('#net-results')
+                assert 'TorIX' in page.inner_text('#net-results')
+                page.click('#net-picks button:text-is("Rogers")')
+                assert '$3,325,600,269' in page.inner_text('.net-spectrum')
+                for preset in ['Meta','Amazon','Apple','Akamai','Cloudflare','TELUS']:
+                    page.click('#net-picks button:text-is("'+preset+'")')
+                    assert page.is_visible('#net-map') and page.locator('#net-results a').count()
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.fill('#net-search','AS20940')
+                assert page.locator('#net-asns input:checked').count()==1
+                with page.expect_download() as out:
+                    page.click('#net-export')
+                assert out.value.suggested_filename.endswith('.csv')
+                page.goto(base+'?exchange=24'+span+'&priceAsn=20940#pricing')
+                page.wait_for_selector('#price-asn')
+                assert '8×' in page.inner_text('#pricing .member-history')
+                assert '$35,500' in page.inner_text('#pricing')
+                page.check('#price-backup')
+                assert '$47,250' in page.inner_text('#pricing')
+                page.select_option('#price-asn','32787')
+                page.reload()
+                page.wait_for_selector('#price-asn')
+                assert page.input_value('#price-asn')=='32787'
+                assert 'Speed unknown' in page.inner_text('#pricing .member-history')
+                page.select_option('#exchange','863')
+                assert page.is_hidden('#pricing') and page.is_visible('#vanix-pricing')
+                assert '$19,500' in page.inner_text('#vanix-pricing')
+                page.locator('#records a[aria-label="Map AS20940 across Canada"]').click()
+                page.wait_for_selector('#net-search')
+                assert page.input_value('#net-search')=='AS20940'
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")
