@@ -1,6 +1,8 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
 import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=fees2';
-import {cities,outlines} from './network-map.mjs';
+import {cityPlot} from './city-plot.mjs';
+import {label as exchangeLabel} from './exchange-names.mjs';
+import {cities} from './network-map.mjs';
 import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=fees2';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
@@ -14,7 +16,7 @@ const day=d=>calendar.format(new Date(d));
 const button=(label,click)=>{
  const b=node('button',label);b.type='button';b.onclick=click;return b;
 };
-function jumpTo(id){const target=get(id);target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
+function jumpTo(id){const target=get(id);if(id==='net-map')target.querySelector('details').open=true;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
 const press=(b,on)=>b.setAttribute('aria-pressed',String(on));
 const listURL=(id,from,to,asn)=>'?' + new URLSearchParams({exchange:id,from,to,...(asn?{query:'AS'+asn}:{})})+'#main';
 const details=r=>count(r.ports,'interface')+(r.missing?' · '+fmt(r.missing)+' with no speed':'');
@@ -49,18 +51,12 @@ function summary(result,from,to){
  story.hidden=!best;
  if(best){
   const {row,m,old}=best;
-  story.replaceChildren(m[1]+' (AS'+m[0]+') at '+row.name+' went from ',
+  story.replaceChildren(m[1]+' (AS'+m[0]+') at '+exchangeLabel(row.b.ix||row.a.ix)+' went from ',
    node('strong',rate(old[3]/1000)+' to '+rate(m[3]/1000)+' ('+fmt(m[3]/old[3])+'×)'),
    '. This was the largest increase for a selected ASN at one exchange with complete speeds on both dates.');
  }
 }
 
-function svg(tag,attrs,text){
- const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
- for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
- if(text!=null)el.textContent=text;
- return el;
-}
 function drawMap(rows,selected,onSelect){
  const groups=new Map();
  for(const row of rows){
@@ -68,12 +64,12 @@ function drawMap(rows,selected,onSelect){
   groups.get(row.city).push(row);
  }
  const order=[...cities.keys()].filter(c=>groups.has(c)).concat([...groups.keys()].filter(c=>!cities.has(c)));
- const map=get('net-map'),plot=svg('svg',{viewBox:'0 0 1068 400','aria-hidden':'true'});
- for(const d of outlines)plot.append(svg('path',{d,class:'net-land','fill-rule':'evenodd'}));
+ const map=get('net-map'),{plot,add}=cityPlot();
+ const graphic=node('details');graphic.open=map.querySelector('details')?.open??true;
+ graphic.append(node('summary','Map of listed cities'),plot);
  const controls=node('div',null,'net-cities'),all=button('All cities',()=>onSelect(''));
  all.dataset.city='';press(all,!selected);controls.append(all);
  const unknown=[];
- const lines=svg('g',{}),pins=svg('g',{});plot.append(lines,pins);
  for(const [i,city] of order.entries()){
   const group=groups.get(city),a=totals(group,'a'),b=totals(group,'b');
   const status=a.count&&b.count?'Both dates':b.count?'Later only':'Earlier only';
@@ -86,22 +82,11 @@ function drawMap(rows,selected,onSelect){
   control.append(node('b',String(i+1)),document.createTextNode(city),node('small',status),node('small',b.count?speed(b):speed(a),'net-mobile-rate'));
   control.title=description;controls.append(control);
   if(!cities.has(city)){unknown.push(city);continue}
-  const [x,y,lx,ly]=cities.get(city);
-  const mark=svg('g',{'data-period':category,class:'net-pin'+(city===selected?' chosen':'')});
-  mark.append(svg('title',{},description));
-  lines.append(svg('line',{x1:x,y1:y,x2:lx,y2:ly,class:'net-leader'}));
-  mark.append(svg('circle',{cx:x,cy:y,r:7,class:'net-dot'}),
-   svg('rect',{x:lx-64,y:ly-24,width:128,height:48,rx:8,class:'net-label'}),
-   svg('text',{x:lx,y:ly-3,class:'net-place'},city),
-   svg('text',{x:lx,y:ly+15,class:'net-value',...(label.length>13?{textLength:109,lengthAdjust:'spacingAndGlyphs'}:{})},label),
-   svg('circle',{cx:lx,cy:ly,r:23,class:'net-number'}),
-   svg('text',{x:lx,y:ly+11,class:'net-number'},i+1));
-  mark.onclick=toggle;
-  pins.append(mark);
+  add(city,i,selected,category,label,description,toggle);
  }
  map.replaceChildren(button('Change network ↑',()=>jumpTo('net-search')),node('h3','Where do the listings appear?'),
   node('p','Select a city to filter the exchanges below. Totals above always cover all cities.'),
-  plot,controls);
+  graphic,controls);
  if(selected){
   const group=groups.get(selected),summary=node('div',null,'net-city-note');
   const jump=button('See '+selected+' exchanges ↓',()=>jumpTo('net-heading'));
@@ -126,9 +111,9 @@ function speedBlock(m,observed,date,max,side){
 }
 function exchangeCard(row,from,to,max){
  const card=node('article',null,'net-ix'),heading=node('h4');
- heading.append(link(row.name,listURL(row.id,from,to)),' · '+row.city);
+ heading.append(link(exchangeLabel(row.b.ix||row.a.ix),listURL(row.id,from,to)));
  card.append(heading);
- if(row.a.ix&&row.a.ix.name!==row.name)card.append(node('p','Earlier name in the directory · '+row.a.ix.name));
+ if(row.a.ix&&row.a.ix.name!==row.name)card.append(node('p','Earlier name in the directory · '+exchangeLabel(row.a.ix)));
  const asns=new Set([...row.b.members,...row.a.members].map(m=>m[0]));
  for(const asn of asns){
   const a=row.a.members.find(m=>m[0]===asn),b=row.b.members.find(m=>m[0]===asn);

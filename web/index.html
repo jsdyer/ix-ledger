@@ -12,10 +12,10 @@
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
 <link rel="stylesheet" href="./style.css?v=traffic3">
-<link rel="stylesheet" href="./network.css?v=cities">
+<link rel="stylesheet" href="./network.css?v=places">
 <link rel="stylesheet" href="./pricing.css?v=fees2">
 <link rel="stylesheet" href="./ledger.css?v=2">
-<script type="module" src="./app.mjs?v=fees2"></script>
+<script type="module" src="./app.mjs?v=places"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -46,8 +46,13 @@
 <label>Earlier snapshot<select id="from"></select></label>
 <label>Later snapshot<select id="to"></select></label>
 </div>
+<details id="exchange-map"><summary>Choose an exchange on the map</summary>
+<p>Select a city, then an exchange. Counts include historical listings. Each marker shows an approximate directory city. A virtual exchange may have no physical site there.</p>
+<div id="exchange-plot"></div>
+<small>Ottawa includes Ottawa–Gatineau listings. Map boundaries from Natural Earth.</small>
+</details>
 <section class="panel comparison" aria-labelledby="title">
-<h2 id="title" tabindex="-1"></h2>
+<h2 id="title" tabindex="-1"></h2><p id="exchange-note" class="fine"></p>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>

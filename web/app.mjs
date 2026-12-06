@@ -1,14 +1,16 @@
-import {networkView} from './network.mjs?v=fees2';
+import {networkView} from './network.mjs?v=places';
+import {label,shortName} from './exchange-names.mjs';
+import {exchangePicker} from './exchange-picker.mjs';
 import {pricing,hasSchedule} from './pricing.mjs?v=fees2';
 import {extraPanel} from './extra-fees.mjs?v=fees2';
 import {vanixPanel} from './vanix-fees.mjs?v=fees2';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=network2';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=places';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query'];
-let editions=new Map(),dates=[],visible=[];
+let editions=new Map(),dates=[],visible=[],updateMap;
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
 // Rank distinct member ASNs in the later edition. Preserve keyboard focus
 // when the active exchange changes without replacing the ranking.
@@ -23,8 +25,8 @@ function rankExchanges(date, selected) {
    button.type='button';
    button.dataset.exchange=exchange.id;
    bar.style.setProperty('--share',100*exchange.members.length/Math.max(1,top[0].members.length)+'%');
-   button.append(node('span',exchange.name),bar,node('strong',fmt(exchange.members.length)));
-   button.setAttribute('aria-label',exchange.name+', '+exchange.members.length+' listed networks');
+   button.append(node('span',shortName(exchange)),bar,node('strong',fmt(exchange.members.length)));
+   button.setAttribute('aria-label',label(exchange)+', '+exchange.members.length+' listed networks');
    button.onclick=()=>{
     get('exchange').value=exchange.id;
     render('exchange');
@@ -46,7 +48,7 @@ function render(cause){
  const priceTarget=key===24?'pricing':key===863?'vanix-pricing':hasSchedule(key)?'extra-pricing':null;
  const panel=get('fee-panel');
  panel.hidden=!priceTarget;
- get('fee-label').textContent=name.name+' · Network speed history and public fees';
+ get('fee-label').textContent=shortName(name)+' · Network speed history and public fees';
  if(!cause&&location.hash==='#'+priceTarget)panel.open=true;
  pricing(key,from,to,a,b,history);
  vanixPanel(key,from,to,a,b,history);
@@ -54,14 +56,14 @@ function render(cause){
  if(!cause&&priceTarget&&location.hash==='#'+priceTarget)requestAnimationFrame(()=>get(priceTarget).scrollIntoView());
  get('network-mode').href='?'+new URLSearchParams({network:'Akamai',from,to})+'#network';
  const previous=get('outside').options.length?get('outside').value:initial.get('outside');
- options('outside',[['','No exchange filter'],...[...editions.get(to).values()].filter(x=>x.id!==key).map(x=>[x.id,x.name])],previous);
+ options('outside',[['','No exchange filter'],...[...editions.get(to).values()].filter(x=>x.id!==key).map(x=>[x.id,label(x)])],previous);
  // Without a later exchange listing the cross-exchange filter has no meaning.
  if(!b)get('outside').value='';
  get('outside').disabled=!b;
  get('change').disabled=!a||!b||from===to;
  if(get('change').disabled)get('change').value='all';
  const other=editions.get(to).get(Number(get('outside').value));
- get('title').textContent=name.name+(name.city?' · '+name.city:'');
+ get('title').textContent=label(name);
  const rows=compare(a,b);
  drawComparison(a,b,from,to,rows,get('change').value,names);
  traffic(key,from,to,a,b,rows,editions,(left,right)=>{
@@ -69,6 +71,13 @@ function render(cause){
  });
  const available=dates.filter(d=>editions.get(d).has(key));
  const first=available[0],last=available.at(-1);
+ const latest=editions.get(dates.at(-1)).has(key);
+ const aliases=[...new Set(available.map(d=>editions.get(d).get(key).name))].filter(n=>n!==name.name);
+ get('exchange-note').textContent=(latest?'':'Historical listing. Last seen here on '+last+'. ')+
+  (aliases.length?'Other names in these snapshots include '+aliases.join(', ')+'. ':'')+
+  (key===4196?'PeeringDB listed Montreal for this virtual exchange and recorded no facilities in its November 1, 2023 entry. ':'')+
+  'PeeringDB exchange '+key+'.';
+ updateMap(key,to);
  const range=get('range');
  range.hidden=from===first&&to===last;
  if(available.length===1)get('coverage').textContent='This exchange appears in just one snapshot, on '+first+'.';
@@ -77,12 +86,12 @@ function render(cause){
  barlist('timeline',available.map(d=>[d,editions.get(d).get(key).members.length]));
  visible=usable(rows,get('change').value,get('query').value,other);
  get('reset').hidden=get('change').value==='all'&&!other&&!get('query').value;
- get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+other.name+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
+ get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+label(other)+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
  table('records',['Network','Change',from,to],networkFields(visible,from,to,names,a,b,key,priceTarget));
  get('records').parentElement.scrollTop=0;
  get('jump').textContent='View matching networks ('+fmt(visible.length)+') ↓';
  get('export').disabled=!visible.length;
- get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
+ get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',latest?link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key):link('Last archived exchange entry · '+last+' (large JSON file)',archiveUrl(last)),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
 }
 async function start(){
  const state=await data('editions');
@@ -98,7 +107,18 @@ async function start(){
   return networkView(editions);
  }
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
- options('exchange',[...all.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(x=>[x.id,x.name]),initial.get('exchange')||'863');
+ const choices=[...all.values()].sort((a,b)=>a.name.localeCompare(b.name));
+ const latest=editions.get(dates.at(-1));
+ const choiceLabel=x=>{
+  const seen=dates.filter(d=>editions.get(d).has(x.id));
+  const aliases=[...new Set(seen.map(d=>editions.get(d).get(x.id).name))].filter(n=>n!==x.name);
+  return label(x)+(aliases.length?' · Also listed as '+aliases.join(', '):'')+
+   (latest.has(x.id)?'':' · Historical, last seen '+seen.at(-1));
+ };
+ options('exchange',choices.map(x=>[x.id,choiceLabel(x)]),initial.get('exchange')||'863');
+ updateMap=exchangePicker(choices,editions,key=>{
+  get('exchange').value=key;get('exchange-map').open=false;render('exchange');get('title').focus();
+ });
  options('from',dates.map(d=>[d,d]),initial.get('from')||dates.find(d=>editions.get(d).has(Number(get('exchange').value)))||dates[0]);options('to',dates.map(d=>[d,d]),initial.get('to')||dates.at(-1));
  if([...get('change').options].some(o=>o.value===initial.get('change')))get('change').value=initial.get('change');
  get('query').value=initial.get('query')||'';

@@ -118,7 +118,7 @@ def main():
                 leaders.first.click()
                 assert page.input_value('#exchange') == leaders.first.get_attribute('data-exchange')
                 assert leaders.first.get_attribute('aria-pressed') == 'true'
-                page.select_option('#exchange',label='CANIX Charlottetown')
+                page.select_option('#exchange','5088')
                 assert page.is_hidden('#groups')
                 assert page.is_disabled('#change')
                 page.click('#range')
@@ -215,6 +215,23 @@ def main():
                 assert page.is_hidden('#ratios') and page.is_hidden('#ratio-jump')
                 base=f"http://127.0.0.1:{server.server_port}/example-tool/"
                 span='&from=2018-11-01&to=2026-12-01'
+                assert not page.locator('#exchange-map').evaluate('e=>e.open')
+                page.goto(base+'#exchange-map')
+                page.wait_for_selector('#exchange-plot svg')
+                assert 'FVIXP · Montreal, QC — Free Virtual Internet Exchange' in page.inner_text('#exchange')
+                page.click('#exchange-plot button[data-city="Montreal"]')
+                assert 'mapCity=Montreal' in page.url
+                page.reload()
+                page.wait_for_selector('#exchange-plot .exchange-choices button')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.locator('#exchange-plot .exchange-choices button').filter(has_text='FVIXP').click()
+                assert 'exchange=4196' in page.url and 'mapCity=' not in page.url
+                assert 'Free Virtual Internet Exchange' in page.inner_text('#title')
+                assert 'recorded no facilities' in page.inner_text('#exchange-note')
+                page.click('#range')
+                assert page.input_value('#from')=='2023-10-30' and page.input_value('#to')=='2023-11-01'
+                assert 'Montreal' in page.inner_text('#outside')
+                assert page.locator('#records tbody tr').count()>0
                 page.goto(base+'?network=Akamai'+span+'#network')
                 page.wait_for_selector('#net-map')
                 assert page.is_hidden('#exchange-view')
@@ -235,6 +252,23 @@ def main():
                 assert 'TorIX' in page.inner_text('#net-results')
                 page.click('#net-picks button:text-is("Rogers")')
                 assert '$3,325,600,269' in page.inner_text('.net-spectrum')
+                assert 'network=Rogers' in page.url and 'city=' not in page.url
+                page.goto(base+'?network=Rogers'+span+'#network')
+                page.wait_for_selector('.net-spectrum')
+                page.evaluate('window.sameDocument=true')
+                page.click('#net-map summary')
+                assert page.is_hidden('#net-map svg')
+                page.click('#net-picks button:text-is("Microsoft")')
+                assert page.url.endswith('?network=Microsoft'+span+'#network')
+                assert page.evaluate('window.sameDocument')
+                assert page.locator('#net-share').evaluate('a=>a.href')==page.url
+                assert page.is_hidden('#net-map svg')
+                assert 'Toronto Internet Exchange' in page.inner_text('#net-results')
+                page.click('#net-jumps button[data-target=net-map]')
+                assert page.is_visible('#net-map svg')
+                page.reload()
+                page.wait_for_selector('#net-map')
+                assert page.input_value('#net-search')=='Microsoft'
                 for preset in ['Meta','Amazon','Apple','Akamai','Cloudflare','TELUS']:
                     page.click('#net-picks button:text-is("'+preset+'")')
                     assert page.is_visible('#net-map') and page.locator('#net-results a').count()
