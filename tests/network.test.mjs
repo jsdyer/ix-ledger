@@ -89,7 +89,7 @@ test('city examples count separate exchanges in a single snapshot, excluding Tor
  const editions=new Map(dates.map(d=>[d,snapshot(d)])),entries=directory(editions);
  const {recent,earlier}=cityPicks(editions,entries);
  assert.deepEqual(Object.fromEntries(recent.map(r=>[r.name,r.count])),{
-  CANARIE:6,Eastlink:5,Fastly:4,'Province of New Brunswick':3,RBC:3,
+  CIRA:7,OVHcloud:5,Nutrien:2,'RIPE K-root':4,CANARIE:6,Eastlink:5,Fastly:4,'Province of New Brunswick':3,RBC:3,
   Alibaba:2,ByteDance:2,'Cisco Umbrella':2,Fortinet:2,'Purple Cow':2,'Town of New Glasgow':2,Yahoo:2
  });
  assert.deepEqual(earlier.map(r=>[r.name,r.date,r.count]),[

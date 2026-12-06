@@ -44,7 +44,8 @@ test('every published full-rate option is recoverable at its exact total',()=>{
  }
 });
 
-import {subtotal} from '../web/pricing-model.mjs';
+import {feeRow} from '../web/fee-table.mjs';
+import {bounds,subtotal} from '../web/pricing-model.mjs';
 import {examples as vanixExamples} from '../web/vanix-fees.mjs';
 import {footprint} from '../web/network-model.mjs';
 const later=new Map(load('2026-12-01').map(ix=>[ix.id,ix]));
@@ -68,11 +69,18 @@ test('changed, unverified and differently dated schedules cannot enter a combine
 test('earlier-only rows contribute neither cost nor a missing later listing',()=>{
  const earlier=footprint(later,new Map(),new Set([20940])).rows;
  assert.deepEqual(subtotal(earlier,card,{torix:matched,vanix:matched},vanixExamples),
-  {priced:[],skipped:[],low:null,high:null});
+  {priced:[],skipped:[],low:null,high:null,setupLow:null,setupHigh:null,firstLow:null,firstHigh:null});
 });
 
 test('Meta guide arithmetic matches the pinned directory and reviewed TorIX packages',()=>{
  const member=JSON.parse(readFileSync(new URL('../web/data/2026-12-01.json',import.meta.url))).find(x=>x.id===24).members.find(m=>m[0]===32934);
  assert.deepEqual(member.slice(2),[4,1200000,0]);
  assert.deepEqual(examples(card,member).map(o=>{const q=quote(o);return [q.annual,q.setup]}),[[105000,1500],[108000,6000],[135000,6000]]);
+});
+
+test('setup can reverse annual rankings and unknown setup never becomes free',()=>{
+ assert.deepEqual(bounds([{annual:100,install:500,first:600},{annual:200,install:0,first:200}]),
+  {low:100,high:200,setupLow:0,setupHigh:500,firstLow:200,firstHigh:600});
+ assert.deepEqual(feeRow({label:'Member',annual:1200,install:null}),['Member',1200,'Unlisted','Unknown']);
+ assert.deepEqual(feeRow({label:'Port',annual:0,install:500}),['Port',0,500,500]);
 });

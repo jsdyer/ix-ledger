@@ -33,7 +33,7 @@ Review the [TorIX fee table](https://www.torix.ca/pricing/) and its linked servi
 
 ## Public port fees
 
-[Compare the five schedules and the Meta example](https://coolcode.ca/ix-ledger/port-fees/). Fees are collapsed under Network changes. Direct links to a price example open it. The network view puts the optional subtotal below exchange listings.
+[Compare the five schedules and the Meta example](https://coolcode.ca/ix-ledger/port-fees/). Fees are collapsed under Network changes. Direct links to a price example open it. The network view compares annual fees, one-time installation and a full year with setup. Each combined price uses a single configuration. Unknown charges stay unknown. The subtotal names excluded listings and explains why. Try CIRA, OVHcloud, Nutrien or RIPE K-root on the network map. K-root links to measured queries in Anycast Compass.
 
 [YYCIX](https://www.yycix.ca/faq.html) charges installation and offers optional support. Its required recurring charge is zero for supported examples. [MBIX](https://mbix.org/fees/) charges per member, which cannot be counted from ASNs. [YXEIX](https://www.yxeix.ca/faq.html) does not specify currency. Winnipeg and Saskatoon stay outside the CAD subtotal.
 

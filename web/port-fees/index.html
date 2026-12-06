@@ -6,38 +6,47 @@
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/port-fees/">
 <link rel="icon" href="../exchange.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css?v=traffic3">
+<link rel="stylesheet" href="../pricing.css?v=fees2">
 <style>
 main,nav{max-width:58rem}h1{line-height:1.1;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.04em}
-.lead{font-size:1.15rem}.quote{border-left:5px solid #316a60;padding:.3rem 1rem;margin:1rem 0;background:#eaf5f0}
-.quote b{display:block;font-size:1.45rem;color:#174f46}.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}
-.places article{background:white;padding:1rem;border-radius:.6rem;border:1px solid #bcc6d3}.places h3{margin-top:0}main a{font-weight:650}.check:empty{display:none}.check{padding:1rem;background:#ffedcb;color:#572e07}
-</style></head>
+.lead{font-size:1.15rem}main a{font-weight:650}.check:empty{display:none}.check{padding:1rem;background:#ffedcb;color:#572e07}
+</style><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head>
 <body><header><nav><a href="../">← IX Ledger</a><a href="../?network=Meta#network">Map Meta’s network</a></nav></header>
 <main>
 <p class="fine">Canadian internet exchanges · Fee schedules reviewed 6 December 2026</p>
 <h1>How much does Meta pay TorIX?</h1>
-<p class="lead">The public records do not disclose Meta’s bill. One way to buy the speed listed for Meta in Toronto would cost <strong>CAD $105,000 a year</strong> at the 2026 public rates. The same speed can have several prices.</p>
+<p class="lead">The public listings do not tell us what Meta pays. At 2026 public rates, three 400 Gbps ports would match its listed speed for <strong>CAD $105,000 a year plus $1,500 to install</strong>. That comes to $106,500 for a full year and new setup, before tax and the cost of reaching the exchange.</p>
+<p><a href="#compare">Compare 10 Gbps prices across five exchanges ↓</a></p>
 <p class="check">{{FEE_WARNING}}</p>
 <section class="panel">
 <h2>What would 1,200 Gbps cost?</h2>
 <p>On 1 December 2026, PeeringDB listed four interfaces for Meta (AS32934) at TorIX, totalling 1,200 Gbps. An interface entry can describe bundled capacity. The directory does not identify the physical ports, discounts or contract terms. Here are three ways to reach that speed using the <a href="https://www.torix.ca/pricing/">TorIX fee schedule</a>.</p>
-<div class="quote"><b>$105,000 a year</b>Three 400 Gbps ports at $35,000 each. New setup adds $1,500.</div>
-<div class="quote"><b>$108,000 a year</b>Three bundles of four 100 Gbps ports with LR1 optics at $36,000 per bundle. New setup adds $6,000.</div>
-<div class="quote"><b>$135,000 a year</b>The same twelve ports with LR4 optics at $45,000 per bundle. New setup adds $6,000.</div>
+<div class="fee-table-wrap"><table class="fee-table">
+<caption>Three ways to buy 1,200 Gbps at TorIX · CAD</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Each year</th><th scope="col">New setup</th><th scope="col">12 months + setup</th></tr></thead>
+<tbody>
+<tr><th scope="row">Three 400 Gbps ports<small>$35,000 each per year</small></th><td data-label="Each year">$105,000</td><td data-label="New setup">$1,500</td><td data-label="12 months + setup">$106,500</td></tr>
+<tr><th scope="row">Three bundles of four 100 Gbps ports, LR1<small>$36,000 per bundle per year</small></th><td data-label="Each year">$108,000</td><td data-label="New setup">$6,000</td><td data-label="12 months + setup">$114,000</td></tr>
+<tr><th scope="row">Three bundles of four 100 Gbps ports, LR4<small>$45,000 per bundle per year</small></th><td data-label="Each year">$135,000</td><td data-label="New setup">$6,000</td><td data-label="12 months + setup">$141,000</td></tr>
+</tbody></table></div>
+<p><a href="https://www.torix.ca/pricing/">TorIX lists</a> $500 setup per port in each example. LR1 and LR4 use different optics. One year plus setup assumes every port is new and the annual rate stays fixed. An upgrade may cost a different amount.</p>
 <p>These examples assume full-rate primary service. Availability varies by location. Backup service, facility cross-connects, equipment and taxes can add costs. Port speed measures capacity. It cannot tell us how much Facebook traffic passed through Toronto.</p>
 <p><a href="../?exchange=24&amp;from=2018-11-01&amp;to=2026-12-01&amp;priceAsn=32934#pricing">Change the port configuration or add backup service →</a></p>
 <p class="fine"><a href="https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json">CAIDA’s dated PeeringDB file (large JSON)</a> · <a href="https://www.peeringdb.com/ix/24">TorIX directory</a></p>
 </section>
 <p><a href="../95th-percentile-billing/">Can five more minutes of traffic change the price?</a> Try billing a burstable TorIX port at the 95th percentile.</p>
-<h2>Which Canadian exchanges publish prices?</h2>
-<p>IX Ledger covers these five schedules. Open an example under Network changes to see how the charges work. Compare like services carefully. Some exchanges charge by port, others by installation or membership.</p>
-<div class="places">
-<article><h3>Toronto · TorIX</h3><p>One 400 Gbps port lists at CAD $35,000 each year plus $500 setup. Four smaller ports can cost more.</p><a href="../?exchange=24&amp;priceAsn=20940#pricing">Price Akamai’s listing</a> · <a href="https://www.torix.ca/pricing/">Rates</a></article>
-<article><h3>Vancouver · VANIX</h3><p>One 100 Gbps port fell from CAD $17,000 a year in 2022–23 to $13,000 in 2026. Installation depends on the order.</p><a href="../?exchange=863#vanix-pricing">Compare fee years</a> · <a href="https://vanix.ca/fee-schedule/">Rates</a></article>
-<article><h3>Calgary · YYCIX</h3><p>A 400 Gbps installation costs CAD $10,000 once. There is no mandatory recurring port fee. Annual support is optional.</p><a href="../?exchange=639&amp;priceAsn=14593#extra-pricing">Try Starlink in Calgary</a> · <a href="https://www.yycix.ca/faq.html">Rates</a></article>
-<article><h3>Winnipeg · MBIX</h3><p>CAD $1,200 per member per year includes port access. Counting network numbers cannot establish the number of paying members.</p><a href="../?exchange=703#extra-pricing">Explore membership fees</a> · <a href="https://mbix.org/fees/">Rates</a></article>
-<article><h3>Saskatoon · YXEIX</h3><p>10 Gbps lists at $1,450 a year plus $250 setup. The FAQ leaves the currency unspecified. IX Ledger excludes it from Canadian-dollar totals.</p><a href="../?exchange=1829#extra-pricing">Explore the setup charge</a> · <a href="https://www.yxeix.ca/faq.html">Rates</a></article>
-</div>
+<h2 id="compare">What does a new 10 Gbps connection cost?</h2>
+<p>The last column adds one full year of required fees to installation. Winnipeg charges by membership. Ask your facility what it charges to connect your equipment to the exchange. That connection can have its own setup and monthly fees. Taxes and your own equipment are also extra.</p>
+<div class="fee-table-wrap"><table class="fee-table">
+<caption>New connections · Canadian dollars except where marked</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Each year</th><th scope="col">New setup</th><th scope="col">12 months + setup</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.torix.ca/pricing/">Toronto · TorIX</a><small>Full-rate 10 Gbps. <a href="../?exchange=24&amp;priceAsn=20940#pricing">Compare ports and backup</a>.</small></th><td data-label="Each year">$1,750</td><td data-label="New setup">$500</td><td data-label="12 months + setup">$2,250</td></tr>
+<tr><th scope="row"><a href="https://vanix.ca/fee-schedule/">Vancouver · VANIX</a><small>10 Gbps. The first calendar year is prorated. Some upgrades waive setup. <a href="../?exchange=863#vanix-pricing">Compare schedules</a>.</small></th><td data-label="Each year">$1,500</td><td data-label="New setup">$500</td><td data-label="12 months + setup">$2,000</td></tr>
+<tr><th scope="row"><a href="https://www.yycix.ca/faq.html">Calgary · YYCIX</a><small>10 Gbps. Exchange-side optic included. Support of $1,200 a year is optional. Moves and upgrades also incur setup. <a href="../?exchange=639&amp;priceAsn=14593#extra-pricing">Try other speeds</a>.</small></th><td data-label="Each year">$0</td><td data-label="New setup">$500</td><td data-label="12 months + setup">$500</td></tr>
+<tr><th scope="row"><a href="https://mbix.org/fees/">Winnipeg · MBIX</a><small>One membership includes port access. The schedule gives no separate installation figure. <a href="../?exchange=703#extra-pricing">Price a membership</a>.</small></th><td data-label="Each year">$1,200</td><td data-label="New setup">Unlisted</td><td data-label="12 months + setup">Unknown</td></tr>
+<tr><th scope="row"><a href="https://www.yxeix.ca/faq.html">Saskatoon · YXEIX</a><small>10 Gbps. Setup includes an optic and patch cable. The exchange does not specify the dollar currency. <a href="../?exchange=1829#extra-pricing">Try several years</a>.</small></th><td data-label="Each year">$1,450</td><td data-label="New setup">$250</td><td data-label="12 months + setup">$1,700</td></tr>
+</tbody></table></div>
 <h2>Can these listings tell us how much an exchange makes?</h2>
 <p>No. A public price multiplied by a directory count misses bundles, waived charges, membership arrangements and changes during the year. Actual revenue needs financial statements. The <a href="../?network=Amazon#network">network map</a> shows which listings have comparable annual prices and explains every exclusion.</p>
 </main></body></html>

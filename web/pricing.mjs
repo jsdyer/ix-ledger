@@ -1,11 +1,12 @@
 import {node,get,fmt,link,data,initial} from './ui.mjs?v=traffic3';
-import {examples,quote,packageName,subtotal} from './pricing-model.mjs?v=2';
-import {vanixPricing,examples as vanixExamples} from './vanix-fees.mjs';
+import {examples,quote,packageName,subtotal} from './pricing-model.mjs?v=fees2';
+import {vanixPricing,examples as vanixExamples} from './vanix-fees.mjs?v=fees2';
 
-import {extraSchedules,extraExamples,extraNetworkPricing} from './extra-fees.mjs';
+import {extraSchedules,extraExamples,extraNetworkPricing} from './extra-fees.mjs?v=fees2';
 export const hasSchedule=id=>[24,863].includes(Number(id))||Object.hasOwn(extraSchedules,id);
-export const scheduleLabel='Toronto and Vancouver publish port rates. Calgary lists setup charges and optional support. Winnipeg charges by membership. Saskatoon lists a 10 Gbps service without naming the currency. The subtotal includes only comparable mandatory annual charges in Canadian dollars.';
-const money=n=>'$'+n.toLocaleString('en-CA',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
+export const scheduleLabel='Toronto and Vancouver publish port rates. Calgary lists setup charges and optional support. Winnipeg charges by membership. Saskatoon lists a 10 Gbps service without naming the currency. The comparison adds only matching Canadian-dollar port examples.';
+import {feeTable,money} from './fee-table.mjs';
+const excluded='These examples assume a full year at the listed rate and a new installation. They exclude taxes, routers, customer optics, fibre to the exchange and any facility or extension charges. Discounts, upgrades and partial years can change the price. The directory does not disclose orders or payments.';
 const date=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const speed=m=>!m?'No listing':m[4]?(m[3]?fmt(m[3]/1000)+' Gbps known · ':'')+'Speed incomplete':fmt(m[3]/1000)+' Gbps';
 const unavailable=m=>!m?'No listing in this snapshot.':m[4]?'Missing speed data. No price calculated.':'No matching full-rate example for this total.';
@@ -53,17 +54,13 @@ export function networkPricing(exchangeId,members,from=get('net-from')?.value,to
    row.append(link('AS'+member[0]+' port details',address(member[0],from,to)),
     ' · ',options.length?range(options):unavailable(member));
    if(options.length){
-    const details=node('details');
-    details.append(node('summary','Compare setup and annual fees'));
-    for(const opt of options){
-     const q=quote(opt);
-     details.append(node('div',packageName(opt)+' · '+money(q.annual)+'/yr + '+money(q.setup)+' setup'));
-    }
-    row.append(details);
+    row.append(feeTable('Full-rate primary service · CAD',options.map(o=>{
+     const q=quote(o);return [packageName(o),q.annual,q.setup,q.first];
+    })));
    }
    box.append(row);
   }
-  box.append(node('div','Same total speed, before setup and extras. Actual bills are unknown.'),burstLink(members.find(m=>m[3]===100000)),source(card,check));
+  box.append(node('div','Same listed speed. Backup is extra. '+excluded),burstLink(members.find(m=>m[3]===100000)),source(card,check));
  }).catch(()=>{box.textContent='TorIX prices unavailable.'});
  return box;
 }
@@ -80,48 +77,41 @@ function line(label,value){
 }
 function drawBill(box,options){
  let choice=0;
- const controls=node('div',null,'fee-options'),bill=node('div',null,'fee-bill');
  const backup=node('input');backup.type='checkbox';backup.id='price-backup';
  const label=node('label',null,'fee-check');
- label.append(backup,' Add a matching backup connection');
- const receipt=node('div');receipt.setAttribute('aria-live','polite');
- bill.append(label,receipt);
+ label.append(backup,' Include a matching backup connection in every price');
+ const receipt=node('div',null,'fee-bill');receipt.setAttribute('aria-live','polite');
+ const buttons=options.map((opt,i)=>{
+  const b=node('button',packageName(opt),'fee-choice');b.type='button';
+  b.onclick=()=>{choice=i;update()};
+  return b;
+ });
+ const table=feeTable('',buttons.map(b=>[b,'','','']));
+ const rows=table.querySelectorAll('tbody tr');
  function update(){
   const totals=options.map(o=>quote(o,backup.checked)),selected=totals[choice];
-  const high=Math.max(...totals.map(t=>t.annual));
-  [...controls.children].forEach((button,i)=>{
-   button.setAttribute('aria-pressed',String(i===choice));
-   button.querySelector('.fee-value').textContent=money(totals[i].annual)+'/yr';
-   button.querySelector('.fee-bar').style.width=100*totals[i].annual/high+'%';
+  table.querySelector('caption').textContent='CAD · '+(backup.checked?'Primary and backup, including both installations':'Primary only')+' · Select a service for the breakdown';
+  rows.forEach((row,i)=>{
+   buttons[i].setAttribute('aria-pressed',String(i===choice));
+   const q=totals[i];
+   [q.annual,q.setup,q.first].forEach((amount,j)=>row.cells[j+1].textContent=money(amount));
   });
   receipt.replaceChildren(node('h4',packageName(options[choice])));
-  if(backup.checked)receipt.append(line('Primary per year',money(selected.base)),line('Backup per year',money(selected.extra)));
-  receipt.append(line('Recurring per year',money(selected.annual)),
-   line('One-time setup',money(selected.setup)),
-   line('First year',money(selected.first)),
+  receipt.append(line('Primary per year',money(selected.base)));
+  if(backup.checked)receipt.append(line('Backup per year',money(selected.extra)));
+  receipt.append(line(backup.checked?'Setup for both connections':'New setup',money(selected.setup)),
+   line('One full year plus setup',money(selected.first)),
    node('small',money(selected.unit)+' per primary Gbps each year, excluding setup.'));
-  const delta=selected.annual-totals[0].annual;
-  if(high!==totals[0].annual)receipt.append(node('p',delta?
-   money(delta)+' more each year than '+packageName(options[0])+'.':
-   money(high-selected.annual)+' less each year than the highest example shown.'));
-  if(backup.checked)receipt.append(node('small','Includes setup on both paths. TorIX applies a combined traffic limit to its discounted backup service.'));
- }
- for(const [i,opt] of options.entries()){
-  const button=node('button',null,'fee-choice');button.type='button';
-  const name=node('span',packageName(opt),'fee-name');
-  const track=node('span',null,'fee-track');track.append(node('span',null,'fee-bar'));
-  button.append(name,node('strong',null,'fee-value'),track);
-  button.onclick=()=>{choice=i;update()};
-  controls.append(button);
+  if(backup.checked)receipt.append(node('small','TorIX applies a combined traffic limit to its discounted backup service.'));
  }
  backup.onchange=update;
- const grid=node('div',null,'fee-grid');
- grid.append(controls,bill);box.append(grid);update();
+ box.append(node('p',excluded),label,table,receipt);
+ update();
 }
 
 function explain(card){
- const details=node('details');
- details.append(node('summary','What else does a network pay for?'),
+ const details=node('div');
+ details.append(node('h4','What else can change the price?'),
   node('p','A network chooses a port service and compatible equipment. TorIX supplies the optics at its switch. The network supplies its router and optics at the other end. LR1 and LR4 are different optical standards for carrying 100 Gbps.'),
   node('p','The data centre can charge for the fibre cross-connect. A route through a shared meet-me room can also incur a TorIX extension fee. At 151 Front Street West, for example, TorIX asks customers to request pricing for the Equinix TR1 and Cologix TOR1 meet-me room links.'),
   node('p','The examples exclude those costs and tax. TorIX lists 13% Ontario HST in its guide. Availability depends on the site. A new installation includes a one-time charge (NRC). An existing customer’s upgrade terms may differ.'),
@@ -171,12 +161,11 @@ export function pricing(key,from,to,a,b,showHistory){
    function show(i){
     const member=pairs[i][1],options=examples(card,member);
     [...dates.children].forEach((button,j)=>button.setAttribute('aria-pressed',String(i===j)));
-    short.textContent=date(pairs[i][0])+' · '+speed(member)+(options.length?' · '+range(options)+'/yr at full rates':' · No price example')+' ↓';
+    short.textContent=date(pairs[i][0])+' · '+speed(member)+(options.length?' · Compare yearly fees and setup':' · No price example')+' ↓';
     short.onclick=()=>{dates.children[i].focus();dates.scrollIntoView({block:'start'})};
     result.replaceChildren();
     if(!options.length){result.append(node('p',unavailable(member)));return}
-    result.append(node('h3',speed(member)+' at '+card.year+' prices'),
-     node('p','Full-rate primary service · '+range(options)+' per year before setup, tax and facility costs.'));
+    result.append(node('h3',speed(member)+' at '+card.year+' full rates'));
     if(options.every(o=>o.orders>1))result.append(node('p','These examples repeat a published package at its list price. TorIX would need to confirm availability and pricing for multiple orders.','fine'));
     drawBill(result,options);
     result.append(burstLink(member));
@@ -207,34 +196,40 @@ const band=({low,high})=>money(low)+(high===low?'':'–'+money(high));
 const listing=r=>r.city+' · '+r.name+' · AS'+r.asn;
 export function networkSubtotal(rows,to){
  const box=node('div',null,'fee-total');
- box.textContent='Checking which listings have comparable annual prices…';
+ box.textContent='Checking published fees…';
  load().then(({card,checks})=>{
   const result=subtotal(rows,card,checks,vanixExamples,extraSchedules,extraExamples);
   const {priced,skipped}=result,count=priced.length+skipped.length;
-  box.replaceChildren(node('h3','2026 port price examples · All cities'));
+  box.replaceChildren(node('h3','What would matching port speeds cost?'));
   if(!count){box.append(node('p','No selected listings on '+date(to)+'.'));return}
+  const amounts=r=>[band(r),band({low:r.setupLow,high:r.setupHigh}),band({low:r.firstLow,high:r.firstHigh})];
   if(priced.length){
-   box.append(node('strong',band(result)+' CAD/year','fee-number'),
-    node('p',(skipped.length?'Partial subtotal':'Example subtotal')+' for '+priced.length+' of '+count+' selected ASN and exchange pairs on '+date(to)+'.'));
-   const breakdown=priced.length>5?node('details'):node('div');
-   if(priced.length>5)breakdown.append(node('summary','Included in the calculation ('+priced.length+')'));
+   const summary=node('div');
+   summary.append(node('strong',band(result)+' CAD/year','fee-number'),
+    node('p',(skipped.length?'Partial subtotal':'Example subtotal')+' for '+priced.length+' of '+count+' selected network listings on '+date(to)+'.'));
+   box.append(summary,node('p',excluded),
+    node('p','Backup and optional contributions are extra. A $0 annual port charge can still involve a setup payment. Each row matches total speed and may use different equipment from the actual connection.'));
+   const lines=[];
    for(const r of priced){
-    const row=line(listing(r),band(r)+(r.high===0?' required annually · setup extra':'')),credit=node('small');
-    credit.append(link('Schedule',extraSchedules[r.id]?.source||(r.id===24?card.source:'https://vanix.ca/fee-schedule/')),' checked '+date(r.checked));
-    row.append(credit);
-    breakdown.append(row);
+    const label=node('span',listing(r)),credit=node('small');
+    credit.append(link('Rates',extraSchedules[r.id]?.source||(r.id===24?card.source:'https://vanix.ca/fee-schedule/')),' checked '+date(r.checked));
+    label.append(credit);
+    lines.push([label,...amounts(r)]);
    }
-   box.append(breakdown);
-   box.append(node('p','Each listing is priced separately at the same total speed. The range adds the lowest and highest examples shown for each listing. These public rates exclude setup, backup, equipment, facility charges and tax. Actual orders and spending are unknown.','fine'));
-  }else box.append(node('p','None of the '+count+' selected listings on '+date(to)+' can be priced here. Unpriced listings have unknown costs.'));
+   lines.push([node('strong',skipped.length?'Partial subtotal':'Example subtotal'),...amounts(result)]);
+   box.append(feeTable('2026 prices in CAD · New installations at the listed speeds',lines),
+    node('p','Each range runs from the lowest to the highest example in that column. The last column pairs each service with its own installation charge. Vancouver prorates the initial calendar year. Calgary offers optional support at $1,200 a year.','fine'));
+  }else box.append(node('p','None of the '+count+' selected listings on '+date(to)+' can be included. An unknown cost is never counted as zero.'));
   if(skipped.length){
-   const details=node('details');
-   details.open=skipped.length<=5;
-   details.append(node('summary','Excluded from the calculation ('+skipped.length+')'));
    const list=node('ul');
-   for(const r of skipped)list.append(node('li',listing(r)+' · '+r.reason));
-   details.append(list);box.append(details);
+   for(const r of skipped){
+    const item=node('li',listing(r)+' · '+r.reason);
+    const s=extraSchedules[r.id];
+    if(s&&!s.subtotal)item.append('. ',s.summary,' ',link('Check '+s.name+' rates',s.source));
+    list.append(item);
+   }
+   box.append(node('h4','Excluded from the calculation ('+skipped.length+')'),list);
   }
- }).catch(()=>{box.textContent='The annual price comparison could not be loaded.'});
+ }).catch(()=>{box.textContent='The price comparison could not be loaded.'});
  return box;
 }

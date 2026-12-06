@@ -1,12 +1,12 @@
 import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
-import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=cities';
+import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=fees2';
 import {cities,outlines} from './network-map.mjs';
-import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=burst';
+import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=fees2';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
 const initial=new URLSearchParams(location.search);
-import {featured,groups,aliases} from './network-presets.mjs?v=cities';
-import {identity} from './network-identities.mjs';
+import {featured,groups,aliases} from './network-presets.mjs?v=fees2';
+import {identity} from './network-identities.mjs?v=fees2';
 const count=(n,s)=>fmt(n)+' '+s+(n===1?'':'s');
 const rate=n=>fmt(n)+' Gbps';
 const calendar=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -157,7 +157,7 @@ const layout=`
   <label>Later snapshot<select id="net-to"></select></label>
  </div>
  <div id="net-picks" aria-label="Example networks" role="group"></div>
- <details id="net-more"><summary>More networks across Canada · try New Glasgow, Yahoo or Sun Life</summary></details>
+ <details id="net-more"><summary>More networks across Canada · try CIRA, K-root or New Glasgow</summary></details>
  <p id="net-alias" class="fine" hidden></p>
  <div class="net-nav" id="net-jumps">
   <button type="button" data-target="net-map">Map ↓</button>
@@ -182,7 +182,7 @@ const layout=`
   <h3 id="net-heading" tabindex="-1"></h3>
   <p class="fine">Choose an exchange or an ASN listing to open the exchange comparison. Bars use one scale across all cities. Fee examples use the later listings and public prices. They cannot tell us what anyone paid.</p>
   <div id="net-results"></div>
-  <details id="net-costs"><summary>What could these connections cost?</summary>
+  <details id="net-costs"><summary>Compare yearly fees, new setup and what the prices leave out</summary>
    <p id="net-schedules" class="fine"></p><div id="net-fees" tabindex="-1"></div>
   </details>
   <div id="net-context"></div>

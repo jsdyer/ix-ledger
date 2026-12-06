@@ -1,3 +1,4 @@
+import {feeTable,feeRow} from './fee-table.mjs';
 // Public schedules as reviewed on 6 December 2026. The year identifies the
 // review edition. These pages do not give a tariff start date.
 export const extraSchedules={
@@ -86,14 +87,19 @@ export function extraNetworkPricing(id,members,from,to){
  const s=extraSchedules[id],box=node('div',null,'fee-summary');
  if(!s||!members?.length){box.textContent='No later listing to compare.';return box}
  box.append(node('strong',s.name+' · '+(+id===703?'Membership example':'Port examples')));
- if(+id===703)box.append(node('div',amount(id,members[0])));
+ box.append(node('p',s.summary));
+ if(+id===703)box.append(feeTable('One membership · CAD',[feeRow(membership)]));
  for(const m of members){
   const row=node('div');
   row.append(link('AS'+m[0]+' fee details',address(id,m[0],from,to)));
-  if(+id!==703)row.append(' · ',amount(id,m));
+  if(+id!==703){
+   const options=extraExamples(id,m);
+   if(options.length)row.append(feeTable(+id===1829?'Dollar currency unspecified':'CAD · Required charges',options.map(feeRow)));
+   else row.append(' · ',amount(id,m));
+  }
   box.append(row);
  }
- box.append(credit(s));
+ box.append(node('p','Facility charges, equipment and taxes are outside these examples. Actual orders are unknown.'),credit(s));
  return box;
 }
 function picker(id,label,rows,value){
@@ -143,7 +149,7 @@ function calculator(id,s,earlier,later,from,to){
   const p=labels[Number(plan.value)][0],n=Number(years.value);
   const quote=multiYear(p,n,support.checked);
   bill.replaceChildren(node('h4',p.label+' · '+(id===1829?'$ as published':'CAD')));
-  if(p.install!=null)bill.append(line('One-time setup',money(p.install)));
+  bill.append(line('One-time setup',p.install==null?'Unlisted':money(p.install)));
   bill.append(line(id===703?'Membership each year':'Required each year',money(p.annual)));
   if(id===639)bill.append(line('Optional each year',money(quote.optional)));
   bill.append(line((id===703?'Membership':'Example')+' over '+n+(n===1?' year':' years'),money(quote.total)));
@@ -151,6 +157,8 @@ function calculator(id,s,earlier,later,from,to){
  for(const input of [plan,years,support])input.onchange=update;
  update();
  grid.append(controls,bill);
+ if(id===639)box.append(feeTable('Calgary · Required charges in CAD for one new port',plans.map(([g,install])=>feeRow(one(g,install)))));
+ else box.append(feeTable(id===703?'Winnipeg · CAD per member':'Saskatoon · Dollar currency unspecified',[feeRow(labels[0][0])]));
  box.append(grid,node('p','Uses the reviewed schedule throughout, including for older speeds. Assumes unchanged rates and excludes tax, equipment, facility charges and any other costs. Actual configurations and payments are unknown.','fine'));
  return box;
 }

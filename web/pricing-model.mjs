@@ -33,8 +33,15 @@ export function packageName({plan,orders}){
  return orders===1?label:orders+' orders of '+label;
 }
 
-// Both fee sources below describe 2026. Updating either schedule to another year
-// requires a matching year on the other side before combining annual examples.
+// Find the range of each column separately. A cheap annual service can cost
+// more to install. Only combine amounts that belong to the same order.
+export function bounds(options){
+ const range=key=>[Math.min(...options.map(o=>o[key])),Math.max(...options.map(o=>o[key]))];
+ const [low,high]=range('annual'),[setupLow,setupHigh]=range('install'),[firstLow,firstHigh]=range('first');
+ return {low,high,setupLow,setupHigh,firstLow,firstHigh};
+}
+
+// Only combine checked schedules from the same comparison year.
 export function subtotal(rows,card,checks,vanixExamples,extraSchedules={},extraExamples=()=>[]){
  const priced=[],skipped=[];
  for(const {id,name,city,b} of rows){
@@ -52,15 +59,18 @@ export function subtotal(rows,card,checks,vanixExamples,extraSchedules={},extraE
    else if(check?.status!=='matched'||!/^\d{4}-\d{2}-\d{2}$/.test(check.checked??''))reasons.push('schedule unverified');
    else if(key==='torix'&&card.year!==2026)reasons.push('different fee year');
    if(reasons.length){skipped.push({...item,reason:reasons.join(' and ')});continue}
-   const prices=key==='torix'?examples(card,member).map(o=>quote(o).annual):
-    (extra?extraExamples(id,member):vanixExamples(member)).map(o=>o.annual);
-   if(!prices.length||!prices.every(p=>Number.isFinite(p)&&(p>0||(key==='yycix'&&p===0)))){
+   const plans=key==='torix'?examples(card,member).map(o=>{
+    const q=quote(o);
+    return {label:packageName(o),annual:q.annual,install:q.setup};
+   }):extra?extraExamples(id,member):vanixExamples(member);
+   if(!plans.length||!plans.every(p=>Number.isFinite(p.annual)&&(p.annual>0||(key==='yycix'&&p.annual===0))&&Number.isFinite(p.install)&&p.install>=0)){
     skipped.push({...item,reason:'no matching service example'});
     continue;
    }
-   priced.push({...item,checked:check.checked,low:Math.min(...prices),high:Math.max(...prices)});
+   const options=plans.map(p=>({...p,first:p.annual+p.install}));
+   priced.push({...item,checked:check.checked,options,...bounds(options)});
   }
  }
  const sum=field=>priced.length?priced.reduce((s,p)=>s+p[field],0):null;
- return {priced,skipped,low:sum('low'),high:sum('high')};
+ return {priced,skipped,...Object.fromEntries(['low','high','setupLow','setupHigh','firstLow','firstHigh'].map(k=>[k,sum(k)]))};
 }

@@ -1,6 +1,6 @@
 import {listedRate} from './model.mjs?v=flow1';
 
-import {aliases,candidates} from './network-presets.mjs?v=cities';
+import {aliases,candidates} from './network-presets.mjs?v=fees2';
 
 const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 

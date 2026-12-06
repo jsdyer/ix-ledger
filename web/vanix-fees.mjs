@@ -1,3 +1,4 @@
+import {feeTable,feeRow} from './fee-table.mjs';
 // VANIX physical port services, CAD. Columns after the installation charge
 // are annual rates in the three schedules, newest first. null means unlisted.
 const source='https://vanix.ca/fee-schedule/';
@@ -73,13 +74,8 @@ function detail(member){
  box.append(el('p',description+' · '+(mbps/1000).toLocaleString('en-CA')+' Gbps'));
  if(!rows.length){box.append(el('p','No matching speed in the selected VANIX examples.'));return box;}
  box.append(el('strong',range(rows.map(r=>r.annual))+' per year'));
- const list=el('ul');
- for(const row of rows){
-  const item=el('li',row.label+' · '+money(row.annual)+'/yr + '+money(row.install)+' new install');
-  item.append(el('div',money(row.annual/(mbps/1000))+' per Gbps per year','fine'));
-  list.append(item);
- }
- box.append(list);
+ box.append(feeTable('New physical service · CAD',rows.map(feeRow)),
+  el('p','Annual cost per Gbps, before setup · '+range(rows.map(r=>r.annual/(mbps/1000))), 'fine'));
  if(rows.length===2&&rows[0].ports===rows[1].ports&&rows[0].annual<rows[1].annual){
   const saved=rows[1].annual-rows[0].annual;
   box.append(el('p','The bundle saves '+money(saved)+' per year ('+(100*saved/rows[1].annual).toFixed(1)+'%) compared with separate services at these prices.'));
@@ -88,7 +84,7 @@ function detail(member){
  return box;
 }
 const scope='Examples match total listed speed. A directory interface can represent several ports, and the purchased service can be slower than the physical port. Actual orders and bills are unknown.';
-const extras='Physical services only. Excludes virtual connections, equipment and the cost of reaching VANIX, including cross-connects.';
+const extras='Prices assume a full year of physical service and a new installation. VANIX prorates the first calendar year and waives setup for some upgrades. Taxes, equipment, virtual services and fibre to VANIX are excluded.';
 function address(id,from=document.getElementById('from')?.value,to=document.getElementById('to')?.value){
  const q=new URLSearchParams({exchange:863,priceAsn:id});
  if(from)q.set('from',from);
@@ -103,9 +99,10 @@ export function vanixPricing(members,from,to){
   const row=el('div'),link=el('a','AS'+m[0]),rows=examples(m);
   link.href=address(m[0],from,to);
   row.append(link,' · ',rows.length?range(rows.map(r=>r.annual)):m[4]?'Speed incomplete.':'No matching example.');
+  if(rows.length)row.append(feeTable('CAD · New installation',rows.map(feeRow)));
   box.append(row);
  }
- box.append(el('div','Same total speed, possibly different ports. Setup and extras excluded. Actual bills are unknown.'),credit());
+ box.append(el('div',scope+' '+extras),credit());
  return box;
 }
 function picker(id,title,choices,initial){

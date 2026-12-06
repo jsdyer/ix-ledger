@@ -22,7 +22,11 @@
     "Town of New Glasgow",
     "Sun Life",
     "CANARIE",
-    "Yahoo"
+    "Yahoo",
+    "CIRA",
+    "RIPE K-root",
+    "Nutrien",
+    "OVHcloud"
   ],
   "icon": "network",
   "url": "/ix-ledger/",

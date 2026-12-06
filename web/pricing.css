@@ -39,3 +39,29 @@
 .fee-total .fee-line small{flex-basis:100%;color:var(--mute)}
 .fee-total details{margin:.6rem 0 0}
 .fee-total ul{padding-left:1.2rem;margin:.4rem 0 0}
+.fee-table-wrap{container-type:inline-size;margin:.9rem 0}
+.fee-table{background:#fff;color:#181930;width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:1rem;overflow-wrap:anywhere}
+.fee-table caption{text-align:left;font-weight:650;padding-bottom:.55rem}
+.fee-table :is(th,td){position:static;padding:.65rem;border-bottom:1px solid #b8c2c8;vertical-align:middle}
+.fee-table thead th:not(:first-child),.fee-table td{text-align:right}
+.fee-table tbody th{background:white;font-weight:600}
+.fee-table td:last-child{background:#e8f3ee;color:#133f37;font-weight:750}
+.fee-table small{display:block;font-weight:400}
+.fee-table .fee-choice{width:auto}
+.fee-table .fee-choice[aria-pressed=true]::before{content:'✓ '}
+.fee-table .fee-choice{display:inline-block}
+@container (max-width:36rem){
+ .fee-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .fee-table,.fee-table caption,.fee-table tbody,.fee-table tr,.fee-table tbody th{display:block}
+ .fee-table tr{margin-bottom:.9rem;border:1px solid #b8c2c8}
+ .fee-table td{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+ .fee-table td::before{content:attr(data-label);text-align:left;flex:none}
+ .fee-table td:last-child{border:0}
+}
+
+.fee-table th:first-child{text-align:left}
+@container (min-width:36.01rem){
+ .fee-table thead th:first-child{width:40%}
+ .fee-table thead th:not(:first-child){width:20%}
+ .fee-table td{overflow-wrap:normal}
+}
