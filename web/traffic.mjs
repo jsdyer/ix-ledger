@@ -1,4 +1,4 @@
-import {get,node,fmt,data,link} from './ui.mjs?v=traffic1';
+import {get,node,fmt,data,link,portTotal} from './ui.mjs?v=traffic2';
 import {listedRate} from './model.mjs?v=flow1';
 import {day,iso,asOf,interval,milestones,around,biggest} from './traffic-model.mjs';
 
@@ -22,7 +22,7 @@ function facts(d,peak,exchange,checked){
  if(exchange){
   const r=listedRate(exchange.members);
   card.append(node('span',fmt(exchange.members.length)+' listed networks'),
-    node('span',rate(r.gbps)+ ' in listed port speeds'+(r.missing?' ('+r.missing+(r.missing===1?' rate':' rates')+' missing)':'')));
+    node('span',portTotal(r.gbps)+' in listed port speeds'+(r.missing?' ('+r.missing+(r.missing===1?' rate':' rates')+' missing)':'')));
  }else card.append(node('span','No TorIX directory entry'));
  return card;
 }
@@ -52,7 +52,10 @@ function timeline(records,snapshots,start,end,focus,compareDates){
  const {first,changes}=interval(records,start,end);
  const points=[...(first?[[start,first[1]]]:[]),...changes];
  const lo=points[0]?.[1]??0,hi=points.at(-1)?.[1]??0;
- const floor=lo===hi?0:Math.max(0,lo-Math.ceil((hi-lo)*.12));
+ const zoom=get('tx-zoom');
+ zoom.disabled=lo===hi;
+ if(zoom.disabled)zoom.checked=false;
+ const floor=zoom.checked?lo:0;
  const span=day(end)-day(start);
  // Give the final calendar day its own visible step in short comparisons.
  const x=d=>1000*(day(d)-day(start)+.5)/(span+1);
@@ -70,7 +73,7 @@ function timeline(records,snapshots,start,end,focus,compareDates){
   layers.push(svg('path',{d:'M'+x(d)+' 172v14',stroke:'#ffb167','stroke-width':4,'vector-effect':'non-scaling-stroke'}));
  const cursor=svg('path',{stroke:'#fff','stroke-width':1.6,'vector-effect':'non-scaling-stroke'});
  plot.replaceChildren(...layers,cursor);
- put('tx-high',rate(hi));put('tx-low',fmt(floor));
+ put('tx-high',rate(hi));put('tx-low',rate(floor));
  put('tx-start',date(start));put('tx-end',date(end));
  // Align the thumb with the middle of each calendar day, even in a short week.
  slider.style.setProperty('--inset',span?50/(span+1)+'%':'0%');
@@ -138,21 +141,38 @@ export async function traffic(key,from,to,a,b,rows,editions,choose){
  get('tx-body').hidden=false;
  put('tx-status',[warning,checked?'TorIX table checked '+date(checked)+'.':'', 'Latest record in the saved table dated '+date(records.at(-1)[0])+'.'].filter(Boolean).join(' '));
  get('tx-facts').replaceChildren(facts(from,result.first,a,checked),...(from===to?[]:[facts(to,result.last,b,checked)]));
+ const exact=get('tx-exact');
+ exact.replaceChildren();
+ let rounded=false;
+ for(const [d,exchange] of (from===to?[[from,a]]:[[from,a],[to,b]])){
+  if(!exchange)continue;
+  const r=listedRate(exchange.members);
+  if(r.gbps!==null&&!Number.isInteger(r.gbps))rounded=true;
+  exact.append(node('p',date(d)+' · '+rate(r.gbps)+' · '+fmt(r.missing)+' missing '+(r.missing===1?'rate':'rates')));
+ }
+ get('tx-precision').hidden=!rounded;
  put('tx-story',explain(result,a,b,rows,from,to,checked));
  const full=get('tx-full');
  full.checked=false;
+ get('tx-zoom').checked=false;
  const compareDates=(left,right)=>{choose(left,right);get('tx-heading').focus()};
- full.onchange=()=>timeline(records,snapshots,full.checked?records[0][0]:from,to,to,compareDates);
+ const redraw=d=>timeline(records,snapshots,full.checked?records[0][0]:from,to,d,compareDates);
+ full.onchange=()=>redraw(to);
+ get('tx-zoom').onchange=()=>redraw(iso(+get('tx-day').value));
  full.onchange();
  const examples=get('tx-examples');
  examples.replaceChildren();
  for(const [left,right,title] of [['2026-11-11','2026-11-18','One week in November 2026'],[snapshots[0][0],snapshots.at(-1)[0],'First to latest snapshot']]){
   if(!editions.has(left)||!editions.has(right))continue;
   const button=node('button',title);
-  button.type='button';button.disabled=left===from&&right===to;
-  button.onclick=()=>compareDates(left,right);
+  const active=left===from&&right===to;
+  button.type='button';
+  button.setAttribute('aria-pressed',String(active));
+  if(active){button.prepend('✓ ');button.setAttribute('aria-disabled','true')}
+  else button.onclick=()=>compareDates(left,right);
   examples.append(button);
  }
+ get('tx-custom').hidden=!!examples.querySelector('[aria-pressed=true]');
  const list=get('tx-log');
  list.replaceChildren(...result.changes.map(([d,v])=>node('li',date(d)+' · '+rate(v))));
  put('tx-count',result.changes.length+(result.changes.length===1?' new record day':' new record days')+' between snapshots');

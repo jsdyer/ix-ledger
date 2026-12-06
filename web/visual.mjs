@@ -1,4 +1,4 @@
-import {get,node,fmt} from './ui.mjs?v=traffic1';
+import {get,node,fmt,portTotal} from './ui.mjs?v=traffic2';
 import {membershipFlow,listedRate} from './model.mjs?v=flow1';
 
 const plural=(n,word)=>fmt(n)+' '+word+(n===1?'':'s');
@@ -70,7 +70,12 @@ export function drawComparison(a,b,from,to,rows,selected,names){
   button.querySelector('b').textContent=flow?fmt(flow.counts[k]):'—';
   button.setAttribute('aria-pressed',String(selected===k));
  }
- const totals=[a,b].map(x=>x?rateText(listedRate(x.members)):'No record');
+ const totals=[a,b].map(x=>{
+  if(!x)return 'No record';
+  const r=listedRate(x.members);
+  if(x.id!==24||r.gbps===null)return rateText(r);
+  return portTotal(r.gbps)+(r.missing?' + unreported':'');
+ });
  get('capacity').textContent='Reported interface capacity across the exchange · '+totals.join(' → ')+'.';
 }
 

@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
-<link rel="stylesheet" href="./style.css?v=traffic1">
-<script type="module" src="./app.mjs?v=traffic1"></script>
+<link rel="stylesheet" href="./style.css?v=traffic2">
+<script type="module" src="./app.mjs?v=traffic2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -58,18 +58,22 @@
 <h2 id="tx-heading" tabindex="-1">How did the TorIX traffic record change?</h2>
 <p>How much traffic has TorIX handled at its busiest? Compare its highest published milestone by each date with the networks and port speeds listed in PeeringDB.</p>
 <div id="tx-body" hidden>
-<div id="tx-examples"></div>
+<div id="tx-examples" role="group" aria-label="Snapshot date presets"></div>
+<p id="tx-custom" class="fine" hidden>Custom snapshot dates selected</p>
 <div id="tx-facts"></div>
+<details id="tx-precision"><summary>Exact listed port speeds before rounding</summary><div id="tx-exact"></div></details>
 <p id="tx-story" aria-live="polite"></p>
 <div class="tx-console">
-<div class="tx-options"><label for="tx-day">Explore the record by date</label><label><input type="checkbox" id="tx-full"> Start in 2004</label></div>
+<div class="tx-options"><label for="tx-day">Explore the record by date</label><label><input type="checkbox" id="tx-full"> Start in 2004</label><label><input type="checkbox" id="tx-zoom"> Zoom to record range</label></div>
 <p>Tap the chart or move the slider. Step between records and directory snapshots with the arrows.</p>
+<div class="tx-scale">
 <div class="tx-chart">
 <span id="tx-high"></span><span id="tx-low"></span>
 <svg id="tx-plot" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"></svg><span id="tx-mark" hidden></span>
 </div>
 <input type="range" id="tx-day">
 <div class="tx-axis"><span id="tx-start"></span><span id="tx-end"></span></div>
+</div>
 <div class="tx-step"><button id="tx-prev" aria-label="Previous record or snapshot">←</button><strong id="tx-when"></strong><button id="tx-next" aria-label="Next record or snapshot">→</button></div>
 <div class="tx-readings" role="status" aria-atomic="true">
 <div>━ Standing traffic record<strong id="tx-record"></strong></div>

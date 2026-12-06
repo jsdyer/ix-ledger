@@ -5,6 +5,8 @@ export function options(id, pairs, preferred){
 }
 export async function data(path){const r=await fetch('./data/'+path+'.json');if(!r.ok)throw Error('Dataset could not be loaded');return r.json()}
 export const fmt=n=>Number(n).toLocaleString('en-CA');
+// Only round exchange totals. Keep individual listings and CSV values exact.
+export const portTotal=n=>n==null?'Unreported':(Number.isInteger(n)?'':'≈ ')+fmt(Math.round(n))+' Gbps';
 export function stats(pairs){get('stats').replaceChildren(...pairs.map(([v,t])=>{const p=node('div',null,'stat');p.append(node('strong',v),node('span',t));return p}))}
 export function table(id,headers,rows){const head=node('thead'),body=node('tbody'),r=node('tr');for(const h of headers)r.append(node('th',h));head.append(r);
  for(const fields of rows){const r=node('tr');for(const field of fields){const d=node('td');d.append(field instanceof Node?field:String(field));r.append(d)}body.append(r)}

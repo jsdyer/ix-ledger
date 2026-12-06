@@ -1,7 +1,7 @@
-import {traffic} from './traffic.mjs';
-import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic1';
+import {traffic} from './traffic.mjs?v=traffic2';
+import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic2';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=traffic1';
+import {drawComparison,networkFields} from './visual.mjs?v=traffic2';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};

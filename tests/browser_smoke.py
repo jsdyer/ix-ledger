@@ -84,7 +84,27 @@ def main():
                 assert page.locator('#stats strong').last.inner_text()!='No record'
                 assert page.is_hidden('#traffic')
                 page.select_option('#exchange','24')
+                page.click('#tx-examples button:last-child')
+                active=page.locator('#tx-examples [aria-pressed=true]')
+                assert '✓ First to latest' in active.inner_text()
+                assert page.is_hidden('#tx-custom')
+                assert page.inner_text('#tx-low')=='0 Gbps'
+                assert '≈ 3,479 Gbps' in page.inner_text('#capacity')
+                assert '≈ 3,479 Gbps' in page.inner_text('#tx-facts')
+                page.click('#tx-precision summary')
+                assert '3,479.024 Gbps' in page.inner_text('#tx-exact')
+                page.click('#tx-prev')
+                selected=page.inner_text('#tx-when')
+                page.check('#tx-zoom')
+                assert page.inner_text('#tx-low')=='559 Gbps'
+                assert page.inner_text('#tx-when')==selected
                 page.click('#tx-examples button:first-child')
+                assert '✓ One week' in active.inner_text()
+                assert page.is_hidden('#tx-precision')
+                assert page.inner_text('#tx-low')=='0 Gbps'
+                page.check('#tx-zoom')
+                assert page.inner_text('#tx-low')=='2,539 Gbps'
+                assert page.inner_text('#tx-high')=='2,654 Gbps'
                 assert page.locator('#tx-facts strong').all_inner_texts()==['2,539 Gbps','2,654 Gbps']
                 assert '115 Gbps' in page.inner_text('#tx-story')
                 assert '233 networks' in page.inner_text('#tx-story')
@@ -98,6 +118,7 @@ def main():
                 page.uncheck('#tx-full')
                 page.select_option('#from','2018-11-01')
                 assert '559 Gbps' in page.inner_text('#tx-facts')
+                assert active.count()==0 and page.is_visible('#tx-custom')
                 page.click('#tx-biggest')
                 assert page.is_enabled('#tx-around')
                 page.click('#tx-around')
@@ -105,6 +126,8 @@ def main():
                 assert page.input_value('#to')=='2025-11-01'
                 page.select_option('#from','2025-11-01')
                 assert page.locator('#tx-facts strong').count()==1
+                assert page.is_disabled('#tx-zoom')
+                assert page.inner_text('#tx-low')=='0 Gbps'
                 assert '17 Sept 2024' in page.inner_text('#tx-facts') or '17 Sep 2024' in page.inner_text('#tx-facts')
                 page.select_option('#exchange','863')
                 assert page.is_hidden('#traffic') and page.is_hidden('#traffic-jump')
