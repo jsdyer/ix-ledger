@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import csv
+import json
 import os
 import shutil
 import tempfile
@@ -122,8 +124,9 @@ def main():
                 page.click('#tx-biggest')
                 assert page.is_enabled('#tx-around')
                 page.click('#tx-around')
-                assert page.input_value('#from')=='2023-11-01'
-                assert page.input_value('#to')=='2025-11-01'
+                dates=json.loads((ROOT/'dist/data/status.json').read_text())['dates']
+                assert page.input_value('#from')==max(d for d in dates if d<'2024-09-12')
+                assert page.input_value('#to')=='2024-09-12'
                 page.select_option('#from','2025-11-01')
                 assert page.locator('#tx-facts strong').count()==1
                 assert page.is_disabled('#tx-zoom')
@@ -137,6 +140,40 @@ def main():
                 assert page.url.endswith('#traffic')
                 page.fill('#query','unmatched-string')
                 assert '233 networks' in page.inner_text('#tx-story')
+                # A newer directory denominator can change the ratio even when
+                # the published milestone is unchanged. Pin dates for future runs.
+                page.select_option('#ratio-from','2018-11-01')
+                page.select_option('#ratio-to','2026-12-01')
+                assert '16.5%' in page.inner_text('#ratio-reading')
+                assert '13 days earlier' in page.inner_text('#ratio-reading')
+                page.check('#ratio-half')
+                assert '33.0%' in page.inner_text('#ratio-reading')
+                assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                page.check('#ratio-same')
+                page.select_option('#ratio-date','2026-11-18')
+                assert '16.6%' in page.inner_text('#ratio-reading')
+                with page.expect_download() as out:
+                    page.click('#ratio-export')
+                with open(out.value.path(),encoding='utf-8-sig') as f:
+                    rows=list(csv.reader(f))[1:]
+                assert rows and all(r[0]==r[1] and r[2]=='0' for r in rows)
+                assert rows[-1][3:5]==['2654','15986']
+                chart=page.locator('#ratio-share').get_attribute('href')
+                page.goto(chart)
+                page.reload()
+                page.wait_for_selector('#ratio-reading strong')
+                assert page.is_checked('#ratio-half') and page.is_checked('#ratio-same')
+                assert page.input_value('#ratio-date')=='2026-11-18'
+                page.click('#ratio-example')
+                assert '15.9%' in page.inner_text('#ratio-reading')
+                assert 'grew faster' in page.inner_text('#ratio-change')
+                page.check('#ratio-same')
+                assert page.is_visible('#ratio-empty') and page.is_disabled('#ratio-export')
+                page.uncheck('#ratio-same')
+                page.click('#ratio-prev')
+                assert page.input_value('#ratio-date')=='2026-10-04'
+                page.select_option('#exchange','863')
+                assert page.is_hidden('#ratios') and page.is_hidden('#ratio-jump')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

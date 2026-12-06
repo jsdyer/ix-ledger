@@ -1,4 +1,4 @@
-import {get,node,fmt,portTotal} from './ui.mjs?v=traffic2';
+import {get,node,fmt,portTotal} from './ui.mjs?v=traffic3';
 import {membershipFlow,listedRate} from './model.mjs?v=flow1';
 
 const plural=(n,word)=>fmt(n)+' '+word+(n===1?'':'s');

@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17183c">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
-<link rel="stylesheet" href="./style.css?v=traffic2">
-<script type="module" src="./app.mjs?v=traffic2"></script>
+<link rel="stylesheet" href="./style.css?v=traffic3">
+<script type="module" src="./app.mjs?v=traffic3"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -40,6 +40,7 @@
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
+<a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>
 <button type="button" hidden id="range"></button>
 <div class="ends" id="stats"></div>
@@ -63,6 +64,7 @@
 <div id="tx-facts"></div>
 <details id="tx-precision"><summary>Exact listed port speeds before rounding</summary><div id="tx-exact"></div></details>
 <p id="tx-story" aria-live="polite"></p>
+<p><a href="#ratios">How did the record compare with listed port speeds over time? ↓</a></p>
 <div class="tx-console">
 <div class="tx-options"><label for="tx-day">Explore the record by date</label><label><input type="checkbox" id="tx-full"> Start in 2004</label><label><input type="checkbox" id="tx-zoom"> Zoom to record range</label></div>
 <p>Tap the chart or move the slider. Step between records and directory snapshots with the arrows.</p>
@@ -89,6 +91,46 @@
 <p id="tx-source"></p>
 </div>
 <p id="tx-status" class="fine">Opening the TorIX table…</p>
+</section>
+<section id="ratios" class="panel" hidden aria-labelledby="ratio-title">
+<p class="tx-kicker">TorIX · Traffic and port speeds</p>
+<h2 id="ratio-title" tabindex="-1">TorIX traffic records as a share of listed port speeds</h2>
+<p>Each dot pairs a PeeringDB snapshot with the highest TorIX milestone reached by that date. A record can stand for months while port speeds change. To measure actual utilization we would need traffic and active capacity for the same interval.</p>
+<div class="ratio-range">
+<label>From <select id="ratio-from"></select></label>
+<label>Through <select id="ratio-to"></select></label>
+<button id="ratio-all">All snapshots</button>
+<button id="ratio-example">Try a rising record and a falling percentage</button>
+</div>
+<p id="ratio-summary"></p>
+<div class="ratio-console">
+<div class="ratio-switches">
+<label><input type="checkbox" id="ratio-same"> Only matching record dates</label>
+<label><input type="checkbox" id="ratio-half"> Compare with half the listed speed</label>
+</div>
+<p id="ratio-assumption" hidden>The dashed line assumes one half of listed speed sends and the other half receives, with each group using just that direction. This doubles the percentage by definition. This is a hypothetical traffic mix.</p>
+<p class="ratio-key"><span>● Record set that day</span> <span>○ Earlier record still standing</span> <span id="ratio-key-half" hidden>┄ Half-speed scenario</span></p>
+<p id="ratio-empty" hidden></p>
+<div id="ratio-interactive">
+<svg id="ratio-plot" aria-hidden="true"></svg>
+<div class="ratio-picker">
+<button id="ratio-prev" aria-label="Previous snapshot">←</button>
+<label>Inspect snapshot <select id="ratio-date"></select></label>
+<button id="ratio-next" aria-label="Next snapshot">→</button>
+</div>
+<div id="ratio-reading" aria-live="polite" aria-atomic="true"></div>
+<p id="ratio-change"></p>
+</div>
+</div>
+<p class="fine">Tap near a dot or step through the dates with the arrows. Connecting lines guide the eye between snapshots. The exchange totals include all listed networks regardless of the filters below.</p>
+<details><summary>Why can the same traffic give two percentages?</summary>
+<p>A 100 Gbps transfer enters the exchange through one port and leaves through another. Adding both directions would count that transfer twice. Each full-duplex port can also carry traffic in the reverse direction at the same time.</p>
+<p>The solid line divides the standing record by the sum of known listed speeds, counting each interface once. The optional dashed line models an even split of that capacity between senders and receivers with no reverse traffic. The actual traffic mix, spare capacity and congestion on individual ports are unknown. Neither percentage measures how close the exchange is to saturation.</p>
+<p>Missing speeds are excluded. Directory listings can lag changes. Dates are source labels. Matching dates do not guarantee matching times. We included extra snapshots on record days, so the matching subset overrepresents unusually busy days. TorIX months 0–11 are interpreted as January–December. We use the <a href="https://www.torix.ca/traffic-statistics/">TorIX milestone table</a> throughout, keeping it separate from maxima on the rolling traffic graphs. For example, the annual graph viewed on 6 December 2026 showed a 2.857 Tbps maximum while the table reached 2.654 Tbps. The reason for the difference is unclear.</p></details>
+<details><summary id="ratio-table-title">View snapshot values</summary>
+<div class="scroll" role="region" aria-label="TorIX record and port speed calculations" tabindex="0"><table id="ratio-table"></table></div></details>
+<div class="actions"><button id="ratio-export">Download ratios (.csv)</button><a id="ratio-share">Link to this chart</a><a id="ratio-archive">Selected PeeringDB snapshot (large JSON)</a><a href="#traffic">Traffic history ↑</a></div>
+<p id="ratio-source" class="fine"></p>
 </section>
 <section class="panel">
 <h2 id="networks" tabindex="-1">Network changes</h2>

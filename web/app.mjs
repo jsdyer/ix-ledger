@@ -1,7 +1,7 @@
-import {traffic} from './traffic.mjs?v=traffic2';
-import {node,get,options,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic2';
+import {traffic} from './traffic.mjs?v=traffic3';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=traffic3';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=traffic2';
+import {drawComparison,networkFields} from './visual.mjs?v=traffic3';
 const ids=['exchange','from','to','change','outside','query'];
 let editions=new Map(),dates=[],visible=[];
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
@@ -66,8 +66,7 @@ function render(cause){
  get('records').parentElement.scrollTop=0;
  get('jump').textContent='View matching networks ('+fmt(visible.length)+') ↓';
  get('export').disabled=!visible.length;
- const archive=d=>'https://data.caida.org/datasets/peeringdb-v2/'+d.slice(0,7).replace('-','/')+'/peeringdb_2_dump_'+d.replaceAll('-','_')+'.json';
- get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archive(from)),' · ',link('Later snapshot',archive(to)),' · ',link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
+ get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
 }
 async function start(){const state=await data('status');dates=state.dates;
  const bundles=await Promise.all(dates.map(d=>data(d)));editions=new Map(dates.map((d,i)=>[d,new Map(bundles[i].map(x=>[x.id,x]))]));

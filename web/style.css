@@ -159,3 +159,41 @@ th{background:#e8e9f8}
 #tx-around:disabled{display:none}
 #tx-context{margin:.85rem 0 .35rem}
 #tx-examples button{white-space:normal}
+
+/* TorIX snapshot ratios use a separate time axis from the daily records. */
+#ratios[hidden],#ratios [hidden],#ratio-jump[hidden]{display:none}
+#ratio-jump{display:block;width:fit-content;font-weight:700;margin-bottom:.6rem}
+#ratios,#ratio-title{scroll-margin-top:1rem}
+#ratios{border-top:4px solid #08776b}
+#ratio-title{margin:.4rem 0}
+.ratio-range,.ratio-switches,.ratio-picker,.ratio-key{display:flex;gap:.7rem 1.1rem;flex-wrap:wrap;align-items:center}
+.ratio-range label,.ratio-picker label{font-weight:650;font-size:.88rem}
+.ratio-range select,.ratio-picker select{margin-left:.4rem}
+#ratios :is(button,select){min-height:44px;max-width:100%;white-space:normal}
+#ratio-example{color:#383374;border:1px solid #776ea0;background:white}
+#ratio-summary{font-weight:700}
+.ratio-console{background:#111934;color:#f8fbff;padding:clamp(.8rem,2.6vw,1.65rem);border-radius:.8rem;font-variant-numeric:tabular-nums}
+.ratio-switches label{display:flex;align-items:center;gap:.55rem;cursor:pointer}
+.ratio-switches input{margin:0;width:1.15rem;height:1.15rem;flex:none;accent-color:#6ee3ca}
+.ratio-key{font-size:.91rem;color:#73efd3}
+#ratio-key-half,#ratio-assumption{color:#ffc275}
+#ratio-plot{width:100%;height:242px;display:block;cursor:crosshair;font:13px system-ui}
+.ratio-picker{justify-content:center;margin:.8rem 0}
+.ratio-picker button{background:#22385b;border:1px solid #adc5da;color:white;min-width:44px}
+#ratio-reading{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:1rem;margin-top:1rem}
+#ratio-reading div{display:grid;align-content:start;border-top:2px solid currentColor;padding-top:.6rem}
+#ratio-reading strong{font-size:clamp(1.35rem,2.1vw,1.8rem);letter-spacing:-.025em}
+#ratio-reading small{color:#c5d3ea;font-size:.89rem}
+.ratio-base{color:#73efd3}
+.ratio-model{color:#ffc275}
+#ratio-change{margin:.9rem 0 0}
+#ratio-table{min-width:58rem;font-variant-numeric:tabular-nums}
+#ratio-table td{white-space:nowrap}
+@media(max-width:540px){
+ .ratio-picker{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.4rem;align-items:end}
+ .ratio-picker label{text-align:center}
+ .ratio-picker select{margin:0;width:100%;padding:.25rem;font-size:.87rem}
+ .ratio-picker button{padding:.25rem;min-width:38px}
+ .ratio-range label{display:flex;align-items:center;justify-content:space-between;width:100%}
+ #ratio-reading{grid-template-columns:1fr;gap:.7rem}
+}

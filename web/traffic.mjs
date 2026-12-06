@@ -1,5 +1,6 @@
-import {get,node,fmt,data,link,portTotal} from './ui.mjs?v=traffic2';
+import {get,node,fmt,data,link,portTotal} from './ui.mjs?v=traffic3';
 import {listedRate} from './model.mjs?v=flow1';
+import {drawRatios} from './ratios.mjs';
 import {day,iso,asOf,interval,milestones,around,biggest} from './traffic-model.mjs';
 
 const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -124,6 +125,8 @@ export async function traffic(key,from,to,a,b,rows,editions,choose){
  const token=++selection;
  panel.hidden=key!==24;
  get('traffic-jump').hidden=panel.hidden;
+ get('ratio-jump').hidden=true;
+ if(panel.hidden)get('ratios').hidden=true;
  if(panel.hidden)return;
  let file;
  try{
@@ -131,7 +134,7 @@ export async function traffic(key,from,to,a,b,rows,editions,choose){
   if(!file.records?.length)throw Error('Empty traffic history');
  }catch{
   pending=null;
-  if(token===selection){get('tx-body').hidden=true;put('tx-status','Traffic history unavailable. The network comparison still works.');}
+  if(token===selection){get('tx-body').hidden=true;get('ratio-jump').hidden=true;put('tx-status','Traffic history unavailable. The network comparison still works.');}
   return;
  }
  if(token!==selection)return;
@@ -182,4 +185,6 @@ export async function traffic(key,from,to,a,b,rows,editions,choose){
  url.hash='traffic';
  get('tx-share').href=url.href;
  get('tx-source').replaceChildren(link('TorIX traffic statistics and original table',source));
+ drawRatios(file,snapshots,from,to,choose);
+ get('ratio-jump').hidden=false;
 }
