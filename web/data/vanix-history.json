@@ -1,0 +1,91 @@
+{
+  "source": "https://vanix.ca/fee-schedule/",
+  "years": [
+    2022,
+    2024,
+    2026
+  ],
+  "rates": [
+    {
+      "label": "1 Gbps port",
+      "install": 500,
+      "annual": [
+        1000,
+        750,
+        750
+      ]
+    },
+    {
+      "label": "1 Gbps on a 10 Gbps port",
+      "install": 500,
+      "annual": [
+        750,
+        750,
+        750
+      ]
+    },
+    {
+      "label": "10 Gbps port",
+      "install": 500,
+      "annual": [
+        3000,
+        2000,
+        1500
+      ]
+    },
+    {
+      "label": "2 × 10 Gbps bundle",
+      "install": 1000,
+      "annual": [
+        4500,
+        4000,
+        3000
+      ]
+    },
+    {
+      "label": "20 Gbps on a 100 Gbps port",
+      "install": 2000,
+      "annual": [
+        null,
+        4500,
+        4000
+      ]
+    },
+    {
+      "label": "40 Gbps on a 100 Gbps port",
+      "install": 2000,
+      "annual": [
+        9000,
+        9000,
+        8000
+      ]
+    },
+    {
+      "label": "100 Gbps port",
+      "install": 2000,
+      "annual": [
+        17000,
+        15000,
+        13000
+      ]
+    },
+    {
+      "label": "2 × 100 Gbps bundle",
+      "install": 4000,
+      "annual": [
+        null,
+        22500,
+        19500
+      ]
+    },
+    {
+      "label": "4 × 100 Gbps bundle",
+      "install": 8000,
+      "annual": [
+        null,
+        37500,
+        32500
+      ]
+    }
+  ]
+}

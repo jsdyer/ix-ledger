@@ -42,6 +42,12 @@ main,nav{max-width:58rem}h1{line-height:1.1;font-size:clamp(2rem,6vw,3.6rem);let
 <p>YYCIX's <a href="https://www.yycix.ca/faq.html">published fees</a> combine installation charges with optional annual support; there is no mandatory recurring port fee. Its <a href="https://www.yycix.ca/contributors.html">public contribution history</a> also records donated equipment, fibre, facility resources and volunteer time. For example, the City of Calgary supplied inter-site fibre during the 2023 fabric upgrade, and TorIX donated 33 100G optics in 2024. This is an example of exchanges supporting one another, rather than necessarily competing.</p>
 <p>For further historical context, Andrew Clement's 2018 article <a href="https://www.cigionline.org/articles/canadian-network-sovereignty/">Canadian Network Sovereignty</a> discusses the implications of Canadian routing and domestic infrastructure. <a href="https://coolcode.ca/boomerang-meter/">Boomerang Meter</a> explores a separate public traceroute dataset; neither tool determines why a particular route was selected.</p>
 </section>
+<section id="history"><h2>What happened to Vancouver port prices?</h2>
+<p>The annual price of a 10 Gbps port halved across three <a href="https://vanix.ca/fee-schedule/">VANIX schedules</a>. Choose a service to follow the same offering in Canadian dollars. Each bar starts at zero and uses the highest listed price for that service as its scale.</p>
+<label for="service">Vancouver service</label> <select style="max-width:100%;font:inherit" id="service"></select>
+<div id="bars" aria-live="polite">A 10 Gbps port cost $3,000 a year in 2022–23, $2,000 in 2024–25 and $1,500 in 2026.</div>
+<p>These are exchange port fees. Budget separately for transport, cross-connects and rack space. An unlisted rate is unknown. <a href="../data/vanix-history.json" download>Download all nine histories (JSON)</a>.</p></section>
+<script type="module" src="../fee-history.mjs"></script>
 <h2 id="compare">What does a new 10 Gbps connection cost?</h2>
 <p>The last column adds one full year of required fees to installation. Winnipeg charges by membership. Ask your facility what it charges to connect your equipment to the exchange. That connection can have its own setup and monthly fees. Taxes and your own equipment are also extra.</p>
 <div class="fee-table-wrap"><table class="fee-table">

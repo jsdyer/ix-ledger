@@ -7,6 +7,7 @@ Choose an exchange and a pair of dated PeeringDB snapshots. See unique member AS
 <!-- coolcode:guide -->
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
+Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
 <!-- /coolcode:guide -->
 
 ## Follow a network across Canada

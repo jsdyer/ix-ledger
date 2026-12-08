@@ -24,3 +24,12 @@ test('VANIX labels a failed check or changed schedule',()=>{
  assert.match(checkText({status:'changed'}),/outdated/);
  for(const value of [undefined,{status:'unavailable'}])assert.match(checkText(value),/could not be verified/);
 });
+import {rates,change} from '../web/fee-history.mjs';
+import {readFileSync} from 'node:fs';
+test('download tracks the reviewed rates and gaps are excluded',()=>{
+ const data=JSON.parse(readFileSync(new URL('../web/data/vanix-history.json',import.meta.url)));
+ assert.deepEqual(data.rates,rates);
+ assert.deepEqual(data.years,[2022,2024,2026]);
+ assert.match(change(rates[2].annual),/50%/);
+ assert.match(change([null,4500,4000]),/11.1%/);
+});
