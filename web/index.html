@@ -24,6 +24,7 @@
 <header>
 <nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav>
 <div class="hero"><div class="intro"><h1 class="signature"><img width="64" height="64" src="./exchange.svg" alt="">{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
+<p id="regional-context">Explore how local exchange communities have evolved, not which city has the best exchange. A port fee does not include the cost of reaching that exchange.</p>
 <nav class="ledger-modes" aria-label="Explore IX Ledger">
 <a id="exchange-mode" href="?exchange=863#main">Compare an exchange</a>
 <a id="network-mode" href="?network=Akamai#network">Map a network</a>
@@ -31,7 +32,7 @@
 <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
 </div>
 <section class="leaders" hidden aria-labelledby="ranking">
-<h2 id="ranking">Exchanges with the most networks</h2>
+<h2 id="ranking">Exchanges with the most listed networks</h2>
 <p id="rank-date"></p>
 <div id="leaders"></div>
 </section></div>
@@ -156,9 +157,10 @@
 <option value="changed">Listed connection changed</option>
 <option value="same">Same listed connection</option>
 </select></label>
-<label>Absent from this other exchange on the later date<select id="outside"></select></label>
+<label>Not listed at this other exchange on the later date<select id="outside"></select></label>
 <label>Network name or ASN<input type="search" id="query" placeholder="Try AS852"></label>
 </div>
+<p class="fine" id="absence-context">A missing listing does not mean a network ought to connect there. Geography, transport and colocation costs, peering policy and incomplete directory records can all affect participation.</p>
 <button id="reset" type="button" hidden>Clear network filters</button>
 <p id="matches" aria-live="polite"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="Matching networks and listed interfaces"><table role="table" id="records"></table></div>
@@ -176,6 +178,7 @@
 <p>Internet exchanges let independent networks exchange traffic. PeeringDB identifies each network by its autonomous system number (ASN). An organization can have several ASNs.</p>
 <p>The bands count ASNs with listed operational interfaces. A band reaching both dates means the ASN appears in both snapshots. A short band appears at just one end. A listing could have changed several times between dates.</p>
 <p>A connection counts as changed when the number of listed interfaces, their total reported speed or the number of missing rates differs. A name change alone keeps the ASN in the same connection group. The directory cannot tell us how much traffic flowed or which networks exchanged traffic with one another.</p>
+<p>Exchanges in different cities are not necessarily alternatives. A regional network may find that transporting traffic to a distant exchange and renting equipment space costs as much as buying transit locally. Listed port capacity, membership counts and port fees do not capture those decisions. See <a href="./port-fees/#local-economics">why local connectivity economics matter</a> and explore complementary measured routing evidence in <a href="https://coolcode.ca/boomerang-meter/">Boomerang Meter</a>.</p>
 <p id="sources"></p>
 </section></div><p class="fine" id="archive-credit"></p>
 </main><footer><p><a href="https://coolcode.ca/report/?tool=ix-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>

@@ -1,6 +1,6 @@
 # IX Ledger
 
-[Compare Canadian exchanges](https://coolcode.ca/ix-ledger/)
+[Explore the evolution of Canadian internet exchanges](https://coolcode.ca/ix-ledger/)
 
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
@@ -30,6 +30,12 @@ On 6 December 2026 we checked ARIN registrations for [New Glasgow](https://rdap.
 [Try the 95th percentile calculator](https://coolcode.ca/ix-ledger/95th-percentile-billing/). The offline build joins the latest Toronto listings to a count of single interfaces at 10 or 100 Gbps. These illustrate speeds only. The example uses two fictional traffic levels in one direction and nearest rank over 8,640 complete intervals. No member traffic is inferred. The two examples display annual rates side by side. The first-year illustration adds installation and assumes that rate all year. Example links contain just a plan index and busy reading count.
 
 Review the [TorIX fee table](https://www.torix.ca/pricing/) and its linked service guide (especially pages 8 and 11–12) together when rates change. The weekly schedule fingerprint checks the price text and PDF link. Review the PDF contents and actual measurement terms manually. Update web/data/pricing.json, scripts/bursts.py, the standalone copy and examples, then run the regular tests. An unverified price page or expired year shows a warning. Existing full-rate subtotals remain unchanged.
+
+## Local connectivity economics
+
+Historical snapshots and cross-city comparisons are educational, not recommendations to choose one exchange over another. Peering in a different city can require long-distance transport, colocation and facility cross-connects, which may cost as much as buying transit locally. Missing listings do not establish that networks should peer elsewhere, or why they do not appear. Geography, costs, policy and incomplete records all matter.
+
+YYCIX's [FAQ](https://www.yycix.ca/faq.html) and [contribution history](https://www.yycix.ca/contributors.html) document an installation-fee and voluntary-support model, including donated fibre, equipment and facility resources. TorIX's 2024 donation of 33 100G optics is an example of cooperation between exchanges. The [port fees guide](https://coolcode.ca/ix-ledger/port-fees/#local-economics) explains this context without treating posted prices as actual bills or total connection costs. See [Boomerang Meter](https://coolcode.ca/boomerang-meter/) for complementary sampled traceroute evidence, and [Andrew Clement's 2018 article](https://www.cigionline.org/articles/canadian-network-sovereignty/) for historical research context.
 
 ## Public port fees
 

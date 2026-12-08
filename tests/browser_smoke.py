@@ -75,6 +75,8 @@ def main():
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']
+                assert 'not which city has the best exchange' in page.inner_text('#regional-context')
+                assert 'colocation costs' in page.inner_text('#absence-context')
                 assert page.locator('#flow path').count()==4
                 changed=page.locator('#groups [data-kind=changed]')
                 changed.focus()
@@ -304,6 +306,8 @@ def main():
                 assert page.is_hidden('#price-asn')
                 assert page.evaluate("document.querySelector('#networks').getBoundingClientRect().top < document.querySelector('#fee-label').getBoundingClientRect().top")
                 page.goto(base+'port-fees/')
+                assert page.locator('#local-economics').inner_text() == 'Why port fees are not the cost of reaching an exchange'
+                assert page.locator('a[href="https://www.yycix.ca/contributors.html"]').count() == 1
                 assert '$106,500' in page.locator('.fee-table').first.inner_text()
                 assert 'Unknown' in page.locator('.fee-table').last.inner_text()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
