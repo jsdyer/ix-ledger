@@ -1,3 +1,4 @@
+import {overlapPanel} from './overlap.mjs';
 import {networkView} from './network.mjs?v=regions';
 import {regionNote} from './region-note.mjs';
 import {label,shortName} from './exchange-names.mjs';
@@ -7,11 +8,11 @@ import {extraPanel} from './extra-fees.mjs?v=fees2';
 import {vanixPanel} from './vanix-fees.mjs?v=fees2';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=places';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=overlap';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
-const ids=['exchange','from','to','change','outside','query'];
-let editions=new Map(),dates=[],visible=[],updateMap;
+const ids=['exchange','from','to','change','outside','query','peer'];
+let editions=new Map(),dates=[],visible=[],updateMap,drawOverlap;
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
 // Rank distinct member ASNs in the later edition. Preserve keyboard focus
 // when the active exchange changes without replacing the ranking.
@@ -45,6 +46,7 @@ function render(cause){
  if(from>to){if(cause==='from')get('to').value=from;else get('from').value=to;from=get('from').value;to=get('to').value}
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
+ drawOverlap(key,to);
  const history=(box,asn)=>showMemberHistory(box,editions,key,asn,from,to);
  const priceTarget=key===24?'pricing':key===863?'vanix-pricing':hasSchedule(key)?'extra-pricing':null;
  const panel=get('fee-panel');
@@ -92,7 +94,7 @@ function render(cause){
  get('records').parentElement.scrollTop=0;
  get('jump').textContent='View matching networks ('+fmt(visible.length)+') ↓';
  get('export').disabled=!visible.length;
- get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',latest?link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key):link('Last archived exchange entry · '+last+' (large JSON file)',archiveUrl(last)),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share(ids);
+ get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',latest?link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key):link('Last archived exchange entry · '+last+' (large JSON file)',archiveUrl(last)),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share([...ids,'cohort']);
 }
 async function start(){
  const state=await data('editions');
@@ -117,6 +119,7 @@ async function start(){
   return label(x)+(aliases.length?' · Also listed as '+aliases.join(', '):'')+
    (latest.has(x.id)?'':' · Historical, last seen '+seen.at(-1));
  };
+ drawOverlap=overlapPanel(editions);
  options('exchange',choices.map(x=>[x.id,choiceLabel(x)]),initial.get('exchange')||'863');
  updateMap=exchangePicker(choices,editions,key=>{
   get('exchange').value=key;get('exchange-map').open=false;render('exchange');get('title').focus();
@@ -148,5 +151,6 @@ window.addEventListener('hashchange',()=>{
 });
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
+ if(['#networks','#overlap'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
 }).catch(failure);

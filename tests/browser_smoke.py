@@ -75,6 +75,18 @@ def main():
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']
+                page.select_option('#peer','24')
+                assert page.locator('#overlap-groups strong').all_inner_texts()==['37','42','191']
+                assert '270 distinct' in page.inner_text('#overlap-total')
+                assert page.locator('#overlap-list li').count()==191
+                assert 'priceAsn=' in page.locator('#overlap-list li').first.locator('a').last.get_attribute('href')
+                page.locator('#overlap-groups [data-group=shared]').focus()
+                page.keyboard.press('Enter')
+                assert page.locator('#overlap-list li').count()==42
+                assert page.is_visible('#overlap-list')
+                assert page.is_visible('#overlap-members summary')
+                assert 'cohort=shared' in page.get_attribute('#overlap-link','href')
+                assert page.locator('#overlap-list li').first.locator('a').count()==5
                 assert 'not which city has the best exchange' in page.inner_text('#regional-context')
                 assert 'colocation costs' in page.inner_text('#absence-context')
                 assert page.locator('#flow path').count()==4

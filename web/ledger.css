@@ -19,3 +19,19 @@
 #fee-label{padding:1rem;font-weight:750}
 #fee-panel .panel{margin:0}
 .fee-guide{margin:.65rem 0 1rem}
+
+#overlap{overflow-wrap:anywhere}
+#overlap-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+#overlap-groups button{background:#f2f3fa;border:1px solid #8b95aa;color:#17183c;line-height:1.25}
+#overlap-groups button[aria-pressed="true"]{background:#17183c;color:white;border-color:#17183c}
+#overlap-groups button[aria-pressed="true"] span::before{content:'✓ '}
+#overlap-groups strong{display:block;font-size:1.6rem}
+#overlap-list{list-style:none;padding:0 .5rem;margin:1rem 0;max-height:14rem;overflow:auto}
+#overlap-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem 1rem;padding:.6rem 0;border-bottom:1px solid #c5ccd8}
+#overlap-list span{font-size:.9rem}
+@media(max-width:640px){
+ #overlap-groups{grid-template-columns:1fr}
+ #overlap-groups button{display:flex;align-items:center;gap:1rem;text-align:left}
+ #overlap-groups strong{min-width:3ch}
+}
+#overlap-members summary{padding:.8rem 0;font-weight:650}

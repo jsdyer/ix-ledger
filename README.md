@@ -7,8 +7,15 @@ Choose an exchange and a pair of dated PeeringDB snapshots. See unique member AS
 <!-- coolcode:guide -->
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
+Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing.
 Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
 <!-- /coolcode:guide -->
+
+## What would a second exchange add?
+
+[Reproduce the VANIX and TorIX example](https://coolcode.ca/ix-ledger/?exchange=863&peer=24&cohort=second&from=2026-11-18&to=2026-11-18#overlap). The first exchange and later date follow the selectors at the top. Select another exchange and use the group link to share its dated membership. All three counts use the complete operational ASN sets at both exchanges for that date. A missing exchange prevents comparison. Repeated interfaces do not increase membership. The union is the sum of the two exclusive groups and the shared group.
+
+Select a network to see all its exchanges or follow the individual listing to its speed, ports and applicable fee example. The dated archive links the underlying PeeringDB file. Match exchange IDs through the LAN records and inspect operational network listings by ASN. This comparison makes no claims about bilateral peering or private costs.
 
 ## Follow a network across Canada
 
