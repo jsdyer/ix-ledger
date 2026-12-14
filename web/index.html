@@ -15,7 +15,8 @@
 <link rel="stylesheet" href="./network.css?v=regions">
 <link rel="stylesheet" href="./pricing.css?v=fees2">
 <link rel="stylesheet" href="./ledger.css?v=overlap">
-<script type="module" src="./app.mjs?v=overlap"></script>
+<link rel="stylesheet" href="./continuity.css">
+<script type="module" src="./app.mjs?v=continuity"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -54,7 +55,7 @@
 </details>
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2><p id="exchange-note" class="fine"></p>
-<p><a href="#overlap">Compare two exchanges on the later date ↓</a></p>
+<p><a href="#overlap">Compare two exchanges on the later date ↓</a> · <a href="#continuity">Check the dates in between ↓</a></p>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>
@@ -89,6 +90,24 @@
 <div class="actions"><a id="overlap-link">Link to this group</a><a id="overlap-source">PeeringDB snapshot (large JSON)</a></div>
 <p class="fine"><span id="overlap-ids"></span> Listings cannot establish actual peering. Fee links use public schedules where available. Unpriced ports, private charges and transport to the facility are outside the comparison.</p>
 </div>
+</section>
+<section class="panel" id="continuity" aria-labelledby="continuity-title">
+<h2 id="continuity-title">What did the two dates miss?</h2>
+<p id="continuity-name"></p>
+<p id="continuity-status" role="status"></p>
+<div id="continuity-body" hidden>
+<p class="fine">Choose a group to see its size on each date. The groups cover the entire exchange.</p>
+<div id="continuity-groups" role="group" aria-label="Compare dates for a group"></div>
+<details id="continuity-history" hidden>
+<summary id="continuity-caption"></summary>
+<p id="continuity-meaning"></p>
+<p class="fine">Select a date for its PeeringDB source (large JSON file). Choose Compare dates to see the full exchange totals for that date and the previous available one.</p>
+<ol id="continuity-series" tabindex="0" aria-label="Group counts by date"></ol>
+</details>
+<p class="fine" id="continuity-coverage"></p>
+<div class="actions"><a id="continuity-link">Link to this history</a><button type="button" id="continuity-csv">Download all group counts (.csv)</button></div>
+</div>
+<p><a href="#exchange">Change exchange or dates ↑</a> · <a href="?exchange=355&amp;from=2018-11-01&amp;to=2026-12-07&amp;history=gap#continuity">Try the Montréal example</a></p>
 </section>
 <section class="panel" id="traffic" hidden aria-labelledby="tx-heading">
 <p class="tx-kicker">Toronto Internet Exchange · Traffic history</p>

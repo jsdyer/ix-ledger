@@ -54,6 +54,42 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_continuity(page,base):
+    for width in [320,1200]:
+        page.set_viewport_size(dict(width=width,height=940))
+        page.goto(base+'?exchange=355&from=2018-11-01&to=2026-12-07&history=gap#continuity')
+        page.wait_for_selector('#continuity-series li')
+        assert page.locator('#continuity-groups strong').all_inner_texts()==['16','12','32','52','10']
+        assert '31 available lists' in page.inner_text('#continuity-status')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        counts=page.locator('#continuity-series li b').all_inner_texts()
+        assert len(counts)==31 and counts[:2]==['12','1'] and counts[-1]=='12'
+        links=page.locator('#continuity-series li').nth(1).locator('a')
+        assert '2019_05_01' in links.first.get_attribute('href')
+        assert 'from=2018-11-01&to=2019-05-01#title' in links.last.get_attribute('href')
+        page.locator('#continuity-groups [data-kind=middle]').press('Enter')
+        assert 'history=middle' in page.locator('#continuity-link').get_attribute('href')
+        page.reload()
+        page.wait_for_selector('#continuity-series li')
+        counts=page.locator('#continuity-series li b').all_inner_texts()
+        assert counts[0]==counts[-1]=='0' and max(map(int,counts))>0
+        with page.expect_download() as download:
+            page.click('#continuity-csv')
+        with download.value.path().open(encoding='utf-8') as source:
+            data=list(csv.reader(source))
+        assert len(data)==32 and data[1][3:10]==['2018-11-01','60','16','12','32','0','0']
+        assert data[-1][3:10]==['2026-12-07','80','16','12','0','52','0']
+        page.select_option('#from','2026-12-01')
+        assert page.is_hidden('#continuity-body')
+        assert 'at least one saved list' in page.inner_text('#continuity-status')
+        page.click('#continuity-status a')
+        page.wait_for_selector('#continuity-body')
+        page.click('#continuity-groups [data-kind=every]')
+        page.locator('#continuity-series li').nth(1).locator('a').last.click()
+        page.wait_for_selector('#continuity-status a')
+        assert '#title' in page.url and page.input_value('#to')=='2019-05-01'
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -349,6 +385,7 @@ def main():
                 page.wait_for_selector('#net-search')
                 assert page.input_value('#net-search')=='AS20940'
                 bursts(page,base)
+                check_continuity(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

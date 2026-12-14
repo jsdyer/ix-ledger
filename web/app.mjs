@@ -1,3 +1,4 @@
+import {continuityPanel} from './continuity.mjs';
 import {overlapPanel} from './overlap.mjs';
 import {networkView} from './network.mjs?v=regions';
 import {regionNote} from './region-note.mjs';
@@ -8,11 +9,11 @@ import {extraPanel} from './extra-fees.mjs?v=fees2';
 import {vanixPanel} from './vanix-fees.mjs?v=fees2';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=overlap';
+import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=continuity';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query','peer'];
-let editions=new Map(),dates=[],visible=[],updateMap,drawOverlap;
+let editions=new Map(),dates=[],visible=[],updateMap,drawOverlap,drawContinuity;
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
 // Rank distinct member ASNs in the later edition. Preserve keyboard focus
 // when the active exchange changes without replacing the ranking.
@@ -47,6 +48,7 @@ function render(cause){
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
  drawOverlap(key,to);
+ drawContinuity(key,shortName(name),from,to);
  const history=(box,asn)=>showMemberHistory(box,editions,key,asn,from,to);
  const priceTarget=key===24?'pricing':key===863?'vanix-pricing':hasSchedule(key)?'extra-pricing':null;
  const panel=get('fee-panel');
@@ -120,6 +122,7 @@ async function start(){
    (latest.has(x.id)?'':' · Historical, last seen '+seen.at(-1));
  };
  drawOverlap=overlapPanel(editions);
+ drawContinuity=continuityPanel(editions);
  options('exchange',choices.map(x=>[x.id,choiceLabel(x)]),initial.get('exchange')||'863');
  updateMap=exchangePicker(choices,editions,key=>{
   get('exchange').value=key;get('exchange-map').open=false;render('exchange');get('title').focus();
@@ -151,6 +154,6 @@ window.addEventListener('hashchange',()=>{
 });
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
- if(['#networks','#overlap'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
+ if(['#networks','#overlap','#continuity','#title'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
 }).catch(failure);

@@ -9,7 +9,16 @@ Open the exchange map to browse by city. Check the coverage note to see which pr
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
 Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing.
 Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
+Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
 <!-- /coolcode:guide -->
+
+## What did the two dates miss?
+
+[Follow CANIX Montréal from November 1, 2018 to December 7, 2026](https://coolcode.ca/ix-ledger/?exchange=355&from=2018-11-01&to=2026-12-07&history=gap#continuity). The 31 PeeringDB lists contain 122 different network numbers (ASNs). Of the 60 on the first list, 16 appeared every time, 12 appeared on both dates with gaps, and 32 were missing on the last date. Another 52 appeared on the last list and were absent at the start. The remaining 10 appeared only in between.
+
+Choose any group for its count on each date. Dates link to the archived PeeringDB source files, which can be large. Compare dates opens the full exchange comparison against the previous available list. Link to this history preserves the exchange, dates and group. Download all group counts exports every date and source to CSV. The full exchange history is independent of the network table filters.
+
+The browser uses the same bundled operational listings as the two-date comparison. Count each ASN once per list, even if its name or ports change. The selected dates must both have an exchange entry and at least one available list in between. A missing exchange leaves blank counts in the export. A listed exchange with no members counts as zero. Snapshots are unevenly spaced, and gaps cannot establish a disconnection or a change in actual peering.
 
 ## What would a second exchange add?
 
