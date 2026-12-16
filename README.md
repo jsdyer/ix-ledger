@@ -5,12 +5,21 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
+Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger.
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
 Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing.
 Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
 Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
 <!-- /coolcode:guide -->
+
+## CANIX history
+
+[Choose a city](https://coolcode.ca/ix-ledger/?view=canix&exchange=5135#canix) to compare CANIX’s own account with the first and latest saved PeeringDB records. On November 18, 2026, Regina and Winnipeg each listed four distinct network numbers. The operator announced that peers could connect in [Winnipeg on November 27](https://blog.canix.ca/canix-winnipeg/) and [Regina on December 10](https://blog.canix.ca/canix-regina/). The nine and 22 days are calendar differences from that archived observation. The lists include exchange services. Neither traffic nor a customer count can be inferred from them.
+
+The September 1, 2026 [Atlantic merger](https://blog.canix.ca/atlantic-ixps-joins-canix/) was reported September 9. Halifax, Moncton and Charlottetown already had exchanges. Saint John has a separate directory record and is outside that announcement. Registry coverage and the set of cities documented by CANIX can differ.
+
+Review [operator posts](https://blog.canix.ca/feed/) manually. In `web/canix-history.mjs` pair the PeeringDB ID with the original article slug and publication date. Use an exact event date only when the source supplies it, or keep a year or period. Use one entry per city and preserve earlier names in the archived records. Only explicit openings support the calendar comparison. Rebuild and test as below. The weekly job refreshes directory data independently of the reviewed accounts.
 
 ## What did the two dates miss?
 

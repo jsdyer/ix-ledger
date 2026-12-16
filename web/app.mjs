@@ -1,4 +1,5 @@
 import {continuityPanel} from './continuity.mjs';
+import {cityFor,historyUrl} from './canix-history.mjs';
 import {overlapPanel} from './overlap.mjs';
 import {networkView} from './network.mjs?v=regions';
 import {regionNote} from './region-note.mjs';
@@ -69,6 +70,12 @@ function render(cause){
  if(get('change').disabled)get('change').value='all';
  const other=editions.get(to).get(Number(get('outside').value));
  get('title').textContent=label(name);
+ const city=cityFor(key), jump=get('canix-jump');
+ jump.hidden=!city;
+ if(city){
+  jump.href=historyUrl(key);
+  jump.textContent='How '+city.city+' joined CANIX · see the operator’s account and the first saved listing →';
+ }
  const rows=compare(a,b);
  drawComparison(a,b,from,to,rows,get('change').value,names);
  traffic(key,from,to,a,b,rows,editions,(left,right)=>{
@@ -104,6 +111,14 @@ async function start(){
  editions=new Map(dates.map(d=>[d,new Map(state.editions[d].map(x=>[x.id,x]))]));
  get('archive-credit').replaceChildren('The CAIDA UCSD PeeringDB Dataset, '+state.dates[0]+' to '+state.dates.at(-1)+'. ',link('CAIDA dataset record','https://www.caida.org/catalog/datasets/peeringdb/'));
  get('stamp').textContent=state.exchanges+' exchanges in the latest edition · '+dates.length+' snapshots · Updated weekly';
+ if(initial.get('view')==='canix'){
+  get('canix-mode').setAttribute('aria-current','page');
+  get('exchange-view').hidden=true;
+  const {showCanix}=await import('./canix.mjs');
+  showCanix(editions);
+  if(location.hash==='#canix')get('canix').scrollIntoView();
+  return;
+ }
  const byNetwork=initial.has('network')||location.hash==='#network';
  get(byNetwork?'network-mode':'exchange-mode').setAttribute('aria-current','page');
  get('exchange-view').hidden=byNetwork;

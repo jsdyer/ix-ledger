@@ -1,12 +1,14 @@
 {
   "id": "ix-ledger",
   "title": "IX Ledger",
-  "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records, public fees at five exchanges and 95th percentile billing.",
+  "description": "Map networks across Canadian internet exchanges. Compare CANIX announcements with dated listings, explore TorIX traffic records and check port fees and 95th percentile billing.",
   "category": "liminal-tools",
   "tags": [
     "peering",
     "VANIX",
     "CANIX",
+    "CANIX history",
+    "exchange openings",
     "TorIX",
     "internet exchanges",
     "PeeringDB",
@@ -35,7 +37,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CAIDA archives PeeringDB listings and reported speeds. TorIX publishes traffic milestones. Five exchange schedules supply dated fee examples.",
+    "detail": "CAIDA archives PeeringDB listings and speeds. CANIX reports local milestones, TorIX publishes traffic records and five exchange schedules supply fee examples.",
     "cadence": "Weekly",
     "probes": [
       {

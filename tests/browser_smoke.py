@@ -90,6 +90,31 @@ def check_continuity(page,base):
         assert '#title' in page.url and page.input_value('#to')=='2019-05-01'
 
 
+def check_canix(page, base):
+    for width in (390, 1280):
+        page.set_viewport_size(dict(width=width, height=900))
+        page.goto(base+'?view=canix&exchange=5135#canix')
+        page.wait_for_selector('#cx-story .cx-gap')
+        assert '22 days' in page.inner_text('#cx-story')
+        assert page.is_hidden('#exchange-view')
+        page.click('#cx-cities button[value="5137"]')
+        assert '9 days' in page.inner_text('#cx-story')
+        assert 'exchange=5137' in page.url
+        page.click('#cx-cities button[value="906"]')
+        assert 'HFXIX' in page.inner_text('#cx-story')
+        assert page.locator('#cx-story .cx-gap').count()==0
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.click('#cx-story .cx-actions a:first-child')
+        page.wait_for_selector('#canix-jump')
+        assert page.input_value('#exchange')=='906'
+        page.select_option('#exchange','24')
+        assert page.is_hidden('#canix-jump')
+        page.select_option('#exchange','355')
+        page.click('#canix-jump')
+        page.wait_for_selector('#cx-story h3')
+        assert 'Montréal' in page.inner_text('#cx-story h3')
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -386,6 +411,7 @@ def main():
                 assert page.input_value('#net-search')=='AS20940'
                 bursts(page,base)
                 check_continuity(page,base)
+                check_canix(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")
