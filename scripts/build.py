@@ -41,6 +41,43 @@ def metadata(root=ROOT):
     return tool
 
 
+def membership_history(status, editions):
+    """One public aggregate per PeeringDB snapshot, without member records."""
+    dates = status["dates"]
+    if (not dates or dates != sorted(set(editions)) or dates[0] != status["start"]
+            or dates[-1] != status["end"] or status["end"] > status["retrieved"]):
+        raise ValueError("PeeringDB dates do not match the retained snapshots")
+    rows = []
+    for day in dates:
+        if date.fromisoformat(day).isoformat() != day:
+            raise ValueError("Invalid PeeringDB snapshot date")
+        exchanges, networks = set(), set()
+        memberships = 0
+        for exchange in editions[day]:
+            ix = exchange["id"]
+            if type(ix) is not int or ix <= 0 or ix in exchanges:
+                raise ValueError(f"Duplicate or invalid exchange in {day}")
+            exchanges.add(ix)
+            seen = set()
+            for member in exchange["members"]:
+                if not isinstance(member, list) or len(member) != 5:
+                    raise ValueError(f"Invalid membership row in {day}")
+                asn = member[0]
+                if (type(asn) is not int or not 0 < asn < 2**32 or asn in seen
+                        or type(member[2]) is not int or member[2] < 1):
+                    raise ValueError(f"Duplicate or invalid membership in {day}")
+                seen.add(asn)
+            memberships += len(seen)
+            networks.update(seen)
+        if len(exchanges) < 10 or memberships < 200:
+            raise ValueError(f"Incomplete Canadian exchange snapshot on {day}")
+        rows.append(dict(date=day, exchanges=len(exchanges), memberships=memberships,
+                         distinct_asns=len(networks)))
+    if any(rows[-1][key] != status[key] for key in ("exchanges", "memberships")):
+        raise ValueError("Latest PeeringDB totals disagree with the status file")
+    return dict(schema=1, retrieved=status["retrieved"], rows=rows)
+
+
 def build(root=ROOT):
     tool = metadata(root)
     output = root / "dist"
@@ -70,6 +107,11 @@ def build(root=ROOT):
         # Fetch the whole comparison in one request, keeping the dated downloads public.
         editions = {day: json.loads((stage / "data" / f"{date.fromisoformat(day)}.json").read_text(encoding="utf-8"))
                     for day in status["dates"]}
+        if sorted(f.stem for f in (stage / "data").glob("????-??-??.json")) != status["dates"]:
+            raise ValueError("PeeringDB files do not match the date index")
+        (stage / "data/membership-history.json").write_text(
+            json.dumps(membership_history(status, editions), separators=(",", ":")) + "\n",
+            encoding="utf-8")
         (stage / "data/editions.json").write_text(
             json.dumps(dict(status, editions=editions), ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")

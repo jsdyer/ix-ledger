@@ -5,6 +5,7 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
+Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges.
 Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger.
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
@@ -126,6 +127,12 @@ For each directory date, divide the standing TorIX milestone by the sum of discl
 A transfer traverses two ports. Full duplex permits simultaneous reverse traffic. The optional scenario assumes equal total speeds on the sending and receiving sides with each side using one direction only. Its denominator is half the listed speed. This is a sensitivity calculation. Neither line measures utilization, congestion, spare capacity or a practical ceiling. Those require aligned traffic samples and active capacity. We do not mix the rolling graph maxima into the milestone series.
 
 On 6 December 2026 we backfilled 20 historical CAIDA editions, verifying their published monthly MD5 checksums and using the same reduction as the weekly collector. The original latest-edition retrieval date is unchanged. The resulting 30 snapshots include May and November coverage and extra dates chosen to coincide with milestones. Nine date labels match. Archives and milestones may use different times. The matching subset favours record days and cannot represent typical demand. The archive lacks a 10 November 2026 edition. To reproduce an edition use the dated import above, check the source checksum, run the tests and publish the rebuilt site. No additional service is required.
+
+## National membership history
+
+[Compare memberships with ASN Canada](https://coolcode.ca/asn-canada/#history). Each offline build publishes [a small JSON summary](https://coolcode.ca/ix-ledger/data/membership-history.json) of every dated PeeringDB snapshot. Each ASN contributes once per listed Canadian exchange, regardless of the number of interfaces. The distinct ASN count deduplicates across exchanges. These totals include foreign registrations at Canadian exchanges and can include route servers. They do not measure traffic or establish that members exchange traffic with one another.
+
+The normal refresh in `scripts/refresh.py` supplies the snapshots. Run `python3 scripts/build.py` to regenerate the summary without another download. The build checks each exchange and its memberships for duplicate identifiers, reconciles the dates with the files and the latest totals with the status record, then writes the summary to the staged site. The link sends no selected exchange or network to ASN Canada.
 
 ## Archive citation
 
