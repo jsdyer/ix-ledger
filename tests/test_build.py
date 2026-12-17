@@ -66,6 +66,9 @@ class BuildTests(unittest.TestCase):
         data = self.root / 'dist/data'
         history = json.loads((data/'membership-history.json').read_text())
         status = json.loads((data/'status.json').read_text())
+        self.assertEqual(history['count'],len(status['dates']))
+        self.assertEqual(history['latest'],status['end'])
+        self.assertEqual(history['retrieved'],status['retrieved'])
         self.assertEqual([row['date'] for row in history['rows']], status['dates'])
         self.assertEqual(history['rows'][-1]['memberships'], status['memberships'])
         for row in history['rows']:

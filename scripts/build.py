@@ -75,7 +75,7 @@ def membership_history(status, editions):
                          distinct_asns=len(networks)))
     if any(rows[-1][key] != status[key] for key in ("exchanges", "memberships")):
         raise ValueError("Latest PeeringDB totals disagree with the status file")
-    return dict(schema=1, retrieved=status["retrieved"], rows=rows)
+    return dict(schema=1, retrieved=status["retrieved"], latest=rows[-1]["date"], count=len(rows), rows=rows)
 
 
 def build(root=ROOT):
