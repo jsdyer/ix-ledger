@@ -77,6 +77,7 @@ function render(cause){
  const other=editions.get(to).get(Number(get('outside').value));
  get('title').textContent=label(name);
  const city=cityFor(key), jump=get('canix-jump');
+ get('yeg-cost').hidden=key!==1169;
  jump.hidden=!city;
  if(city){
   jump.href=historyUrl(key);

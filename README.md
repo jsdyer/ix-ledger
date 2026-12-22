@@ -74,6 +74,10 @@ Historical snapshots and cross-city comparisons are educational, not recommendat
 
 YYCIX's [FAQ](https://www.yycix.ca/faq.html) and [contribution history](https://www.yycix.ca/contributors.html) document an installation-fee and voluntary-support model, including donated fibre, equipment and facility resources. TorIX's 2024 donation of 33 100G optics is an example of cooperation between exchanges. The [port fees guide](https://coolcode.ca/ix-ledger/port-fees/#local-economics) explains this context without treating posted prices as actual bills or total connection costs. See [Boomerang Meter](https://coolcode.ca/boomerang-meter/) for complementary sampled traceroute evidence, and [Andrew Clement's 2018 article](https://www.cigionline.org/articles/canadian-network-sovereignty/) for historical research context.
 
+## Edmonton connection costs
+
+[The YEGIX example](https://coolcode.ca/ix-ledger/port-fees/#edmonton) separates the first port, the facility cross-connect, outside transport and optics. The operator clarified the [FAQ](https://yegix.ca/faq.html) on December 21, 2026. The guide appears beside exchange 1169. It supplies no assumed prices for other services and does not affect the five schedule comparisons.
+
 ## Public port fees
 
 [Compare the five schedules and the Meta example](https://coolcode.ca/ix-ledger/port-fees/). Fees are collapsed under Network changes. Direct links to a price example open it. The network view compares annual fees, one-time installation and a full year with setup. Each combined price uses a single configuration. Unknown charges stay unknown. The subtotal names excluded listings and explains why. Try CIRA, OVHcloud, Nutrien or RIPE K-root on the network map. K-root links to measured queries in Anycast Compass.
