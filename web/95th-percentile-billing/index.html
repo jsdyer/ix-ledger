@@ -8,55 +8,99 @@
 <meta property="og:description" content="Move the traffic slider and watch the 95th percentile cross the Toronto Internet Exchange service threshold.">
 <meta property="og:url" content="https://coolcode.ca/ix-ledger/95th-percentile-billing/">
 <meta property="og:type" content="website">
-<link rel="icon" href="../exchange.svg"><link rel="stylesheet" href="burst.css">
-<script type="module" src="burst.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
-</head><body data-tool="ix-ledger"><main>
-<nav><a href="../">← IX Ledger</a><a href="../port-fees/">Compare exchange fees</a><a href="#listings">Real network listings</a></nav>
-<header><img alt="" src="../exchange.svg" width="62" height="62"><div><small>Toronto Internet Exchange · 2026</small>
-<h1>What does 95th percentile billing mean?</h1></div></header>
-<p class="intro">Imagine the exchange measures how fast your network sends traffic. It sets aside the busiest 5% of readings. <strong>The fastest reading left is the speed that counts.</strong> A brief spike can disappear from the calculation. Repeated spikes can push you into a higher price tier.</p>
+<meta name="theme-color" content="#080922">
+<link rel="icon" href="../exchange.svg">
+<link rel="stylesheet" href="../exchange.css">
+<link rel="stylesheet" href="../exchange-guides.css">
+<link rel="stylesheet" href="burst.css?v=2">
+<script type="module" src="burst.mjs?v=2"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool="ix-ledger">
+<a class="skip" href="#twenty">Skip to the examples</a>
+<header class="mast">
+<div class="wrap">
+<nav aria-label="IX Ledger"><a href="../"><img src="../exchange.svg" width="30" height="30" alt="">IX Ledger</a><a href="../port-fees/">Compare port fees →</a></nav>
+<div class="intro">
+<p class="kicker">Traffic simulator · TorIX · 2026</p>
+<h1>95th percentile billing</h1>
+<p>Set aside the busiest 5% of traffic readings. <strong>The fastest reading left is the speed that counts.</strong> Try two spikes, then see how five minutes can change the annual fee.</p>
+<small data-coolcode-commitments>Free to use. No account or ads. Calculations stay in this tab.</small>
+</div>
+</div>
+</header>
+<nav class="jump" aria-label="On this page"><div class="wrap">
+<a href="#twenty">Two spikes</a><a href="#demo" class="interactive" hidden>Month simulator</a><a href="#rates">TorIX prices</a><a href="#listings">Network listings</a>
+</div></nav>
+<main class="wrap">
 <section id="twenty">
-<small>Start with just 20 readings</small>
+<p class="kicker">20 readings · One set aside</p>
 <h2>What happens when traffic spikes twice?</h2>
-<p>Each bar shows a speed in gigabits per second (Gbps), sorted from fastest to slowest. With 20 readings, 5% is exactly one bar. Cross out the first bar and read the second.</p>
+<div class="lesson-grid">
+<div>
+<p>Each bar shows a speed in gigabits per second (Gbps), fastest first. With 20 readings, 5% is one bar. Cross out the first and read the second.</p>
+<div class="buttons" id="lesson-buttons" hidden><button data-spikes="1">One spike</button><button data-spikes="2">Add a second spike</button></div>
+<p id="lesson" role="status">One reading hits 6 Gbps. The other 19 are 0.6 Gbps. After the fastest drops out, the speed that counts is 0.6 Gbps.</p>
+<noscript>With two spikes, only one drops out and the other sets the speed at 6 Gbps. Enable JavaScript to try a full month.</noscript>
+<a href="#demo" class="interactive" hidden>Try a full month ↓</a>
+</div>
+<div>
 <div id="mini" class="mini" aria-hidden="true" hidden></div>
 <div class="legend" hidden><span>× Set aside</span><span>↓ Speed that counts</span><span>Other readings</span></div>
-<p id="lesson" role="status">One reading hits 6 Gbps. The other 19 are 0.6 Gbps. After the fastest drops out, the speed that counts is 0.6 Gbps.</p>
-<noscript>With two spikes, only one drops out and the other sets the speed at 6 Gbps. Enable JavaScript to try a full month.</noscript><div class="buttons" id="lesson-buttons" hidden><button data-spikes="1">One spike</button><button data-spikes="2">Add a second spike</button></div>
-<a href="#demo">Try a full month and see the price ↓</a>
+</div>
+</div>
 </section>
 <section id="demo" data-rates="{{RATES}}" hidden>
-<small>Now try a 30-day month</small>
+<p class="kicker">30 days · Simulated traffic</p>
 <h2>Can five more minutes change the price?</h2>
-<p>Take one reading every five minutes. That gives 8,640 readings. Set aside the busiest 432 (36 hours in total). Reading 433 now decides which side of the speed limit you land on. Those busy minutes can fall anywhere in the month.</p>
-<p>Toronto Internet Exchange (TorIX) offers a lower annual fee if a network usually stays within its limit. The physical port can still run at full speed. Consistently exceeding the limit can move the network to the full rate.</p>
-<label>Connection<select id="plan"><option value="0">10 Gbps</option><option value="1">100 Gbps · LR1</option><option value="2">100 Gbps · LR4</option></select></label>
+<p>One reading every five minutes gives 8,640 readings. Set aside the busiest 432, or 36 hours spread anywhere in the month. <strong>Reading 433 decides the tier</strong> in this example. TorIX can move a network to the full rate if it consistently exceeds the limit.</p>
+<div class="simulator">
+<div>
+<label for="plan">Connection</label>
+<select id="plan"><option value="0">10 Gbps</option><option value="1">100 Gbps · LR1</option><option value="2">100 Gbps · LR4</option></select>
 <p id="pattern"></p>
 <div id="pair" class="pair"><button data-n="432"></button><button data-n="433"></button></div>
-<p class="hint">Both examples reach the same peak speed. Fees are in Canadian dollars. Choose either example or adjust the busy time below.</p>
-<div class="buttons"><button data-n="12">One busy hour</button><button data-n="576">48 hours</button></div>
-<label for="busy">Total busy time in 30 days · <b id="duration"></b></label>
+<p class="aside">Both examples reach the same peak speed. Fees are in Canadian dollars. Choose either example or adjust the busy time.</p>
+<label for="busy">Busy time in 30 days <b id="duration"></b></label>
 <input type="range" min="0" max="864" value="432" id="busy">
-<div class="buttons"><button id="less">− 5 min</button><button id="more">+ 5 min</button></div>
+<div class="buttons stepper"><button id="less">− 5 min</button><button id="more">+ 5 min</button></div>
+<div class="buttons"><button data-n="12">One busy hour</button><button data-n="576">48 hours</button></div>
+</div>
 <div class="scope">
-<div class="result" role="status" aria-atomic="true"><div><small>Speed that counts</small><strong id="p95"></strong></div><div><small>Annual fee if this pattern persists</small><strong id="price"></strong></div><p id="why"></p></div>
+<div class="result" role="status" aria-atomic="true">
+<div><small>Speed that counts</small><strong id="p95"></strong></div>
+<div><small>Annual fee at this tier</small><strong id="price"></strong></div>
+<p id="why"></p></div>
 <small>All 8,640 readings, fastest first</small>
 <div class="strip" aria-hidden="true"></div>
 <p id="counts"></p>
-<small>Zoom in on the dividing line. Speeds are in Gbps. The numbers below each bar show its place in the sorted list.</small>
+<small>Reading 433 up close · Gbps by rank</small>
 <div class="plot" aria-hidden="true" id="plot"></div>
 <div class="key"><span>Set aside</span><span>↑ First kept</span></div>
 </div>
-<p id="compare"></p><a id="share">Link to this example</a>
+</div>
+<p id="compare"></p>
+<div class="buttons"><button id="copy">Copy example link</button><a id="share">Link to this example</a><span id="copy-status" role="status"></span></div>
+<p class="aside">Calculations stay in this page. Example links include the port option and number of busy intervals.</p>
 </section>
-<section><h2>Would one extra spike really trigger an upgrade?</h2>
-<p>A single month cannot tell you that. TorIX describes a move to full pricing when traffic consistently exceeds the threshold. Ask the exchange how it samples traffic, handles each direction and decides when to upgrade.</p>
-<p>The sharp jump here comes from giving a fictional network only two speeds. Real readings vary, so the next reading could be just a little faster. We use one direction, complete five-minute intervals and the nearest-rank method. A different month length changes how many readings drop out.</p></section>
-<section><h2>What does TorIX charge for burstable service?</h2>
-<table><caption>Annual CAD per port · G means Gbps</caption><thead><tr><th>Port</th><th>Limit at 95th</th><th>Burst tier</th><th>Full tier</th></tr></thead><tbody>{{ROWS}}</tbody></table>
+<section id="rates">
+<p class="kicker">Toronto Internet Exchange</p>
+<h2>What does TorIX charge for burstable service?</h2>
+<table><caption>Annual CAD per port · G means Gbps</caption><thead><tr><th scope="col">Port</th><th scope="col">Limit at 95th</th><th scope="col">Burst tier</th><th scope="col">Full tier</th></tr></thead><tbody>{{ROWS}}</tbody></table>
 <p>Add a one-time $500 installation fee. Tax, equipment and facility costs are separate. The 100 Gbps options use different optical hardware and depend on location. TorIX excludes burstable service from its discounted backup port add-on.</p>
-<p>Reviewed 6 December 2026. {{NOTE}} <a href="https://www.torix.ca/pricing/">TorIX prices</a> · <a href="https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11">2026 guide to burstable service</a></p></section>
-<section id="listings"><h2>Can you tell which networks pay the lower price?</h2>
-<p>PeeringDB shows interface speeds. A listing can represent a bundle and reveals neither the traffic readings nor the contract. Follow a network to compare its listing with full-rate prices. The traffic above is fictional.</p>{{EXAMPLES}}</section>
-<footer>Calculations stay in this page. Example links include the port option and busy interval count. <a href="https://coolcode.ca/">CoolCode</a></footer>
-</main></body></html>
+<p class="sources">Reviewed <time datetime="2026-12-06">6 December 2026</time>. {{NOTE}} <a href="https://www.torix.ca/pricing/">TorIX prices</a> · <a href="https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11">2026 guide to burstable service</a></p>
+<h3>Would one extra spike really trigger an upgrade?</h3>
+<p>A single month cannot tell you that. TorIX describes a move to full pricing when traffic consistently exceeds the threshold. The physical port can still run at full speed. Ask the exchange how it samples traffic, handles each direction and decides when to upgrade.</p>
+<p>The sharp jump here comes from giving a fictional network only two speeds. Real readings vary, so the next reading could be just a little faster. We use one direction, complete five-minute intervals and the nearest-rank method. A different month length changes how many readings drop out.</p>
+</section>
+<section id="listings">
+<p class="kicker">PeeringDB · Toronto</p>
+<h2>Can you tell which networks pay the lower price?</h2>
+<p>PeeringDB shows interface speeds. A listing can represent a bundle and reveals neither traffic readings nor contract terms. Follow a network to compare its listing with full-rate prices. The traffic above is fictional.</p>
+{{EXAMPLES}}
+</section>
+<aside class="next"><div><p class="kicker">Five Canadian exchanges</p><h2>What does a 10 Gbps connection cost?</h2></div>
+<a href="../port-fees/#compare">Compare port fees →</a></aside>
+</main>
+<footer class="wrap"><a href="../">← IX Ledger</a><a href="https://coolcode.ca/">CoolCode</a></footer>
+</body></html>

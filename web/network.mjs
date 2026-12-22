@@ -7,9 +7,12 @@ import {cities} from './network-map.mjs';
 import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=fees2';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
-const initial=new URLSearchParams(location.search);
 import {featured,groups,aliases} from './network-presets.mjs?v=fees2';
+import {drawHistory,historyLayout} from './network-history.mjs';
 import {identity} from './network-identities.mjs?v=fees2';
+const initial=new URLSearchParams(location.search);
+const pageSize=20;
+const safe=v=>typeof v==='string'&&/^[\s]*[=+@-]/.test(v)?"'"+v:v;
 const count=(n,s)=>fmt(n)+' '+s+(n===1?'':'s');
 const rate=n=>fmt(n)+' Gbps';
 const calendar=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -29,12 +32,12 @@ function summary(result,from,to){
  cards.replaceChildren();
  for(const [r,date] of [[a,from],[b,to]]){
   const card=node('div');
-  card.append(node('span',day(date)),node('strong',speed(r)),node('span',fmt(r.count)+' exchange'+(r.count===1?'':'s')+' · '+count(r.asns,'ASN')));
+  card.append(node('span',day(date),'net-date'),node('strong',speed(r)),node('span',fmt(r.count)+' exchange'+(r.count===1?'':'s')+' · '+count(r.asns,'ASN')));
   if(r.ports)card.append(node('small',details(r)));
   cards.append(card);
  }
  const diff=node('div');
- diff.append(node('span','Change in listed speeds'));
+ diff.append(node('span','Listed speed change','net-date'));
  if(a.ports&&b.ports&&a.gbps!==null&&b.gbps!==null&&from!==to){
   const delta=b.gbps-a.gbps;
   diff.append(node('strong',(delta>0?'+':'')+rate(delta)));
@@ -85,8 +88,9 @@ function drawMap(rows,selected,onSelect){
   if(!cities.has(city)){unknown.push(city);continue}
   add(city,i,selected,category,label,description,toggle);
  }
- map.replaceChildren(button('Change network ↑',()=>jumpTo('net-search')),node('h3','Where do the listings appear?'),
-  node('p','Select a city to filter the exchanges below. Totals above always cover all cities.'),
+ const area=order.filter(place=>place!=='City unlisted');
+ map.replaceChildren(button('Change network ↑',()=>jumpTo('net-search')),node('h3',area.length?fmt(area.length)+(area.length===1?' city':' cities')+' on the map':'Exchange cities'),
+  node('p','Pick a city to filter the exchange list. Totals and history cover all cities.'),
   graphic,controls);
  if(selected){
   const group=groups.get(selected),summary=node('div',null,'net-city-note');
@@ -134,34 +138,43 @@ function exchangeCard(row,from,to,max){
 
 // Only static markup is parsed. All directory data and URL values use DOM text.
 const layout=`
- <p class="net-kicker">Network view · PeeringDB history</p>
- <h2 id="net-title">Where does a network appear in Canada?</h2>
- <p>Pick a name to see the exchanges that list it. Compare two snapshots to see where its reported port speeds grew, shrank or disappeared from the directory.</p>
+ <p class="net-kicker">Network map · PeeringDB</p>
+ <h2 id="net-title">Trace a network across Canada</h2>
+ <p>Compare exchange listings and reported port speeds. Actual traffic can differ.</p>
+ <div class="net-lookup">
  <div class="net-controls">
-  <div><label for="net-search">Network name or ASN</label><input type="search" id="net-search" placeholder="Try Facebook or AS20940" autocomplete="off"></div>
-  <label>Earlier snapshot<select id="net-from"></select></label>
-  <label>Later snapshot<select id="net-to"></select></label>
+  <div><label for="net-search">Network name or ASN</label><input type="search" id="net-search" placeholder="Try Facebook or AS20940" autocomplete="off" spellcheck="false"></div>
+  <label>Earlier date<select id="net-from"></select></label>
+  <label>Later date<select id="net-to"></select></label>
  </div>
  <div id="net-picks" aria-label="Example networks" role="group"></div>
  <details id="net-more"><summary>More networks across Canada · try CIRA, K-root or New Glasgow</summary></details>
  <p id="net-alias" class="fine" hidden></p>
- <div class="net-nav" id="net-jumps">
-  <button type="button" data-target="net-map">Map ↓</button>
-  <button type="button" data-target="net-fees">Port fees ↓</button>
-  <button type="button" data-target="net-heading">Exchanges ↓</button>
  </div>
- <p id="net-status" role="status"></p>
+ <div class="net-toolbar">
+  <p id="net-status" role="status"></p>
+  <div class="net-nav" id="net-jumps">
+   <button type="button" data-target="net-map">Map ↓</button>
+   <button type="button" data-target="net-history">History ↓</button>
+   <button type="button" data-target="net-heading">Exchanges ↓</button>
+   <button type="button" data-target="net-fees">Port fees ↓</button>
+  </div>
+ </div>
  <button type="button" id="net-recover" hidden></button>
  <div id="net-identity"></div>
- <fieldset id="net-selection"><legend>Include these network numbers (ASNs)</legend>
-  <p>Names match across the full archive. An ASN can change names or owners. Check the matches before combining them.</p>
+ <fieldset id="net-selection"><legend>Network numbers (ASNs)</legend>
+  <p>Check which numbers to combine. Names and owners can change over time.</p>
   <div class="net-nav" id="net-all"></div>
   <div id="net-asns"></div>
+  <button type="button" id="net-expand" hidden></button>
  </fieldset>
- <div id="net-body">
+ <div id="net-overview" tabindex="-1">
   <div id="net-stats"></div>
   <p id="net-story"></p>
   <div id="net-map" tabindex="-1"></div>
+ </div>
+ ${historyLayout}
+ <div id="net-body">
 
   <p class="fine" id="net-coverage"></p>
   <div class="actions"><button type="button" id="net-export">Download all cities (.csv)</button><a id="net-share">Link to this network view</a></div>
@@ -221,7 +234,7 @@ export function networkView(editions){
    const found=result.rows.length>0;
    get('net-status').textContent=!search.value.trim()?'Type part of a network name, enter an ASN or choose an example.':
     !matches.length?'No name or ASN matches in this archive. Try a shorter name or a different spelling.':
-    !selection.size?'Select at least one ASN to compare.':
+    !selection.size?(matches.length>pageSize?fmt(matches.length)+' matches. Keep typing or select the ASNs to include.':'Select at least one ASN to compare.'):
     !found?'No selected ASN appears on either date. Try dates within the listing ranges below.':
     count(selection.size,'ASN')+' selected. Comparing '+day(from.value)+' with '+day(to.value)+'.';
    get('net-identity').replaceChildren(...identity(selection));
@@ -239,7 +252,10 @@ export function networkView(editions){
      };
     }
    }
-   get('net-jumps').hidden=get('net-body').hidden=!found;
+   get('net-jumps').hidden=get('net-overview').hidden=get('net-body').hidden=!found;
+   drawHistory(editions,selection,to.value,{day,safe,compare:(start,end)=>{
+    from.value=start;to.value=end;city='';render();jumpTo('net-overview');
+   }});
    if(found){
     summary(result,from.value,to.value);
     get('net-fees').replaceChildren(networkSubtotal(result.rows,to.value),button('Change network ↑',()=>jumpTo('net-search')));
@@ -251,32 +267,55 @@ export function networkView(editions){
    }else city='';
    share();
   }
-  function selectMatches(preset='',specified=null){
+  function selectMatches(preset='',specified=null,typing=false){
    const alias=aliases.get(search.value.trim().toLowerCase());
    get('net-alias').hidden=!alias;
    get('net-alias').textContent=alias?'Including listings for '+alias+'. Check the ASN names below. These listings cover whole networks and cannot isolate traffic for one app.':'';
    matches=matching(entries,search.value);
+   // A single letter can match hundreds of unrelated networks. Wait for an
+   // explicit choice before drawing their listings, without changing old links.
+   if(typing&&matches.length>pageSize)specified=new Set();
    selection=specified===null?presetSelection(matches,preset||search.value.trim()):new Set(matches.filter(m=>specified.has(m.asn)).map(m=>m.asn));
    get('net-selection').hidden=!matches.length;
    const boxes=get('net-asns');
-   boxes.replaceChildren(...matches.map(m=>{
+   function choose(asns){
+    selection=asns;
+    for(const box of boxes.querySelectorAll('input'))box.checked=asns.has(Number(box.value));
+    city='';render();
+   }
+   function choice(m){
     const label=node('label'),check=node('input'),copy=node('span');
     check.type='checkbox';check.value=m.asn;check.checked=selection.has(m.asn);
     check.onchange=()=>{if(check.checked)selection.add(m.asn);else selection.delete(m.asn);city='';render()};
     copy.append(node('strong',m.name+' · AS'+m.asn));
     const aliases=[...m.names].filter(n=>n!==m.name);
     if(aliases.length)copy.append(node('small','Also listed as '+aliases.join(', ')));
-    copy.append(node('small','First and last seen · '+m.first+' to '+m.last));
-    label.append(check,copy);return label;
-   }));
-   const bulk=get('net-all');
-   bulk.hidden=matches.length<3;
-   function checkAll(checked){
-    selection=new Set(checked?matches.map(m=>m.asn):[]);
-    for(const box of boxes.querySelectorAll('input'))box.checked=checked;
-    city='';render();
+    copy.append(node('small','First and last seen · '+day(m.first)+' – '+day(m.last)));
+    label.append(check,copy);
+    const item=node('div',null,'net-choice');
+    item.append(label);
+    if(matches.length>1){
+     const only=button('Only',()=>choose(new Set([m.asn])));
+     only.setAttribute('aria-label','Select only AS'+m.asn);
+     item.append(only);
+    }
+    return item;
    }
-   bulk.replaceChildren(button('Select all',()=>checkAll(true)),button('Clear selection',()=>checkAll(false)));
+   const expand=get('net-expand');
+   function appendPage(){
+    const start=boxes.children.length;
+    boxes.append(...matches.slice(start,start+pageSize).map(choice));
+    const left=matches.length-boxes.children.length;
+    expand.hidden=!left;
+    expand.textContent='Show '+Math.min(left,pageSize)+' more matches ('+fmt(left)+' left)';
+    if(start)boxes.children[start].querySelector('input').focus();
+   }
+   boxes.replaceChildren();
+   expand.onclick=appendPage;
+   appendPage();
+   const bulk=get('net-all');
+   bulk.hidden=matches.length<2;
+   bulk.replaceChildren(button('Select all '+fmt(matches.length),()=>choose(new Set(matches.map(m=>m.asn)))),button('Clear selection',()=>choose(new Set())));
    boxes.scrollTop=0;
    for(const b of panel.querySelectorAll('#net-picks button,#net-more button'))press(b,b.dataset.name.toLowerCase()===search.value.trim().toLowerCase());
    render();
@@ -321,11 +360,10 @@ export function networkView(editions){
    for(const name of names)addPick(row,name);
    get('net-more').append(node('h3',label),row);
   }
-  search.oninput=()=>{city='';selectMatches(search.value.trim().toLowerCase()==='meta'?'Meta':'')};
+  search.oninput=()=>{city='';selectMatches('',null,true)};
   from.onchange=()=>{if(from.value>to.value)to.value=from.value;render()};
   to.onchange=()=>{if(from.value>to.value)from.value=to.value;render()};
   get('net-export').onclick=()=>{
-   const safe=v=>typeof v==='string'&&/^[\s]*[=+@-]/.test(v)?"'"+v:v;
    csv('ix-network-'+from.value+'-'+to.value,columns,exportRows(result.rows,from.value,to.value).map(r=>r.map(safe)));
   };
   selectMatches(search.value.trim().toLowerCase()==='meta'?'Meta':'',initial.has('asns')?new Set(initial.get('asns').split(',').map(Number)):null);

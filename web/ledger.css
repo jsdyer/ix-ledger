@@ -1,9 +1,4 @@
 #exchange-view[hidden],#network[hidden],#pricing[hidden],#vanix-pricing[hidden],.leaders[hidden]{display:none}
-.hero:has(.leaders[hidden]){grid-template-columns:1fr}
-.ledger-modes{display:flex;flex-wrap:wrap;gap:.5rem;padding:0;border:0;justify-content:flex-start;margin:1rem 0 0}
-.ledger-modes a{display:inline-block;padding:.65rem .9rem;border:1px solid #979ac3;border-radius:.5rem;text-decoration:none;color:white}
-.ledger-modes a[aria-current],.ledger-modes a:hover{background:#85efd0;color:#15213b;border-color:#85efd0}
-.ledger-modes a[aria-current]::before{content:'✓ '}
 #price-jump:not([hidden]){display:block;margin:.4rem 0;font-weight:700}
 #records .member-links{display:flex;flex-wrap:wrap;gap:.3rem .8rem;font-size:.85rem;margin-top:.25rem}
 .member-history{margin:1rem 0;padding:1rem;border:1px solid #c5ccd8;border-radius:.7rem;background:#f6f8fc;color:#191935}
@@ -35,4 +30,3 @@
  #overlap-groups strong{min-width:3ch}
 }
 #overlap-members summary{padding:.8rem 0;font-weight:650}
-.leaders #asn-history{display:inline-block;color:#85efd0;font-weight:650;margin-top:.6rem}

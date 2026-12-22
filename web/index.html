@@ -9,40 +9,47 @@
 <meta property="og:description" content="{{DESCRIPTION}}">
 <meta property="og:url" content="https://coolcode.ca/ix-ledger/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#17183c">
+<meta name="theme-color" content="#080922">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
-<link rel="stylesheet" href="./style.css?v=traffic3">
-<link rel="stylesheet" href="./network.css?v=regions">
+<link rel="stylesheet" href="./style.css?v=switch1">
+<link rel="stylesheet" href="./network.css?v=atlas1">
 <link rel="stylesheet" href="./pricing.css?v=fees2">
-<link rel="stylesheet" href="./ledger.css?v=national">
+<link rel="stylesheet" href="./ledger.css?v=switch1">
 <link rel="stylesheet" href="./continuity.css">
 <link rel="stylesheet" href="./canix.css">
-<script type="module" src="./app.mjs?v=canix"></script>
+<link rel="stylesheet" href="./exchange.css">
+<link rel="stylesheet" href="./console.css">
+<script type="module" src="./app.mjs?v=switch1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
-<body data-tool-id="{{TOOL_ID}}">
+<body data-no-coolcode-discovery data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to results</a>
 <header>
-<nav><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; guide ↗</a></nav>
-<div class="hero"><div class="intro"><h1 class="signature"><img width="64" height="64" src="./exchange.svg" alt="">{{TITLE}}</h1><p>{{DESCRIPTION}}</p>
-<p id="regional-context">Explore how local exchange communities have evolved, not which city has the best exchange. A port fee does not include the cost of reaching that exchange.</p>
-<nav class="ledger-modes" aria-label="Explore IX Ledger">
-<a id="exchange-mode" href="?exchange=863#main">Compare an exchange</a>
-<a id="network-mode" href="?network=Akamai#network">Map a network</a>
-<a id="canix-mode" href="?view=canix#canix">CANIX history</a>
+<nav class="guides" aria-label="Tools and guides">
+ <a class="hub" href="https://coolcode.ca/">← CoolCode.ca</a>
+ <a href="./port-fees/">Port fees</a>
+ <a href="./95th-percentile-billing/">95th percentile billing</a>
+ <a href="{{SOURCE_URL}}">Source &amp; guide ↗</a>
 </nav>
-<p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
+<div class="rack">
+ <div class="hero">
+  <div class="signal"><i aria-hidden="true"></i> Canadian internet exchanges</div>
+  <h1>{{TITLE}}</h1>
+  <p>Explore Canada’s internet exchanges. Compare network listings, port speeds and fees over time.</p>
+  <nav class="ledger-modes" aria-label="Explore IX Ledger">
+   <a id="exchange-mode" href="?exchange=863#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>Exchanges</a>
+   <a id="network-mode" href="?network=Akamai#network"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Networks</a>
+   <a id="canix-mode" href="?view=canix#canix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>CANIX history</a>
+  </nav>
+ </div>
 </div>
-<section class="leaders" hidden aria-labelledby="ranking">
-<h2 id="ranking">Exchanges with the most listed networks</h2>
-<p id="rank-date"></p>
-<div id="leaders"></div>
-<p><a id="asn-history" href="/asn-canada/#history">Compare Canadian exchange memberships and announced networks →</a></p>
-</section></div>
 </header>
 <main id="main">
-<p class="meta" id="stamp" role="status">Opening the published records…</p>
+<div class="edition">
+ <p class="meta" id="stamp" role="status">Opening the published records…</p>
+ <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
+</div>
 <noscript>This application uses JavaScript. The source guide above links the public records.</noscript>
 <section id="network" hidden></section>
 <section id="canix" hidden class="panel" aria-labelledby="cx-title">
@@ -57,24 +64,40 @@
 <p>For a different question, <a href="https://coolcode.ca/boomerang-meter/">check measured Canadian routes in Boomerang Meter</a>. Two networks listed at one exchange may still send traffic elsewhere.</p></details>
 </section>
 <div id="exchange-view">
+<section class="switchboard" aria-label="Choose an exchange and dates">
+<div class="leaders" hidden>
+ <div class="barhead"><h2 id="ranking">Top exchanges by listed networks</h2><p id="rank-date"></p></div>
+ <div id="leaders"></div>
+</div>
 <div class="filters dates">
 <label>Internet exchange<select id="exchange"></select></label>
 <label>Earlier snapshot<select id="from"></select></label>
 <label>Later snapshot<select id="to"></select></label>
 </div>
-<details id="exchange-map"><summary>Choose an exchange on the map</summary>
+<div class="range-tools">
+ <button type="button" id="recent" disabled>Last two listings</button>
+ <button type="button" id="annual" disabled>≈ 1 year</button>
+ <button type="button" hidden id="range"></button>
+ <button id="share-exchange" type="button">Copy comparison link</button>
+ <span role="status" id="link-state"></span>
+</div>
+<details id="exchange-map"><summary>Find an exchange on the map</summary>
 <p>Select a city, then an exchange. Counts include historical listings. Each marker shows an approximate directory city. A virtual exchange may have no physical site there.</p>
 <div id="exchange-plot"></div>
 <small>Ottawa includes Ottawa–Gatineau listings. Map boundaries from Natural Earth.</small>
 </details>
+</section>
+<div class="sections" aria-label="Jump to results" role="navigation">
+ <a href="#title">Changes</a>
+ <a href="#snapshot-heading">Timeline</a>
+ <a href="#networks">Network list</a>
+ <a href="#overlap">Compare two exchanges</a>
+ <a href="#continuity">Between dates</a>
+ <a id="fee-shortcut" hidden>Port fees</a>
+</div>
 <section class="panel comparison" aria-labelledby="title">
 <h2 id="title" tabindex="-1"></h2><p id="exchange-note" class="fine"></p>
-<a id="canix-jump" hidden></a>
-<p><a href="#overlap">Compare two exchanges on the later date ↓</a> · <a href="#continuity">Check the dates in between ↓</a></p>
-<a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
-<a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
 <p id="coverage" aria-live="polite"></p>
-<button type="button" hidden id="range"></button>
 <div class="ends" id="stats"></div>
 <div id="flow"></div>
 <p id="hint" hidden>Thicker bands mean more networks. Select a group to filter the list below, or select it again to clear.</p>
@@ -85,6 +108,31 @@
 <button type="button" data-kind="added" aria-controls="records">Appeared <b></b></button>
 </div>
 <div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
+</section>
+<div class="related"><a id="canix-jump" hidden></a>
+<a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
+<a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
+</div>
+<section class="panel snapshot-card" aria-labelledby="snapshot-heading">
+ <div class="barhead">
+  <h2 id="snapshot-heading">Membership across snapshots</h2>
+  <button id="series-csv" type="button">Export timeline CSV</button>
+ </div>
+ <div class="series-tools">
+  <label>Measure<select id="unit"><option value="networks">Listed networks</option><option value="ports">Operational interfaces</option><option value="speed">Reported speed (Gbps)</option></select></label>
+  <output id="reading" for="snapshot-day unit"></output>
+ </div>
+ <div id="strip" aria-hidden="true"></div>
+ <label class="scrub">Explore a snapshot<input type="range" id="snapshot-day" min="0" value="0" step="1"></label>
+ <div class="date-ends"><span id="earliest"></span><span id="latest"></span></div>
+ <div class="range-tools">
+  <button id="as-start" type="button">Set earlier date</button>
+  <button id="as-end" type="button">Set later date</button>
+  <a href="#title">See changes ↑</a>
+  <a id="archive-file">Snapshot source (large JSON) ↗</a>
+ </div>
+ <p class="fine" id="series-note">One bar per saved date, spaced equally. Dashed marks mean the exchange was missing from that snapshot.</p>
+ <details><summary>All dates and reported values</summary><div id="timeline" class="bars"></div></details>
 </section>
 <section class="panel" id="overlap" aria-labelledby="overlap-title">
 <h2 id="overlap-title">What would a second exchange add?</h2>
@@ -228,13 +276,16 @@
 <section id="extra-pricing" class="panel" hidden></section>
 </details>
 <p><a href="./port-fees/#history">How Vancouver port prices changed since 2022</a></p><p class="fine fee-guide"><a href="./port-fees/">Which exchanges publish fees? See what Meta’s TorIX listing would cost at public rates.</a> · <a href="./95th-percentile-billing/">Try 95th percentile billing at TorIX</a></p>
-<section class="panel"><h2>Membership across snapshots</h2><div id="timeline" class="bars"></div></section>
+
 <section class="panel"><h2>How to read an exchange record</h2>
+<p><a id="asn-history" href="/asn-canada/#history">Compare Canadian exchange memberships and announced networks →</a></p><p id="regional-context">Explore how local exchange communities have evolved, not which city has the best exchange. A port fee does not include the cost of reaching that exchange.</p>
+
 <p>Internet exchanges let independent networks exchange traffic. PeeringDB identifies each network by its autonomous system number (ASN). An organization can have several ASNs.</p>
 <p>The bands count ASNs with listed operational interfaces. A band reaching both dates means the ASN appears in both snapshots. A short band appears at just one end. A listing could have changed several times between dates.</p>
 <p>A connection counts as changed when the number of listed interfaces, their total reported speed or the number of missing rates differs. A name change alone keeps the ASN in the same connection group. The directory cannot tell us how much traffic flowed or which networks exchanged traffic with one another.</p>
 <p>Exchanges in different cities are not necessarily alternatives. A regional network may find that transporting traffic to a distant exchange and renting equipment space costs as much as buying transit locally. Listed port capacity, membership counts and port fees do not capture those decisions. See <a href="./port-fees/#local-economics">why local connectivity economics matter</a> and explore complementary measured routing evidence in <a href="https://coolcode.ca/boomerang-meter/">Boomerang Meter</a>.</p>
 <p id="sources"></p>
 </section></div><p class="fine" id="archive-credit"></p>
+<p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
 </main><footer><p><a href="https://coolcode.ca/report/?tool=ix-ledger" referrerpolicy="no-referrer">Report an issue</a></p></footer>
 </body></html>

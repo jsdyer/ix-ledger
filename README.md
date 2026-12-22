@@ -14,6 +14,16 @@ Choose a Vancouver service under Port fees to compare its annual cost across thr
 Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
 <!-- /coolcode:guide -->
 
+## Explore the archive
+
+The four exchange shortcuts rank distinct listed ASNs on the later date. The date buttons use the last two available listings or the nearest snapshot within 45 days of the anniversary of the latest listing. The selectors show both exact dates. The comparison link includes the active dates and network filters.
+
+Move the timeline slider or select a bar to inspect networks, operational interfaces or reported Gbps. Each step represents one saved snapshot. Use **Set earlier date** or **Set later date** to compare, or export all dates as CSV. Missing exchange records, known zeros, unreported rates and incomplete sums are distinct.
+
+In **Networks**, use the exchange history matrix to follow the selected ASNs across every snapshot, isolate one network number or export the full series. Broad searches ask for a selection before rendering a large comparison. Existing shared selections and presets still work.
+
+The masthead illustration and typefaces are local. See `web/fonts/` for DM Sans, Space Grotesk and IBM Plex Mono licences.
+
 ## CANIX history
 
 [Choose a city](https://coolcode.ca/ix-ledger/?view=canix&exchange=5135#canix) to compare CANIX’s own account with the first and latest saved PeeringDB records. On November 18, 2026, Regina and Winnipeg each listed four distinct network numbers. The operator announced that peers could connect in [Winnipeg on November 27](https://blog.canix.ca/canix-winnipeg/) and [Regina on December 10](https://blog.canix.ca/canix-regina/). The nine and 22 days are calendar differences from that archived observation. The lists include exchange services. Neither traffic nor a customer count can be inferred from them.

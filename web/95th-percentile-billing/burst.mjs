@@ -19,7 +19,11 @@ function lesson(n){
 }
 for(const b of document.querySelectorAll('[data-spikes]'))b.onclick=()=>lesson(Number(b.dataset.spikes));
 lesson(1);el('mini').hidden=false;document.querySelector('.legend').hidden=false;el('lesson-buttons').hidden=false;
-const duration=n=>Math.floor(n/12)+' h '+(n%12)*5+' min';
+function duration(n){
+ const hours=Math.floor(n/12), minutes=n%12*5;
+ if(!hours)return minutes+' min';
+ return hours+' h'+(minutes?' '+minutes+' min':'');
+}
 function render(){
  const n=Number(busy.value),p=plans[plan.value],s=simulate(p,n);
  el('pattern').textContent='Ordinary traffic is '+s.low+' Gbps. Busy intervals reach '+s.high+' Gbps. The service threshold is '+p.threshold+' Gbps.';
@@ -53,6 +57,7 @@ function render(){
   (s.over?'The full rate would cost '+money(p.full-p.annual)+' more per year. Remove '+duration(n-s.discard)+' of busy time to fit the lower tier.':
   'Another '+duration(s.discard+1-n)+' of busy time would put the first busy reading over the line.');
  el('compare').textContent='At this rate a full first year would cost '+money(s.price+p.setup)+' CAD including '+money(p.setup)+' installation. Tax, equipment and facility charges are extra. This example assumes the same tier all year.';
+ el('copy-status').textContent='';
  el('share').href='?plan='+plan.value+'&busy='+n+'#demo';
 }
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{busy.value=b.dataset.n;render()};
@@ -60,4 +65,14 @@ el('less').onclick=()=>{busy.stepDown();render()};
 el('more').onclick=()=>{busy.stepUp();render()};
 busy.oninput=plan.onchange=render;
 render();el('demo').hidden=false;
+for(const a of document.querySelectorAll('.interactive'))a.hidden=false;
 if(['#demo','#twenty'].includes(location.hash))el(location.hash.slice(1)).scrollIntoView();
+el('copy').onclick=async()=>{
+ const url=el('share').href;
+ try{
+  await navigator.clipboard.writeText(url);
+  if(el('share').href===url)el('copy-status').textContent='Link copied.';
+ }catch{
+  el('copy-status').textContent='Use “Link to this example” to copy the address.';
+ }
+};

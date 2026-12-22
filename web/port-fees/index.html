@@ -5,51 +5,50 @@
 <meta name="description" content="Price Meta’s 1,200 Gbps Toronto listing using public port rates. Compare setup, annual and membership charges in Toronto, Vancouver, Calgary, Winnipeg and Saskatoon.">
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/port-fees/">
 <link rel="icon" href="../exchange.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=traffic3">
-<link rel="stylesheet" href="../pricing.css?v=fees2">
-<style>
-main,nav{max-width:58rem}h1{line-height:1.1;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.04em}
-.lead{font-size:1.15rem}main a{font-weight:650}.check:empty{display:none}.check{padding:1rem;background:#ffedcb;color:#572e07}
-</style><script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script></head>
-<body><header><nav><a href="../">← IX Ledger</a><a href="../?network=Meta#network">Map Meta’s network</a></nav></header>
-<main>
-<p class="fine">Canadian internet exchanges · Fee schedules reviewed 6 December 2026</p>
-<h1>How much does Meta pay TorIX?</h1>
-<p class="lead">The public listings do not tell us what Meta pays. At 2026 public rates, three 400 Gbps ports would match its listed speed for <strong>CAD $105,000 a year plus $1,500 to install</strong>. That comes to $106,500 for a full year and new setup, before tax and the cost of reaching the exchange.</p>
-<p><a href="#compare">Compare 10 Gbps prices across five exchanges ↓</a></p>
+<meta name="theme-color" content="#080922">
+<link rel="stylesheet" href="../exchange.css">
+<link rel="stylesheet" href="../exchange-guides.css">
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+<script type="module" src="../fee-history.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#toronto">Skip to the fee table</a>
+<header class="mast">
+<div class="wrap">
+<nav aria-label="IX Ledger"><a href="../"><img src="../exchange.svg" width="30" height="30" alt="">IX Ledger</a><a href="../?network=Meta#network">Map Meta’s network →</a></nav>
+<div class="intro">
+<p class="kicker">Port fees · Canada · 2026</p>
+<h1>What would Meta’s TorIX ports cost?</h1>
+<p>Public listings don’t show Meta’s bill. At public rates, three 400 Gbps ports would match its listed speed for <strong>$106,500 CAD</strong> in the first year, including installation.</p>
+<small data-coolcode-commitments>Free to compare. No account or ads.</small>
+</div>
+</div>
+</header>
+<nav class="jump" aria-label="On this page"><div class="wrap">
+<a href="#toronto">Toronto example</a><a href="#compare">Compare five cities</a><a href="#history">Vancouver prices</a><a href="#local-economics">Other costs</a>
+</div></nav>
+<main class="wrap">
 <p class="check">{{FEE_WARNING}}</p>
-<section class="panel">
-<h2>What would 1,200 Gbps cost?</h2>
-<p>On 1 December 2026, PeeringDB listed four interfaces for Meta (AS32934) at TorIX, totalling 1,200 Gbps. An interface entry can describe bundled capacity. The directory does not identify the physical ports, discounts or contract terms. Here are three ways to reach that speed using the <a href="https://www.torix.ca/pricing/">TorIX fee schedule</a>.</p>
+<section id="toronto">
+<p class="kicker">Toronto · AS32934</p>
+<h2>Three ways to reach 1,200 Gbps</h2>
+<p>On 1 December 2026, PeeringDB listed four interfaces for Meta at TorIX. A listing can represent several ports. These examples match the total speed. The physical ports, discounts and contract terms are unknown.</p>
 <div class="fee-table-wrap"><table class="fee-table">
-<caption>Three ways to buy 1,200 Gbps at TorIX · CAD</caption>
+<caption>Full-rate TorIX service · CAD before tax</caption>
 <thead><tr><th scope="col">Service</th><th scope="col">Each year</th><th scope="col">New setup</th><th scope="col">12 months + setup</th></tr></thead>
 <tbody>
 <tr><th scope="row">Three 400 Gbps ports<small>$35,000 each per year</small></th><td data-label="Each year">$105,000</td><td data-label="New setup">$1,500</td><td data-label="12 months + setup">$106,500</td></tr>
 <tr><th scope="row">Three bundles of four 100 Gbps ports, LR1<small>$36,000 per bundle per year</small></th><td data-label="Each year">$108,000</td><td data-label="New setup">$6,000</td><td data-label="12 months + setup">$114,000</td></tr>
 <tr><th scope="row">Three bundles of four 100 Gbps ports, LR4<small>$45,000 per bundle per year</small></th><td data-label="Each year">$135,000</td><td data-label="New setup">$6,000</td><td data-label="12 months + setup">$141,000</td></tr>
 </tbody></table></div>
-<p><a href="https://www.torix.ca/pricing/">TorIX lists</a> $500 setup per port in each example. LR1 and LR4 use different optics. One year plus setup assumes every port is new and the annual rate stays fixed. An upgrade may cost a different amount.</p>
-<p>These examples assume full-rate primary service. Availability varies by location. Backup service, facility cross-connects, equipment and taxes can add costs. Port speed measures capacity. It cannot tell us how much Facebook traffic passed through Toronto.</p>
-<p><a href="../?exchange=24&amp;from=2018-11-01&amp;to=2026-12-01&amp;priceAsn=32934#pricing">Change the port configuration or add backup service →</a></p>
-<p class="fine"><a href="https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json">CAIDA’s dated PeeringDB file (large JSON)</a> · <a href="https://www.peeringdb.com/ix/24">TorIX directory</a></p>
+<p class="aside">Each full-rate example uses the <a href="https://www.torix.ca/pricing/">2026 TorIX schedule</a> for a full year, plus $500 for each new port. LR1 and LR4 use different optics. Upgrades may be priced differently. Availability varies by location.</p>
+<p><a href="../?exchange=24&amp;from=2018-11-01&amp;to=2026-12-01&amp;priceAsn=32934#pricing">Try a different setup or backup service →</a></p>
+<p class="sources"><a href="https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json">CAIDA’s dated PeeringDB file (large JSON)</a> · <a href="https://www.peeringdb.com/ix/24">TorIX directory</a></p>
 </section>
-<p><a href="../95th-percentile-billing/">Can five more minutes of traffic change the price?</a> Try billing a burstable TorIX port at the 95th percentile.</p>
-<section class="panel" aria-labelledby="local-economics">
-<h2 id="local-economics">Why port fees are not the cost of reaching an exchange</h2>
-<p>These examples illustrate different operating and funding models, not a recommendation to choose one city over another. A network needs a way to reach the exchange. Long-distance transport, colocation, facility cross-connects, routers and optics can outweigh the difference in port fees. Buying IP transit locally may be more practical for a regional network than reaching another province to peer. A listed network's absence elsewhere does not establish an economic or technical explanation.</p>
-<h3>Calgary: a different funding model</h3>
-<p>YYCIX's <a href="https://www.yycix.ca/faq.html">published fees</a> combine installation charges with optional annual support; there is no mandatory recurring port fee. Its <a href="https://www.yycix.ca/contributors.html">public contribution history</a> also records donated equipment, fibre, facility resources and volunteer time. For example, the City of Calgary supplied inter-site fibre during the 2023 fabric upgrade, and TorIX donated 33 100G optics in 2024. This is an example of exchanges supporting one another, rather than necessarily competing.</p>
-<p>For further historical context, Andrew Clement's 2018 article <a href="https://www.cigionline.org/articles/canadian-network-sovereignty/">Canadian Network Sovereignty</a> discusses the implications of Canadian routing and domestic infrastructure. <a href="https://coolcode.ca/boomerang-meter/">Boomerang Meter</a> explores a separate public traceroute dataset; neither tool determines why a particular route was selected.</p>
-</section>
-<section id="history"><h2>What happened to Vancouver port prices?</h2>
-<p>The annual price of a 10 Gbps port halved across three <a href="https://vanix.ca/fee-schedule/">VANIX schedules</a>. Choose a service to follow the same offering in Canadian dollars. Each bar starts at zero and uses the highest listed price for that service as its scale.</p>
-<label for="service">Vancouver service</label> <select style="max-width:100%;font:inherit" id="service"></select>
-<div id="bars" aria-live="polite">A 10 Gbps port cost $3,000 a year in 2022–23, $2,000 in 2024–25 and $1,500 in 2026.</div>
-<p>These are exchange port fees. Budget separately for transport, cross-connects and rack space. An unlisted rate is unknown. <a href="../data/vanix-history.json" download>Download all nine histories (JSON)</a>.</p></section>
-<script type="module" src="../fee-history.mjs"></script>
-<h2 id="compare">What does a new 10 Gbps connection cost?</h2>
-<p>The last column adds one full year of required fees to installation. Winnipeg charges by membership. Ask your facility what it charges to connect your equipment to the exchange. That connection can have its own setup and monthly fees. Taxes and your own equipment are also extra.</p>
+<section id="compare">
+<p class="kicker">New service · Five exchanges</p>
+<h2>What does a new 10 Gbps connection cost?</h2>
+<p>Compare one full year of required fees plus installation. Winnipeg charges by membership. Ask your facility about extra charges for reaching the exchange. Equipment and tax are also separate.</p>
 <div class="fee-table-wrap"><table class="fee-table">
 <caption>New connections · Canadian dollars except where marked</caption>
 <thead><tr><th scope="col">Service</th><th scope="col">Each year</th><th scope="col">New setup</th><th scope="col">12 months + setup</th></tr></thead>
@@ -60,6 +59,33 @@ main,nav{max-width:58rem}h1{line-height:1.1;font-size:clamp(2rem,6vw,3.6rem);let
 <tr><th scope="row"><a href="https://mbix.org/fees/">Winnipeg · MBIX</a><small>One membership includes port access. The schedule gives no separate installation figure. <a href="../?exchange=703#extra-pricing">Price a membership</a>.</small></th><td data-label="Each year">$1,200</td><td data-label="New setup">Unlisted</td><td data-label="12 months + setup">Unknown</td></tr>
 <tr><th scope="row"><a href="https://www.yxeix.ca/faq.html">Saskatoon · YXEIX</a><small>10 Gbps. Setup includes an optic and patch cable. The exchange does not specify the dollar currency. <a href="../?exchange=1829#extra-pricing">Try several years</a>.</small></th><td data-label="Each year">$1,450</td><td data-label="New setup">$250</td><td data-label="12 months + setup">$1,700</td></tr>
 </tbody></table></div>
-<h2>Can these listings tell us how much an exchange makes?</h2>
-<p>No. A public price multiplied by a directory count misses bundles, waived charges, membership arrangements and changes during the year. Actual revenue needs financial statements. The <a href="../?network=Amazon#network">network map</a> shows which listings have comparable annual prices and explains every exclusion.</p>
-</main></body></html>
+<p class="sources">Fee schedules reviewed <time datetime="2026-12-06">6 December 2026</time>. Choose an exchange name to see its published schedule.</p>
+</section>
+<section id="history">
+<p class="kicker">Vancouver · VANIX</p>
+<h2>What happened to Vancouver port prices?</h2>
+<p>The annual price of a 10 Gbps port halved across three <a href="https://vanix.ca/fee-schedule/">VANIX schedules</a>. Choose another service to see how its price changed.</p>
+<div class="history-grid">
+<div>
+<label for="service">Vancouver service</label>
+<select id="service"></select>
+<p class="aside">Annual fees in CAD. Bars start at zero and scale to the highest listed price for the selected service. An unlisted price is unknown.</p>
+<a href="../data/vanix-history.json" download>Download nine price histories (JSON)</a>
+</div>
+<div id="bars" aria-live="polite">A 10 Gbps port cost $3,000 a year in 2022–23, $2,000 in 2024–25 and $1,500 in 2026.</div>
+</div>
+</section>
+<aside class="next"><div><p class="kicker">Traffic simulator</p><h2>Can five more minutes change the price?</h2></div>
+<a href="../95th-percentile-billing/">Try 95th percentile billing →</a></aside>
+<section aria-labelledby="local-economics">
+<h2 id="local-economics">Why port fees are not the cost of reaching an exchange</h2>
+<p>A network needs a way to reach the exchange. Long-distance transport, colocation, facility cross-connects, routers and optics can outweigh the difference in port fees. Buying IP transit locally may be more practical for a regional network than reaching another province to peer. A missing listing alone cannot explain a network’s decision.</p>
+<h3>How Calgary funds its exchange</h3>
+<p>YYCIX’s <a href="https://www.yycix.ca/faq.html">published fees</a> combine installation charges with optional annual support. Its <a href="https://www.yycix.ca/contributors.html">contribution history</a> records donated equipment, fibre, facility resources and volunteer time. The City of Calgary supplied inter-site fibre during the 2023 upgrade, and TorIX donated 33 100G optics in 2024.</p>
+<p>Andrew Clement’s 2018 article <a href="https://www.cigionline.org/articles/canadian-network-sovereignty/">Canadian Network Sovereignty</a> discusses Canadian routing and domestic infrastructure. <a href="https://coolcode.ca/boomerang-meter/">Boomerang Meter</a> explores a separate public traceroute dataset. Neither tool determines why a particular route was selected.</p>
+<h3>Can listings tell us how much an exchange makes?</h3>
+<p>No. Multiplying a public rate by a directory count misses bundles, waived charges, memberships and changes during the year. Actual revenue needs financial statements. Port speeds measure capacity and cannot reveal traffic volumes. The <a href="../?network=Amazon#network">network map</a> shows which listings have comparable annual prices and explains every exclusion.</p>
+</section>
+</main>
+<footer class="wrap"><a href="../">← IX Ledger</a><a href="https://coolcode.ca/">CoolCode</a></footer>
+</body></html>

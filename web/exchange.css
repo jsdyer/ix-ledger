@@ -1,0 +1,15 @@
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_400Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans_700Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/ibm-plex-mono.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+ --sans:"DM Sans",system-ui,sans-serif;--display:"Space Grotesk",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+ --ink:#121331;--muted:#535875;--paper:#f2f4fb;--line:#d5d9ed;--accent:#5847ca;
+ font:400 1rem/1.5 var(--sans);color:var(--ink);background:var(--paper)
+}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.13;letter-spacing:-.035em;text-wrap:pretty}
+input,button,select,textarea{font-family:var(--sans);accent-color:var(--accent)}
+button,select,summary{cursor:pointer}
+a{color:#4935b8;text-underline-offset:.2em}
+:focus-visible{outline:3px solid #b75012;outline-offset:3px}

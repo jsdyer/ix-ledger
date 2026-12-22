@@ -1,7 +1,8 @@
+import {snapshotExplorer} from './scrubber.mjs';
 import {continuityPanel} from './continuity.mjs';
 import {cityFor,historyUrl} from './canix-history.mjs';
 import {overlapPanel} from './overlap.mjs';
-import {networkView} from './network.mjs?v=regions';
+import {networkView} from './network.mjs?v=atlas1';
 import {regionNote} from './region-note.mjs';
 import {label,shortName} from './exchange-names.mjs';
 import {exchangePicker} from './exchange-picker.mjs';
@@ -10,11 +11,11 @@ import {extraPanel} from './extra-fees.mjs?v=fees2';
 import {vanixPanel} from './vanix-fees.mjs?v=fees2';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,barlist,link,csv,initial,share,failure} from './ui.mjs?v=continuity';
+import {node,get,options,archiveUrl,data,fmt,table,link,csv,initial,share,failure} from './ui.mjs?v=continuity';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query','peer'];
-let editions=new Map(),dates=[],visible=[],updateMap,drawOverlap,drawContinuity;
+let editions=new Map(),dates=[],visible=[],updateSeries,updateMap,drawOverlap,drawContinuity;
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
 // Rank distinct member ASNs in the later edition. Preserve keyboard focus
 // when the active exchange changes without replacing the ranking.
@@ -23,13 +24,14 @@ function rankExchanges(date, selected) {
  if(list.dataset.date!==date){
   const top=[...editions.get(date).values()].sort((a,b)=>
    b.members.length-a.members.length || a.name.localeCompare(b.name)).slice(0,4);
-  get('rank-date').textContent=date+' · Select an exchange to compare';
+  get('rank-date').textContent=date+' · Select an exchange';
   list.replaceChildren(...top.map(exchange=>{
    const button=node('button'),bar=node('span',null,'meter');
    button.type='button';
    button.dataset.exchange=exchange.id;
    bar.style.setProperty('--share',100*exchange.members.length/Math.max(1,top[0].members.length)+'%');
-   button.append(node('span',shortName(exchange)),bar,node('strong',fmt(exchange.members.length)));
+   button.append(node('span',exchange.name),node('strong',fmt(exchange.members.length)),bar);
+   button.title=label(exchange);
    button.setAttribute('aria-label',label(exchange)+', '+exchange.members.length+' listed networks');
    button.onclick=()=>{
     get('exchange').value=exchange.id;
@@ -39,7 +41,7 @@ function rankExchanges(date, selected) {
    return button;
   }));
   list.dataset.date=date;
-  list.closest('section').hidden=!top.length;
+  list.closest('.leaders').hidden=!top.length;
  }
  for(const button of list.children)button.setAttribute('aria-pressed',Number(button.dataset.exchange)===selected);
 }
@@ -48,12 +50,16 @@ function render(cause){
  if(from>to){if(cause==='from')get('to').value=from;else get('from').value=to;from=get('from').value;to=get('to').value}
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
+ updateSeries(key,from,to);
+ get('link-state').textContent='';
  drawOverlap(key,to);
  drawContinuity(key,shortName(name),from,to);
  const history=(box,asn)=>showMemberHistory(box,editions,key,asn,from,to);
  const priceTarget=key===24?'pricing':key===863?'vanix-pricing':hasSchedule(key)?'extra-pricing':null;
  const panel=get('fee-panel');
  panel.hidden=!priceTarget;
+ get('fee-shortcut').hidden=!priceTarget;
+ if(priceTarget)get('fee-shortcut').href='#'+priceTarget;
  get('fee-label').textContent=shortName(name)+' · Network speed history and public fees';
  if(!cause&&location.hash==='#'+priceTarget)panel.open=true;
  pricing(key,from,to,a,b,history);
@@ -95,7 +101,7 @@ function render(cause){
  if(available.length===1)get('coverage').textContent='This exchange appears in just one snapshot, on '+first+'.';
  range.textContent=first===last?'Show '+first:'Compare '+first+' to '+last;
  range.onclick=()=>{get('from').value=first;get('to').value=last;render('range');get('title').focus()};
- barlist('timeline',available.map(d=>[d,editions.get(d).get(key).members.length]));
+
  visible=usable(rows,get('change').value,get('query').value,other);
  get('reset').hidden=get('change').value==='all'&&!other&&!get('query').value;
  get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+label(other)+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
@@ -127,6 +133,21 @@ async function start(){
   return networkView(editions);
  }
  get('exchange-map').after(regionNote(editions,false));
+ updateSeries=snapshotExplorer(editions,(earlier,later)=>{
+  get('from').value=earlier;
+  get('to').value=later;
+  render('dates');
+ });
+ get('share-exchange').onclick=async()=>{
+  const url=new URL(location.href);
+  url.hash='title';
+  try{
+   await navigator.clipboard.writeText(url.href);
+   get('link-state').textContent='Copied';
+  }catch{
+   get('link-state').replaceChildren(link('Open link to copy',url.href));
+  }
+ };
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
  const choices=[...all.values()].sort((a,b)=>a.name.localeCompare(b.name));
  const latest=editions.get(dates.at(-1));

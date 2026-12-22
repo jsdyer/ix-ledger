@@ -9,6 +9,7 @@ import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+from atlas_browser import check_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -113,6 +114,34 @@ def check_canix(page, base):
         page.click('#canix-jump')
         page.wait_for_selector('#cx-story h3')
         assert 'Montréal' in page.inner_text('#cx-story h3')
+
+
+def check_snapshots(page, base):
+    for width in (320, 1280):
+        page.set_viewport_size(dict(width=width,height=940))
+        page.goto(base+'?exchange=863&from=2018-11-01&to=2026-11-18')
+        page.wait_for_selector('#leaders button')
+        assert page.locator('#leaders button').count()==4
+        assert '79 networks' in page.inner_text('#reading')
+        page.select_option('#unit','ports')
+        assert 'interfaces' in page.inner_text('#reading')
+        page.locator('#snapshot-day').press('Home')
+        page.locator('#snapshot-day').press('ArrowRight')
+        assert '2019-05-01' in page.inner_text('#reading')
+        assert '2019_05_01' in page.locator('#archive-file').get_attribute('href')
+        page.click('#as-start')
+        assert page.input_value('#from')=='2019-05-01'
+        page.select_option('#unit','speed')
+        assert 'Gbps' in page.inner_text('#reading')
+        page.click('#recent')
+        with page.expect_download() as dl:
+            page.click('#series-csv')
+        with dl.value.path().open() as f:
+            rows=list(csv.DictReader(f))
+        seen=[r['Snapshot'] for r in rows if r['Exchange listed']=='Yes']
+        assert [page.input_value('#from'),page.input_value('#to')]==seen[-2:]
+        assert len(rows)==page.locator('#strip span').count()
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
 def main():
@@ -413,6 +442,8 @@ def main():
                 bursts(page,base)
                 check_continuity(page,base)
                 check_canix(page,base)
+                check_snapshots(page,base)
+                check_atlas(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")
