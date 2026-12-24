@@ -9,6 +9,10 @@ const maximum=Math.max(...Object.values(filings).flatMap(r=>[r.expenses,r.revenu
 function show(year){
  const r=bridge(year);
  for(const b of get('np-years').children)b.setAttribute('aria-pressed',String(b.dataset.year===year));
+ if(['#cira','#nonprofits'].includes(location.hash)){
+  const url=new URL(location.href);url.searchParams.set('books',year);
+  history.replaceState(null,'',url);
+ }
  get('np-link').href='?books='+year+'#nonprofits';
  const ledger=get('np-ledger');
  ledger.replaceChildren();
@@ -34,3 +38,47 @@ const input=new URLSearchParams(location.search).get('books');
 show(input==='2025'?'2025':'2026');
 get('np-years').hidden=false;
 for(const b of get('np-years').children)b.onclick=()=>show(b.dataset.year);
+
+// Keep the comparison addressable, even when the selected IX has no reviewed record.
+function comparison(){
+ const target=location.hash.slice(1);
+ const visible=['nonprofits','cira'].includes(target);
+ get('nonprofits').hidden=!visible;
+ if(visible){
+  const yr=new URLSearchParams(location.search).get('books');
+  show(yr==='2025'?'2025':yr==='2026'?'2026':get('np-years').querySelector('[aria-pressed=true]').dataset.year);
+  get(target).scrollIntoView();
+ }
+ if(target==='operator'&&!get('operator').hidden)get('operator').open=true;
+}
+comparison();
+window.addEventListener('hashchange',comparison);
+
+export function operatorPanel(key,cause){
+ const box=get('operator'),body=get('op-body');
+ if(box.dataset.key===String(key))return;
+ box.dataset.key=key;
+ const article=document.querySelector('.np-sources article[data-exchange="'+key+'"]');
+ box.hidden=!article;
+ body.replaceChildren();
+ box.open=Boolean(article)&&location.hash==='#operator';
+ if(cause&&['#nonprofits','#cira'].includes(location.hash)){
+  history.replaceState(null,'',location.pathname+location.search);
+  comparison();
+ }
+ if(!article)return;
+ get('op-label').textContent=key===863?'VANIX · Who can see the accounts?':'TorIX · What do the public fees tell us?';
+ get('op-link').href='?exchange='+key+'#operator';
+ const copy=article.cloneNode(true);
+ copy.removeAttribute('data-exchange');
+ copy.querySelector('h3').remove();
+ body.append(copy);
+ if(key===863){
+  const context=tag('div');
+  context.append(tag('b','CIRA and the Okanagan exchange'),tag('p','CIRA names VANIX as the grant recipient. The project page gives no award amount. Its Net Good expenses cover the wider program.'));
+  for(const [title,ref] of [['Read the Okanagan grant record','#kelowna'],['See CIRA’s audited accounts','#cira']]){
+   const a=tag('a',title);a.href=ref;context.append(a);
+  }
+  body.append(context);
+ }
+}

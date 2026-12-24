@@ -19,3 +19,11 @@
 .np-equation div:first-child b{color:#ffc281}
 #np-source>div{padding:.45rem 0;border-bottom:1px solid #d6d6dd}
 @media(max-width:780px){.np-sources,.np-equation{grid-template-columns:1fr}.np-equation{gap:.3rem}}
+#operator{margin:.75rem 0 1rem;padding:.85rem 1rem;background:#f1eeff;color:#211e42;border-left:4px solid #6a50d9;border-radius:.6rem;scroll-margin:1rem}
+#operator[data-key="24"]{background:#e1f7f2;border-color:#12846e}
+#operator summary{color:#28235f;cursor:pointer;font-weight:750;line-height:1.45}
+#op-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:1rem}
+#op-body>*{background:white;padding:1rem;border-radius:.6rem}
+#op-body a{display:block;margin-top:.45rem}
+#operator>p:last-child{margin:0}
+#nonprofits[hidden],#operator[hidden]{display:none}

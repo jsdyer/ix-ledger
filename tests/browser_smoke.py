@@ -182,11 +182,26 @@ def main():
                 page.wait_for_function("document.querySelector('#title').textContent.includes('VANIX')")
                 assert [url.split('/data/')[-1] for url in requests if '/data/' in url and ('editions.json' in url or url.split('/')[-1][:4].isdigit())] == ['editions.json']
                 assert page.get_attribute('#asn-history','href')=='/asn-canada/#history'
+                assert page.is_hidden('#nonprofits')
+                page.locator('#operator summary').click()
+                assert 'Section 1.9' in page.inner_text('#op-body')
+                assert page.locator('#op-body a[href="#cira"]').count()==1
+                page.select_option('#exchange','24')
+                assert 'two-year terms' in page.text_content('#op-body')
+                assert 'VANIX' not in page.text_content('#op-body')
+                assert 'CIRA' not in page.text_content('#op-body')
+                page.select_option('#exchange','1169')
+                assert page.is_hidden('#operator') and not page.text_content('#op-body')
+                page.select_option('#exchange','863')
+                page.locator('#op-nav').click()
+                page.locator('#np-years').wait_for()
                 assert "876,607" in page.inner_text("#np-ledger")
                 page.locator("#np-years button").first.click()
                 assert "10,743,393" in page.inner_text("#np-ledger")
                 assert page.get_attribute("#np-link","href")=="?books=2025#nonprofits"
                 page.locator("#np-years button").last.click()
+                page.evaluate("location.hash='title'")
+                page.locator('#nonprofits').wait_for(state="hidden")
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']

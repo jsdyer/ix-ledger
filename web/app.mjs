@@ -1,3 +1,4 @@
+import {operatorPanel} from './books-ui.mjs?v=operator';
 import {snapshotExplorer} from './scrubber.mjs';
 import {continuityPanel} from './continuity.mjs';
 import {cityFor,historyUrl} from './canix-history.mjs';
@@ -50,6 +51,7 @@ function render(cause){
  if(from>to){if(cause==='from')get('to').value=from;else get('from').value=to;from=get('from').value;to=get('to').value}
  const key=Number(get('exchange').value),a=editions.get(from).get(key),b=editions.get(to).get(key),name=b||a||[...editions.values()].reverse().map(d=>d.get(key)).find(Boolean);
  rankExchanges(to,key);
+ operatorPanel(key,cause);
  updateSeries(key,from,to);
  get('link-state').textContent='';
  drawOverlap(key,to);
@@ -134,6 +136,7 @@ async function start(){
   document.title='Canadian network map by company or ASN | IX Ledger';
   return networkView(editions);
  }
+ get('op-nav').href='#nonprofits';
  get('exchange-map').after(regionNote(editions,false));
  updateSeries=snapshotExplorer(editions,(earlier,later)=>{
   get('from').value=earlier;
@@ -192,6 +195,6 @@ window.addEventListener('hashchange',()=>{
 });
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
- if(['#networks','#overlap','#continuity','#title','#kelowna','#nonprofits','#cira'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
+ if(['#networks','#overlap','#continuity','#title','#kelowna','#operator','#nonprofits','#cira'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
 }).catch(failure);
