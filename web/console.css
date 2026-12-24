@@ -51,6 +51,13 @@ header :focus-visible{outline-color:var(--bright)}
 .related{gap:.2rem 1.4rem}
 .related a{font-size:.96rem}
 #title,#networks,#overlap,#continuity,#snapshot-heading,#network,#canix{scroll-margin-top:1rem}
+#kelowna{scroll-margin-top:1rem}
+#kelowna p{max-width:85ch}
+#kelowna-compare{font-weight:700}
+#kelowna dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.2rem}
+#kelowna dl div{border-top:3px solid var(--accent);padding-top:.8rem}
+#kelowna dt{font:700 1.3rem/1.3 var(--display)}
+#kelowna dd{margin:.5rem 0 0}
 .comparison{border-top:4px solid var(--accent)}
 #exchange-note{margin:.5rem 0}
 #coverage{font-size:1.04rem;max-width:90ch;margin-bottom:1.25rem}

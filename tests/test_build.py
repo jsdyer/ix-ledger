@@ -50,6 +50,25 @@ class BuildTests(unittest.TestCase):
         for day, rows in snapshots.items():
             self.assertEqual(rows, json.loads((data / f"{day}.json").read_text()))
 
+    def test_kelowna_example_uses_vanix_exchange_wide_memberships(self):
+        build(self.root)
+        site = self.root / 'dist'
+        page = (site / 'index.html').read_text().split('id="kelowna"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('?exchange=863&amp;from=2026-12-01&amp;to=2026-12-07#title', page)
+        members = []
+        for day in ('2026-12-01', '2026-12-07'):
+            self.assertIn(f'href="./data/{day}.json"', page)
+            rows = json.loads((site / 'data' / f'{day}.json').read_text())
+            exchange = next(row for row in rows if row['id'] == 863)
+            self.assertEqual(exchange['city'], 'Vancouver')
+            members.append({r[0] for r in exchange['members']})
+        self.assertEqual(members[0], members[1])
+        self.assertIn(f'{len(members[0])} network numbers', page)
+        self.assertIn('Up to $100,000', page)
+        self.assertIn('Over 235,000 people', page)
+        self.assertIn('https://vanix.ca/kelowna/', page)
+        self.assertIn('https://www.cira.ca/en/projects/establishing-the-okanagan-internet-exchange-okanagan-ix/', page)
+
     def test_burst_example_links_and_changed_price_warning(self):
         checks=self.root/'web/data/fee-checks.json'
         data=json.loads(checks.read_text())

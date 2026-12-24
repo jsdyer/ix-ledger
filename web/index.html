@@ -18,8 +18,8 @@
 <link rel="stylesheet" href="./continuity.css">
 <link rel="stylesheet" href="./canix.css">
 <link rel="stylesheet" href="./exchange.css">
-<link rel="stylesheet" href="./console.css">
-<script type="module" src="./app.mjs?v=switch1"></script>
+<link rel="stylesheet" href="./console.css?v=kelowna">
+<script type="module" src="./app.mjs?v=kelowna"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -110,6 +110,7 @@
 <div class="actions summary"><p class="fine" id="capacity"></p><a id="jump" href="#networks">View matching networks ↓</a></div>
 </section>
 <div class="related"><a id="canix-jump" hidden></a>
+<a id="kelowna-jump" href="#kelowna" hidden>Did the Kelowna launch change the VANIX list? ↓</a>
 <a id="yeg-cost" href="./port-fees/#edmonton" hidden>Edmonton’s first port is free. What else might a network pay for?</a>
 <a id="traffic-jump" href="#traffic" hidden>Compare TorIX traffic records with these network snapshots ↓</a>
 <a id="ratio-jump" href="#ratios" hidden>Graph the record as a percentage of listed port speeds ↓</a>
@@ -278,6 +279,19 @@
 </details>
 <p><a href="./port-fees/#history">How Vancouver port prices changed since 2022</a></p><p class="fine fee-guide"><a href="./port-fees/">Which exchanges publish fees? See what Meta’s TorIX listing would cost at public rates.</a> · <a href="./95th-percentile-billing/">Try 95th percentile billing at TorIX</a></p>
 
+<section class="panel" id="kelowna" aria-labelledby="kelowna-title">
+<h2 id="kelowna-title">Did the Kelowna launch change the VANIX list?</h2>
+<p>VANIX <a href="https://vanix.ca/vanix-announces-official-launch-of-kelowna-location/">scheduled its Kelowna launch for December 4, 2026</a>. The PeeringDB snapshots on <a href="./data/2026-12-01.json">December 1</a> and <a href="./data/2026-12-07.json">December 7</a> show the same <strong>79 network numbers</strong> under VANIX in Vancouver. These exchange-wide records cannot tell us which networks were active in Kelowna or how much traffic they carried.</p>
+<p><a id="kelowna-compare" href="?exchange=863&amp;from=2026-12-01&amp;to=2026-12-07#title">Compare the two VANIX snapshots ↑</a></p>
+<dl>
+ <div><dt>2 connection sites</dt><dd><a href="https://vanix.ca/kelowna/">VANIX lists</a> Provision Data and Hut 8 in Kelowna. Its offer of free peering for the first six participants gives no count of active networks.</dd></div>
+ <div><dt>Over 235,000 people</dt><dd><a href="https://www.cira.ca/en/resources/news/net-good/grants-back-indigenous-rural-youth-initiatives/">CIRA’s 2025 announcement</a> gives the projected reach across the Thompson-Okanagan. It does not count how many people have used the exchange.</dd></div>
+ <div><dt>Up to $100,000</dt><dd>This was the <a href="https://www.cira.ca/en/resources/news/net-good/grants-opening-2025/">2025 Net Good grant limit</a>. CIRA’s <a href="https://www.cira.ca/en/projects/establishing-the-okanagan-internet-exchange-okanagan-ix/">Okanagan IX project page</a> identifies VANIX as the recipient without stating the award amount.</dd></div>
+</dl>
+<p class="fine">The <a href="https://www.cira.ca/en/meetings/june-26-2026-minutes/">June 26, 2025 board minutes, section 3</a>, record $1,221,491.93 approved across 13 submissions, with substitutions allowed. The minutes give no breakdown by recipient.</p>
+<p class="fine">CIRA’s <a href="https://www.cira.ca/en/resources/news/net-good/cira-grants-faq-2025/">2025 guidance</a> suggested about a year or less for projects. It gives no completion deadline for VANIX.</p>
+<p class="fine">Sources reviewed December 23, 2026. This example uses fixed dates regardless of the selections above.</p>
+</section>
 <section class="panel"><h2>How to read an exchange record</h2>
 <p><a id="asn-history" href="/asn-canada/#history">Compare Canadian exchange memberships and announced networks →</a></p><p id="regional-context">Explore how local exchange communities have evolved, not which city has the best exchange. A port fee does not include the cost of reaching that exchange.</p>
 

@@ -55,6 +55,25 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_kelowna(page, base):
+    for width in (320, 1200):
+        page.set_viewport_size(dict(width=width, height=900))
+        page.goto(base + '?exchange=863#kelowna')
+        page.wait_for_selector('#kelowna-jump')
+        assert page.url.endswith('#kelowna')
+        assert page.is_visible('#kelowna')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.click('#kelowna-compare')
+        page.wait_for_selector('#stats strong')
+        assert (page.input_value('#from'), page.input_value('#to')) == ('2026-12-01', '2026-12-07')
+        assert page.locator('#stats strong').all_inner_texts() == ['79 networks', '79 networks']
+        page.click('#kelowna-jump')
+        assert page.url.endswith('#kelowna')
+        page.select_option('#exchange', '24')
+        assert page.is_hidden('#kelowna') and page.is_hidden('#kelowna-jump')
+        assert '#kelowna' not in page.url
+
+
 def check_continuity(page,base):
     for width in [320,1200]:
         page.set_viewport_size(dict(width=width,height=940))
@@ -440,6 +459,7 @@ def main():
                 page.wait_for_selector('#net-search')
                 assert page.input_value('#net-search')=='AS20940'
                 bursts(page,base)
+                check_kelowna(page,base)
                 check_continuity(page,base)
                 check_canix(page,base)
                 check_snapshots(page,base)

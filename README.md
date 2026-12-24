@@ -5,7 +5,7 @@
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
-Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges.
+Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna.
 Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger.
 Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds.
 Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network.
@@ -23,6 +23,12 @@ Move the timeline slider or select a bar to inspect networks, operational interf
 In **Networks**, use the exchange history matrix to follow the selected ASNs across every snapshot, isolate one network number or export the full series. Broad searches ask for a selection before rendering a large comparison. Existing shared selections and presets still work.
 
 The masthead illustration and typefaces are local. See `web/fonts/` for DM Sans, Space Grotesk and IBM Plex Mono licences.
+
+## VANIX in Kelowna
+
+[Read the Okanagan IX example](https://coolcode.ca/ix-ledger/?exchange=863#kelowna) and [compare December 1 and 7, 2026](https://coolcode.ca/ix-ledger/?exchange=863&from=2026-12-01&to=2026-12-07#title). The two snapshots bracket the December 4 launch event advertised by VANIX. In each dated JSON file, find exchange 863 and compare the first field of every member row. Both sets contain the same 79 ASNs under Vancouver. The archive does not attribute those listings to individual Kelowna sites.
+
+Review the linked VANIX locations, CIRA project, announcement and 2025 funding guide in `web/index.html` when revisiting this example. Keep the programme limit separate from any documented award and projected reach separate from measured outcomes. The weekly directory refresh does not update the example’s fixed dates or source review.
 
 ## CANIX history
 

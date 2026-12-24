@@ -18,7 +18,7 @@ export const initial=new URLSearchParams(globalThis.location?.search);
 export function share(ids){
  const q=new URLSearchParams();
  for(const id of ids)if(get(id).value)q.set(id,get(id).value);
- const hash=['#exchange-map','#title','#overlap','#continuity','#networks','#traffic','#ratios','#pricing','#vanix-pricing','#extra-pricing'].includes(location.hash)&&
+ const hash=['#exchange-map','#title','#overlap','#continuity','#networks','#traffic','#ratios','#pricing','#vanix-pricing','#extra-pricing','#kelowna'].includes(location.hash)&&
   !get(location.hash.slice(1)).hidden&&(location.hash!=='#exchange-map'||get('exchange-map').open)?location.hash:'';
  if(hash==='#continuity'&&!get('continuity-body').hidden&&get('continuity-history').dataset.history)
   q.set('history',get('continuity-history').dataset.history);

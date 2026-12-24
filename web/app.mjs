@@ -11,7 +11,7 @@ import {extraPanel} from './extra-fees.mjs?v=fees2';
 import {vanixPanel} from './vanix-fees.mjs?v=fees2';
 import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=traffic3';
-import {node,get,options,archiveUrl,data,fmt,table,link,csv,initial,share,failure} from './ui.mjs?v=continuity';
+import {node,get,options,archiveUrl,data,fmt,table,link,csv,initial,share,failure} from './ui.mjs?v=kelowna';
 import {compare,usable} from './model.mjs?v=flow1';
 import {drawComparison,networkFields} from './visual.mjs?v=network1';
 const ids=['exchange','from','to','change','outside','query','peer'];
@@ -78,6 +78,7 @@ function render(cause){
  get('title').textContent=label(name);
  const city=cityFor(key), jump=get('canix-jump');
  get('yeg-cost').hidden=key!==1169;
+ get('kelowna-jump').hidden=get('kelowna').hidden=key!==863;
  jump.hidden=!city;
  if(city){
   jump.href=historyUrl(key);
@@ -191,6 +192,6 @@ window.addEventListener('hashchange',()=>{
 });
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
- if(['#networks','#overlap','#continuity','#title'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
+ if(['#networks','#overlap','#continuity','#title','#kelowna'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
 }).catch(failure);
