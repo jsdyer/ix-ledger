@@ -192,6 +192,6 @@ window.addEventListener('hashchange',()=>{
 });
 const openTraffic=location.hash==='#traffic';
 start().then(()=>{
- if(['#networks','#overlap','#continuity','#title','#kelowna'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
+ if(['#networks','#overlap','#continuity','#title','#kelowna','#nonprofits','#cira'].includes(location.hash)) get(location.hash.slice(1)).scrollIntoView();
  if(openTraffic&&!get('traffic').hidden)get('traffic').scrollIntoView();
 }).catch(failure);

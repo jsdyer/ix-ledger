@@ -182,6 +182,11 @@ def main():
                 page.wait_for_function("document.querySelector('#title').textContent.includes('VANIX')")
                 assert [url.split('/data/')[-1] for url in requests if '/data/' in url and ('editions.json' in url or url.split('/')[-1][:4].isdigit())] == ['editions.json']
                 assert page.get_attribute('#asn-history','href')=='/asn-canada/#history'
+                assert "876,607" in page.inner_text("#np-ledger")
+                page.locator("#np-years button").first.click()
+                assert "10,743,393" in page.inner_text("#np-ledger")
+                assert page.get_attribute("#np-link","href")=="?books=2025#nonprofits"
+                page.locator("#np-years button").last.click()
                 page.select_option('#from','2018-11-01')
                 page.select_option('#to','2026-11-18')
                 assert page.locator('#stats strong').all_inner_texts() == ['48 networks','79 networks']

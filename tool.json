@@ -1,7 +1,7 @@
 {
   "id": "ix-ledger",
   "title": "IX Ledger",
-  "description": "Map networks across Canadian internet exchanges. Compare CANIX announcements with dated listings, explore TorIX traffic records and check port fees and 95th percentile billing.",
+  "description": "Compare Canadian internet exchange listings, port fees and TorIX traffic. Check public non-profit records for VANIX, TorIX and CIRA.",
   "category": "liminal-tools",
   "tags": [
     "peering",
@@ -28,7 +28,11 @@
     "CIRA",
     "RIPE K-root",
     "Nutrien",
-    "OVHcloud"
+    "OVHcloud",
+    "non-profit records",
+    "CIRA financial statements",
+    "VANIX bylaws",
+    "Fury"
   ],
   "icon": "network",
   "url": "/ix-ledger/",
@@ -37,7 +41,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "CAIDA archives PeeringDB listings and speeds. CANIX reports local milestones, TorIX publishes traffic records and five exchange schedules supply fee examples.",
+    "detail": "CAIDA archives PeeringDB listings and speeds. CANIX reports local milestones, TorIX publishes traffic records and five exchange schedules supply fee examples. The non-profit comparison uses governance records and CIRA’s audited 2026 accounts.",
     "cadence": "Weekly",
     "probes": [
       {

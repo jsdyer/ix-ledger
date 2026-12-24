@@ -12,7 +12,14 @@ Start with 20 readings and add a second spike. Then move a simulated traffic bur
 Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing.
 Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
 Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
+Open Non-profit records to compare what VANIX, TorIX and CIRA make available. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus.
 <!-- /coolcode:guide -->
+
+## Non-profit records
+
+[Compare the public evidence](https://coolcode.ca/ix-ledger/?books=2025#nonprofits). The reviewed sources as of December 23, 2026 are VANIX bylaw 1.9 and its October 2025 meeting deck, TorIX’s organization and price pages, and [CIRA’s audited 2026 accounts](https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6), printed page 4 and note 1. Only the last of these sources provides comparable organization-wide totals. Member rights and publicly posted documents differ. No inference about charity registration, compliance, grant spending or the availability of additional records follows.
+
+For a new annual report, transcribe both comparative columns into web/books.mjs. Preserve the dated links, labels and accessible summary in web/index.html. Review any restatement or sale separately. Update the year choices, default year, text and arithmetic tests. The bars share a common maximum. The snapshots and pricing workflows never overwrite this reviewed reference.
 
 ## Explore the archive
 
