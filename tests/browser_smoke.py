@@ -504,6 +504,25 @@ def main():
                 check_canix(page,base)
                 check_snapshots(page,base)
                 check_atlas(page,base)
+                for width in (320, 1280):
+                    page.set_viewport_size(dict(width=width, height=940))
+                    page.goto(base+'?pair=400200-8075&on=2026-12-21#together')
+                    page.wait_for_selector('#pair-grid .twin')
+                    assert 'TorIX' in page.inner_text('#pair-answer')
+                    assert page.locator('#pair-grid .twin').count() == 1
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                    assert page.locator('#pair-b option[value="400200"]').evaluate('o=>o.disabled')
+                    page.select_option('#pair-b','11260')
+                    assert page.locator('#pair-grid .twin').count()==2
+                    page.select_option('#pair-day','2018-11-01')
+                    page.reload()
+                    page.wait_for_selector('#pair-a')
+                    assert page.input_value('#pair-day') == '2018-11-01'
+                    assert page.input_value('#pair-b') == '11260'
+                    assert 'No Canadian listing' in page.inner_text('#pair-answer')
+                    page.click('#pair-first button')
+                    assert page.locator('#pair-grid .twin').count()>=1
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

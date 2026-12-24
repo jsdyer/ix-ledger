@@ -20,7 +20,8 @@
 <link rel="stylesheet" href="./exchange.css">
 <link rel="stylesheet" href="./console.css?v=kelowna">
 <link rel="stylesheet" href="./books.css?v=operator">
-<script type="module" src="./app.mjs?v=localdates"></script>
+<link rel="stylesheet" href="./pair.css">
+<script type="module" src="./app.mjs?v=pair1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -38,7 +39,7 @@
  <div class="hero">
   <div class="signal"><i aria-hidden="true"></i> Canadian internet exchanges</div>
   <h1>{{TITLE}}</h1>
-  <p>Explore Canada’s internet exchanges. Compare network listings, port speeds and fees over time.</p>
+  <p>An internet exchange is a place where networks can connect. Which Canadian exchanges list a small town alongside a tech giant?</p>
   <nav class="ledger-modes" aria-label="Explore IX Ledger">
    <a id="exchange-mode" href="?exchange=863#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>Exchanges</a>
    <a id="network-mode" href="?network=Akamai#network"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Networks</a>
@@ -66,6 +67,29 @@
 <p>For a different question, <a href="https://coolcode.ca/boomerang-meter/">check measured Canadian routes in Boomerang Meter</a>. Two networks listed at one exchange may still send traffic elsewhere.</p></details>
 </section>
 <div id="exchange-view">
+<details id="together" hidden>
+<summary>Where do two networks turn up together?</summary>
+<div class="pair-layout">
+ <div>
+  <p>Start with Nova Scotia’s Town of New Glasgow and Microsoft. Change either network to see where the two appear together.</p>
+  <div id="pair-picks" role="group" aria-label="Try a pair in the latest snapshot"></div>
+  <div class="pair-fields">
+   <label>First network<select id="pair-a"></select></label>
+   <label>Second network<select id="pair-b"></select></label>
+   <label>Directory date<select id="pair-day"></select></label>
+   <a id="pair-link">Link to this pair</a>
+  </div>
+  <p class="pair-note">Each choice follows one network number (ASN), even if its name changes. An organization may have several. The menus use the last name we saw for each number.</p>
+ </div>
+ <div>
+  <div class="pair-brief" aria-live="polite" aria-atomic="true"><h2 id="pair-answer"></h2><p id="pair-totals"></p></div>
+  <table id="pair-grid" aria-label="Operational listings at Canadian exchanges"><thead></thead><tbody></tbody></table>
+  <p id="pair-first"></p>
+  <p class="pair-note">A shared listing tells us both networks appear at the same exchange. It cannot tell us whether they exchange traffic or where your data travels. <a href="/boomerang-meter/">Explore measured paths</a>.</p>
+  <div id="pair-proof"></div>
+ </div>
+</div>
+</details>
 <section class="switchboard" aria-label="Choose an exchange and dates">
 <div class="leaders" hidden>
  <div class="barhead"><h2 id="ranking">Top exchanges by listed networks</h2><p id="rank-date"></p></div>

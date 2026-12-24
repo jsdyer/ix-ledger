@@ -1,3 +1,4 @@
+import {pairPanel} from './pair.mjs';
 import {operatorPanel} from './books-ui.mjs?v=operator';
 import {snapshotExplorer} from './scrubber.mjs';
 import {continuityPanel} from './continuity.mjs';
@@ -185,6 +186,7 @@ async function start(){
   get('networks').focus();
  };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
+ pairPanel(editions);
 }
 window.addEventListener('hashchange',()=>{
  const id=location.hash.slice(1);
