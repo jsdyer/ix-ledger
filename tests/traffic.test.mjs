@@ -33,3 +33,25 @@ test('every stored snapshot pair uses only thresholds known by each endpoint',as
   assert.ok(result.changes.every(([d])=>d>from&&d<=to));
  }
 });
+
+import {lookupMilestone} from '../web/traffic-model.mjs';
+import {readFile} from 'node:fs/promises';
+test('every published milestone resolves to its actual table day, including the reversed pair',async()=>{
+ const {records,bands,verification}=JSON.parse(await readFile(new URL('../web/data/torix.json',import.meta.url)));
+ assert.ok(verification.through>=2654);
+ const last=bands.at(-1)[0];
+ for(const n of [0,-1,NaN,Infinity,1.5,last+1])assert.equal(lookupMilestone(bands,n),null);
+ const observed=new Map();
+ for(let i=1;i<=last;i++){
+  const {stamp,ranges}=lookupMilestone(bands,i);
+  assert.ok(ranges.some(([a,b])=>a<=i&&b>=i));
+  observed.set(stamp,i);
+ }
+ assert.deepEqual([...observed].sort(),records);
+ assert.equal(lookupMilestone(bands,1).stamp,'2004-03-07');
+ assert.deepEqual(lookupMilestone(bands,1344),{stamp:'2021-03-31',label:'2021-2-31',ranges:[[1266,1344]],count:79});
+ assert.equal(lookupMilestone(bands,1093).stamp,'2020-11-10');
+ assert.deepEqual(lookupMilestone(bands,1094).ranges,[[1087,1092],[1094,1097]]);
+ assert.equal(lookupMilestone(bands,2000).count,309);
+ assert.equal(lookupMilestone(bands,2654).stamp,'2026-11-18');
+});

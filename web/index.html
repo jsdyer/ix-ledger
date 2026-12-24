@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#080922">
 <link rel="icon" type="image/svg+xml" sizes="any" href="./exchange.svg">
-<link rel="stylesheet" href="./style.css?v=switch1">
+<link rel="stylesheet" href="./style.css?v=localdates">
 <link rel="stylesheet" href="./network.css?v=atlas1">
 <link rel="stylesheet" href="./pricing.css?v=fees2">
 <link rel="stylesheet" href="./ledger.css?v=switch1">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="./exchange.css">
 <link rel="stylesheet" href="./console.css?v=kelowna">
 <link rel="stylesheet" href="./books.css?v=operator">
-<script type="module" src="./app.mjs?v=operator"></script>
+<script type="module" src="./app.mjs?v=localdates"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -193,6 +193,7 @@
 <details id="tx-precision"><summary>Exact listed port speeds before rounding</summary><div id="tx-exact"></div></details>
 <p id="tx-story" aria-live="polite"></p>
 <p><a href="#ratios">How did the record compare with listed port speeds over time? ↓</a></p>
+<p><a href="#milestone">Look up a particular Gbps milestone ↓</a></p>
 <div class="tx-console">
 <div class="tx-options"><label for="tx-day">Explore the record by date</label><label><input type="checkbox" id="tx-full"> Start in 2004</label><label><input type="checkbox" id="tx-zoom"> Zoom to record range</label></div>
 <p>Tap the chart or move the slider. Step between records and directory snapshots with the arrows.</p>
@@ -213,6 +214,29 @@
 <p id="tx-context"></p><button id="tx-around"></button>
 </div>
 <p>A flat line means no new published record. TorIX samples traffic across peer ports every five minutes. Listed port speeds describe connections. These figures cannot show which networks carried the traffic, what caused a new record or how busy an individual port was.</p>
+<section id="milestone" aria-labelledby="tx-find-title" hidden>
+<p class="tx-kicker">TorIX · Toronto local dates</p>
+<h3 id="tx-find-title">When did TorIX list a milestone?</h3>
+<p id="tx-audit"></p>
+<div class="tx-lookup">
+<div>
+<label for="tx-gbps">Whole Gbps</label>
+<input type="number" id="tx-gbps" inputmode="numeric" min="1" step="1" required aria-describedby="tx-limit">
+<small id="tx-limit"></small>
+<div id="tx-picks" role="group" aria-label="Try a milestone in Gbps"></div>
+</div>
+<div class="tx-answer">
+<div role="status" aria-atomic="true">
+<strong id="tx-found"></strong>
+<p id="tx-row"></p>
+<p id="tx-range"></p>
+<p id="tx-note"></p>
+</div>
+<div class="tx-actions"><button type="button" id="tx-locate">Show day on chart ↑</button><a id="tx-permalink">Link to this milestone</a></div>
+</div>
+</div>
+<p class="fine">In the <a href="https://www.torix.ca/traffic-statistics/">TorIX year-over-year table</a>, January is month 0 and December is 11. Each row represents a whole Gbps threshold. Several rows can come from the same traffic sample. The chart above keeps the highest value for each day.</p>
+</section>
 <details id="tx-log-details"><summary id="tx-count"></summary><ol id="tx-log"></ol></details>
 <p><a id="tx-share">Link to this TorIX date comparison</a> · <a href="#title">Compare the network bands ↑</a> · <a href="#networks">Inspect network changes ↓</a></p>
 <details><summary>How the dates and records work</summary><p class="fine">We use TorIX’s “View as table” dates, interpreting months 0–11 as January–December. We keep the highest threshold per day. A same-day milestone may follow the directory snapshot. Network filters below leave these exchange totals unchanged. The largest increase compares consecutive published record days in the table, including the record already standing at the start. The two dates can be months apart.</p></details>

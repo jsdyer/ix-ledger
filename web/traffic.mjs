@@ -1,7 +1,7 @@
-import {get,node,fmt,data,link,portTotal} from './ui.mjs?v=traffic3';
+import {get,node,fmt,data,link,portTotal} from './ui.mjs?v=localdates';
 import {listedRate} from './model.mjs?v=flow1';
 import {drawRatios} from './ratios.mjs';
-import {day,iso,asOf,interval,milestones,around,biggest} from './traffic-model.mjs';
+import {day,iso,asOf,interval,milestones,around,biggest,lookupMilestone} from './traffic-model.mjs?v=localdates';
 
 const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 const date=d=>dateFmt.format(new Date(d+'T00:00:00Z'));
@@ -118,6 +118,68 @@ function timeline(records,snapshots,start,end,focus,compareDates){
  }
  seek(focus);
 }
+const entry=new URL(location.href);
+let openLookup=entry.hash==='#milestone'&&entry.searchParams.get('exchange')==='24';
+function milestoneFinder({bands,verification},from,to,redraw){
+ const section=get('milestone'),field=get('tx-gbps'),jump=get('tx-locate'),perma=get('tx-permalink');
+ section.hidden=!bands?.length||!verification;
+ if(section.hidden)return;
+ const max=bands.at(-1)[0],{through,received,days}=verification;
+ const preset=Number(entry.searchParams.get('gbps'));
+ if(!field.max)field.value=lookupMilestone(bands,preset)?preset:1344;
+ field.max=max;
+ put('tx-limit','1 to '+fmt(max)+' Gbps · full history');
+ put('tx-audit','All '+fmt(through)+' dates in the TorIX export received '+date(received)+' matched the public table, covering '+fmt(days)+' distinct days.');
+ const picks=get('tx-picks');
+ picks.replaceChildren();
+ for(const n of new Set([1000,1093,1344,2000,max])){
+  const button=node('button',fmt(n));
+  button.type='button';
+  button.setAttribute('aria-label',rate(n));
+  button.onclick=()=>{field.value=n;show()};
+  button.value=n;
+  picks.append(button);
+ }
+ function show(){
+  const n=field.valueAsNumber;
+  const hit=lookupMilestone(bands,n);
+  for(const button of picks.children)button.setAttribute('aria-pressed',String(+button.value===n));
+  field.setAttribute('aria-invalid',String(!hit));
+  perma.hidden=!hit;
+  jump.hidden=!hit||hit.stamp>to;
+  for(const id of ['tx-row','tx-range','tx-note'])put(id,'');
+  if(!hit){
+   put('tx-found','Enter a whole number from 1 to '+fmt(max)+'.');
+   return;
+  }
+  const {stamp,label,ranges,count}=hit;
+  put('tx-found',rate(n)+' · '+date(stamp));
+  put('tx-row','Table label '+label+' · '+(n<=through?'Date confirmed':'Public table only'));
+  const spans=ranges.map(([a,b])=>a===b?fmt(b):fmt(a)+'–'+fmt(b)).join(' and ');
+  put('tx-range',count===1?'Only one threshold is listed for this day.':fmt(count)+' thresholds share this day, covering '+spans+' Gbps.');
+  if(['2020-11-09','2020-11-10'].includes(stamp))
+   put('tx-note','Both sources date 1,093 Gbps to 10 November 2020 and 1,094 Gbps to 9 November. The lookup preserves both dates.');
+  const url=new URL(location.href);
+  url.search=new URLSearchParams({exchange:'24',gbps:n});
+  url.hash='milestone';
+  perma.href=url.href;
+  if(openLookup||location.hash==='#milestone'){
+   const current=new URL(location.href);
+   current.searchParams.set('gbps',n);
+   current.hash='milestone';
+   history.replaceState(null,'',current);
+  }
+  if(stamp>to)put('tx-note',[get('tx-note').textContent,'Choose a later end date to see this milestone on the chart.'].filter(Boolean).join(' '));
+  jump.onclick=()=>{
+   if(stamp<from)get('tx-full').checked=true;
+   redraw(stamp);
+   get('tx-day').focus();
+  };
+ }
+ field.oninput=show;
+ show();
+ if(openLookup){openLookup=false;section.scrollIntoView()}
+}
 export async function traffic(key,from,to,a,b,rows,editions,choose){
  const panel=get('traffic'),signature=[key,from,to].join('/');
  if(previous===signature)return;
@@ -163,6 +225,7 @@ export async function traffic(key,from,to,a,b,rows,editions,choose){
  full.onchange=()=>redraw(to);
  get('tx-zoom').onchange=()=>redraw(iso(+get('tx-day').value));
  full.onchange();
+ milestoneFinder(file,from,to,redraw);
  const examples=get('tx-examples');
  examples.replaceChildren();
  for(const [left,right,title] of [['2026-11-11','2026-11-18','One week in November 2026'],[snapshots[0][0],snapshots.at(-1)[0],'First to latest snapshot']]){

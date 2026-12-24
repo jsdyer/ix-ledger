@@ -80,3 +80,38 @@ class TorixTests(unittest.TestCase):
         self.assertEqual(rows["2026-11-10"], 2539)
         self.assertGreaterEqual(rows["2026-11-18"], 2654)
         self.assertGreaterEqual(date.fromisoformat(series["checked"]), date.fromisoformat(max(rows)))
+
+class ExportTests(unittest.TestCase):
+    def test_export_dates_are_local_and_both_keys_are_required(self):
+        dates = ["2004-03-07", "2007-01-31"]
+        rows = [["1", "1", "2004-03-07 00:00:00"], ["2", "2", "2007-01-31 23:59:59"]]
+        self.assertEqual(torix.verify_export(rows, dates, TODAY),
+                         dict(received=TODAY.isoformat(), through=2, days=2))
+        for bad in [[], rows[:1], rows[::-1], rows + rows[:1],
+                    [rows[0], ["2", "3", rows[1][2]]],
+                    [rows[0], ["2", "2", "2007-02-01 00:00:00"]],
+                    [rows[0], ["2", "2", "2007-01-31 25:00:00"]]]:
+            with self.assertRaises(ValueError):
+                torix.verify_export(bad, dates, TODAY)
+
+    def test_append_retains_fixed_evidence_and_hidden_date_change_is_flagged(self):
+        dates = torix.milestone_dates(table(), TODAY)
+        export = [f"{n},{n},{d} 21:35:02" for n,d in enumerate(dates, 1)]
+        with tempfile.TemporaryDirectory() as temp, patch("builtins.print"):
+            path = Path(temp) / "torix.json"
+            torix.refresh(path, TODAY, export=export, received=TODAY, html=table())
+            initial = path.read_text()
+            self.assertNotIn("21:35", initial)
+            with self.assertRaises(ValueError):
+                torix.refresh(path, TODAY, export=export[:-1], received=TODAY, html=table())
+            self.assertEqual(path.read_text(), initial)
+            self.assertTrue(torix.refresh(path, TODAY, html=table(DAYS+["2007-11-15"])))
+            valid = json.loads(path.read_text())
+            self.assertEqual(valid["verification"]["through"], 5)
+            self.assertEqual(valid["bands"][-1][0], 6)
+            changed = DAYS.copy()+["2007-11-15"]
+            changed[1] = DAYS[2]  # The daily maxima stay identical.
+            self.assertFalse(torix.refresh(path, TODAY, html=table(changed)))
+            stale = json.loads(path.read_text())
+            self.assertEqual(stale["bands"], valid["bands"])
+            self.assertIsNotNone(stale["warning"])
