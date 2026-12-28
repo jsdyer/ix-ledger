@@ -9,9 +9,13 @@ function snapshot(title,row){
 }
 export function showCanix(editions) {
   const panel=get('canix'), list=get('cx-cities'), story=get('cx-story');
+  const chooser=get('cx-select');
+  chooser.replaceChildren(...cities.map(c=>new Option(c.city,c.id)));
+  chooser.onchange=()=>select(cityFor(Number(chooser.value)),true);
   panel.hidden=false;
   document.title='CANIX history by city and PeeringDB listings | IX Ledger';
   const select=(city,update)=>{
+    chooser.value=city.id;
     for(const button of list.children)button.setAttribute('aria-pressed',String(Number(button.value)===city.id));
     if(update)history.replaceState(null,'',historyUrl(city.id));
     const {first,last,gap}=observations(city,editions);

@@ -110,6 +110,43 @@ def check_continuity(page,base):
         assert '#title' in page.url and page.input_value('#to')=='2019-05-01'
 
 
+def check_lookup(page, base):
+    for width in (320, 390, 1280):
+        page.set_viewport_size(dict(width=width, height=844))
+        page.goto(base)
+        page.wait_for_selector('#ix-find')
+        for selector in ('#ix-find', '#pair-answer', '#pair-b'):
+            box = page.locator(selector).bounding_box()
+            assert box['y'] + box['height'] <= 844
+        saved_url = page.url
+        page.fill('#ix-find', 'no-such-name-<strong>')
+        assert page.is_visible('#ix-try') and 'No match' in page.inner_text('#ix-count')
+        page.fill('#ix-find', 'montréal')
+        assert page.locator('#ix-hits a').count() > 1
+        assert page.url == saved_url
+        page.press('#ix-find', 'ArrowDown')
+        assert page.locator('#ix-hits a').first.evaluate('a=>a===document.activeElement')
+        page.keyboard.press('Escape')
+        assert page.input_value('#ix-find') == '' and page.is_hidden('#ix-hits a')
+        page.fill('#ix-find', 'FVIXP')
+        assert '&to=2023-11-01#main' in page.locator('#ix-hits a').first.get_attribute('href')
+        page.fill('#ix-find', 'Microsoft')
+        assert 'AS8075' in page.locator('#ix-hits a').first.inner_text()
+        page.press('#ix-find', 'Enter')
+        page.wait_for_selector('#net-answer')
+        assert 'Microsoft' in page.inner_text('#net-answer')
+        assert 'network=AS8075' in page.url and 'Microsoft' not in page.url
+        page.goto(base)
+        page.fill('#ix-find', 'TorIX')
+        page.click('#ix-form button')
+        page.wait_for_selector('#exchange-answer')
+        assert 'TorIX' in page.inner_text('#exchange-answer')
+        assert page.input_value('#exchange') == '24'
+        page.select_option('#exchange', '863')
+        assert 'VANIX' in page.inner_text('#exchange-answer')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+
+
 def check_canix(page, base):
     for width in (390, 1280):
         page.set_viewport_size(dict(width=width, height=900))
@@ -117,7 +154,12 @@ def check_canix(page, base):
         page.wait_for_selector('#cx-story .cx-gap')
         assert '22 days' in page.inner_text('#cx-story')
         assert page.is_hidden('#exchange-view')
+        if width == 390:
+            page.select_option('#cx-select', '5137')
+            assert 'Winnipeg' in page.inner_text('#cx-story')
+            page.select_option('#cx-select', '5135')
         page.click('#cx-cities button[value="5137"]')
+        assert page.input_value('#cx-select') == '5137'
         assert '9 days' in page.inner_text('#cx-story')
         assert 'exchange=5137' in page.url
         page.click('#cx-cities button[value="906"]')
@@ -193,6 +235,7 @@ def main():
                 page.select_option('#exchange','1169')
                 assert page.is_hidden('#operator') and not page.text_content('#op-body')
                 page.select_option('#exchange','863')
+                page.locator('.guide-menu > summary').click()
                 page.locator('#op-nav').click()
                 page.locator('#np-years').wait_for()
                 assert "876,607" in page.inner_text("#np-ledger")
@@ -501,6 +544,7 @@ def main():
                 bursts(page,base)
                 check_kelowna(page,base)
                 check_continuity(page,base)
+                check_lookup(page,base)
                 check_canix(page,base)
                 check_snapshots(page,base)
                 check_atlas(page,base)

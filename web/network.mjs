@@ -138,15 +138,14 @@ function exchangeCard(row,from,to,max){
 
 // Only static markup is parsed. All directory data and URL values use DOM text.
 const layout=`
- <p class="net-kicker">Network map · PeeringDB</p>
- <h2 id="net-title">Trace a network across Canada</h2>
- <p>Compare exchange listings and reported port speeds. Actual traffic can differ.</p>
+ <h2 id="net-title">Find a network in Canada</h2>
  <div class="net-lookup">
  <div class="net-controls">
   <div><label for="net-search">Network name or ASN</label><input type="search" id="net-search" placeholder="Try Facebook or AS20940" autocomplete="off" spellcheck="false"></div>
   <label>Earlier date<select id="net-from"></select></label>
   <label>Later date<select id="net-to"></select></label>
  </div>
+ <div id="net-answer" class="quick-answer" role="status" hidden></div>
  <div id="net-picks" aria-label="Example networks" role="group"></div>
  <details id="net-more"><summary>More networks across Canada · try CIRA, K-root or New Glasgow</summary></details>
  <p id="net-alias" class="fine" hidden></p>
@@ -232,6 +231,13 @@ export function networkView(editions){
    const a=editions.get(from.value),b=editions.get(to.value);
    result=footprint(a,b,selection);
    const found=result.rows.length>0;
+   const answer=get('net-answer');
+   answer.hidden=!found;
+   if(found){
+    const name=selection.size===1?matches.find(n=>selection.has(n.asn)).name:count(selection.size,'ASN');
+    const summary=result.b.count?count(result.b.count,'exchange')+' · '+speed(result.b)+(result.b.gbps==null?'':' in listed ports'):'No listing';
+    answer.replaceChildren(node('strong',name+' · '+day(to.value)),node('span',summary));
+   }
    get('net-status').textContent=!search.value.trim()?'Type part of a network name, enter an ASN or choose an example.':
     !matches.length?'No name or ASN matches in this archive. Try a shorter name or a different spelling.':
     !selection.size?(matches.length>pageSize?fmt(matches.length)+' matches. Keep typing or select the ASNs to include.':'Select at least one ASN to compare.'):

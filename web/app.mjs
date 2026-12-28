@@ -1,10 +1,12 @@
-import {pairPanel} from './pair.mjs';
+import {setupLookup} from './lookup.mjs';
+import {directory} from './network-model.mjs?v=fees2';
+import {pairPanel} from './pair.mjs?v=find1';
 import {operatorPanel} from './books-ui.mjs?v=operator';
 import {snapshotExplorer} from './scrubber.mjs';
 import {continuityPanel} from './continuity.mjs';
 import {cityFor,historyUrl} from './canix-history.mjs';
 import {overlapPanel} from './overlap.mjs';
-import {networkView} from './network.mjs?v=atlas1';
+import {networkView} from './network.mjs?v=find1';
 import {regionNote} from './region-note.mjs';
 import {label,shortName} from './exchange-names.mjs';
 import {exchangePicker} from './exchange-picker.mjs';
@@ -94,6 +96,10 @@ function render(cause){
  });
  const available=dates.filter(d=>editions.get(d).has(key));
  const first=available[0],last=available.at(-1);
+ const total=ix=>fmt(ix.members.length)+(ix.members.length===1?' network':' networks');
+ get('exchange-answer').textContent=shortName(name)+' · '+(b ?
+  total(b)+' listed on '+to+(a&&from!==to?' ('+fmt(a.members.length)+' on '+from+')':'') :
+  'No listing on '+to+'. Last seen on '+last+'.');
  const latest=editions.get(dates.at(-1)).has(key);
  const aliases=[...new Set(available.map(d=>editions.get(d).get(key).name))].filter(n=>n!==name.name);
  get('exchange-note').textContent=(latest?'':'Historical listing. Last seen here on '+last+'. ')+
@@ -121,11 +127,11 @@ async function start(){
  dates=state.dates;
  editions=new Map(dates.map(d=>[d,new Map(state.editions[d].map(x=>[x.id,x]))]));
  get('archive-credit').replaceChildren('The CAIDA UCSD PeeringDB Dataset, '+state.dates[0]+' to '+state.dates.at(-1)+'. ',link('CAIDA dataset record','https://www.caida.org/catalog/datasets/peeringdb/'));
- get('stamp').textContent=state.exchanges+' exchanges in the latest edition · '+dates.length+' snapshots · Updated weekly';
+ get('stamp').textContent=state.exchanges+' exchanges listed · '+dates.length+' snapshots · Updated weekly';
  if(initial.get('view')==='canix'){
   get('canix-mode').setAttribute('aria-current','page');
   get('exchange-view').hidden=true;
-  const {showCanix}=await import('./canix.mjs');
+  const {showCanix}=await import('./canix.mjs?v=find1');
   showCanix(editions);
   if(location.hash==='#canix')get('canix').scrollIntoView();
   return;
@@ -157,15 +163,19 @@ async function start(){
  const all=new Map();for(const e of editions.values())for(const [id,x]of e)all.set(id,x);
  const choices=[...all.values()].sort((a,b)=>a.name.localeCompare(b.name));
  const latest=editions.get(dates.at(-1));
- const choiceLabel=x=>{
+ const exchanges=choices.map(x=>{
   const seen=dates.filter(d=>editions.get(d).has(x.id));
   const aliases=[...new Set(seen.map(d=>editions.get(d).get(x.id).name))].filter(n=>n!==x.name);
-  return label(x)+(aliases.length?' · Also listed as '+aliases.join(', '):'')+
-   (latest.has(x.id)?'':' · Historical, last seen '+seen.at(-1));
- };
+  const description=label(x)+(aliases.length?' · Also listed as '+aliases.join(', '):'');
+  return {name:x.name,id:x.id,description,last:seen.at(-1)};
+ });
+ const networks=directory(editions);
+ setupLookup(networks,exchanges,latest,dates.at(-1));
  drawOverlap=overlapPanel(editions);
  drawContinuity=continuityPanel(editions);
- options('exchange',choices.map(x=>[x.id,choiceLabel(x)]),initial.get('exchange')||'863');
+ options('exchange',exchanges.map(x=>[
+  x.id,x.description+(latest.has(x.id)?'':' · Historical, last seen '+x.last)
+ ]),initial.get('exchange')||'863');
  updateMap=exchangePicker(choices,editions,key=>{
   get('exchange').value=key;get('exchange-map').open=false;render('exchange');get('title').focus();
  });
@@ -186,7 +196,7 @@ async function start(){
   get('networks').focus();
  };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
- pairPanel(editions);
+ pairPanel(editions,networks);
 }
 window.addEventListener('hashchange',()=>{
  const id=location.hash.slice(1);

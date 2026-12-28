@@ -11,17 +11,17 @@ a:hover{text-decoration-thickness:2px}
 .mast a,.next a{color:white;text-decoration:none}
 .mast :focus-visible,.next :focus-visible{outline-color:#7bf5db}
 .mast nav,footer,.next{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.mast nav{justify-content:flex-start;padding-top:1.4rem;gap:1.15rem}
+.mast nav{justify-content:flex-start;padding-top:.8rem;gap:1.15rem}
 .mast nav a{display:inline-flex;align-items:center;gap:.5rem;min-height:2rem}
 .mast nav a:first-child{font:700 1.25rem var(--display);letter-spacing:-.045em}
 .mast nav a+a{font-size:.9rem;color:#ded9ff;border-left:1px solid #716f96;padding-left:1.1rem}
 .mast a:hover{text-decoration:underline}
-.intro{max-width:37rem;width:61%;padding:clamp(1.6rem,3vw,2.4rem) 0}
+.intro{max-width:37rem;width:61%;padding:clamp(1rem,2vw,1.6rem) 0}
 .kicker{margin:0 0 .6rem;font:700 .77rem/1.45 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#5745bd}
 .mast .kicker,.next .kicker{color:#7bf5db}
-h1{font-size:clamp(2.4rem,4.6vw,3.85rem);line-height:1.02;letter-spacing:-.055em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.02;letter-spacing:-.055em;margin:0;text-wrap:balance}
 .intro small{display:block;margin-top:.8rem;color:#bac5e8;font-size:.83rem}
-.intro p:not(.kicker){color:#dcdef9;font-size:clamp(1rem,1.6vw,1.17rem);margin:.95rem 0 0;text-wrap:pretty}
+.intro p:not(.kicker){color:#dcdef9;font-size:clamp(1rem,1.6vw,1.17rem);margin:.55rem 0 0;text-wrap:pretty}
 .intro strong{color:#fff}
 .jump{background:#fff;border-bottom:1px solid var(--line)}
 .jump .wrap{display:flex;align-items:center;gap:clamp(1rem,4vw,3rem)}
@@ -83,9 +83,9 @@ footer.wrap{padding:0 0 2rem;font-size:.95rem}
  .mast nav{padding-top:1rem;gap:.8rem}
  .mast nav a:first-child{font-size:1.07rem;flex-shrink:0}
  .mast nav a+a{font-size:.81rem;padding-left:.8rem;line-height:1.25}
- .intro{width:100%;padding-block:1.65rem}
+ .intro{width:100%;padding-block:.8rem 1rem}
  .kicker{font-size:.71rem}
- h1{font-size:clamp(2.1rem,8.7vw,2.7rem)}
+ h1{font-size:clamp(1.8rem,7vw,2.4rem)}
  .jump .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0 .7rem;padding-block:.2rem}
  .jump a{min-height:2.6rem;font-size:clamp(.8rem,3.5vw,.91rem)}
  .jump a::after{margin-left:.2rem}

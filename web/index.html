@@ -21,25 +21,37 @@
 <link rel="stylesheet" href="./console.css?v=kelowna">
 <link rel="stylesheet" href="./books.css?v=operator">
 <link rel="stylesheet" href="./pair.css">
-<script type="module" src="./app.mjs?v=pair1"></script>
+<link rel="stylesheet" href="./lookup.css">
+<script type="module" src="./app.mjs?v=find1"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
 <body data-no-coolcode-discovery data-tool-id="{{TOOL_ID}}">
 <a class="skip" href="#main">Skip to results</a>
 <header>
-<nav class="guides" aria-label="Tools and guides">
- <a class="hub" href="https://coolcode.ca/">← CoolCode.ca</a>
- <a id="op-nav" href="?books=2026#nonprofits">Compare non-profits</a>
- <a href="./port-fees/">Port fees</a>
- <a href="./95th-percentile-billing/">95th percentile billing</a>
- <a href="{{SOURCE_URL}}">Source &amp; guide ↗</a>
-</nav>
 <div class="rack">
  <div class="hero">
-  <div class="signal"><i aria-hidden="true"></i> Canadian internet exchanges</div>
-  <h1>{{TITLE}}</h1>
-  <p>An internet exchange is a place where networks can connect. Which Canadian exchanges list a small town alongside a tech giant?</p>
+  <div class="brand"><h1>{{TITLE}}</h1><span class="signal"><i aria-hidden="true"></i>Canadian internet exchanges</span>
+   <details class="guide-menu">
+    <summary>Guides</summary>
+    <nav class="guides" aria-label="Tools and guides">
+     <a class="hub" href="https://coolcode.ca/">← CoolCode.ca</a>
+     <a id="op-nav" href="?books=2026#nonprofits">Compare non-profits</a>
+     <a href="./port-fees/">Port fees</a>
+     <a href="./95th-percentile-billing/">95th percentile billing</a>
+     <a href="{{SOURCE_URL}}">Source &amp; guide ↗</a>
+    </nav>
+   </details>
+  </div>
+  <form id="ix-form" role="search" hidden>
+   <div class="quick-search">
+    <input type="search" id="ix-find" placeholder="Name, ASN or city" aria-label="Find a network, ASN, exchange or city" aria-controls="ix-hits" autocomplete="off" spellcheck="false">
+    <button type="submit">Search</button>
+   </div>
+   <div id="ix-count" role="status"></div>
+   <div id="ix-hits"></div>
+   <div id="ix-try" hidden>Try <a href="?network=AS8075#network">Microsoft</a> or <a href="?exchange=24#main">TorIX</a></div>
+  </form>
   <nav class="ledger-modes" aria-label="Explore IX Ledger">
    <a id="exchange-mode" href="?exchange=863#main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-5-5M21 17H3l5 5"/></svg>Exchanges</a>
    <a id="network-mode" href="?network=Akamai#network"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Networks</a>
@@ -51,35 +63,38 @@
 <main id="main">
 <div class="edition">
  <p class="meta" id="stamp" role="status">Opening the published records…</p>
- <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · Latest PeeringDB snapshot <time datetime="{{END}}">{{END_LABEL}}</time></p>
+ <p class="updated" data-coolcode-data-date>Data retrieved <time datetime="{{RETRIEVED}}">{{RETRIEVED_LABEL}}</time> · PeeringDB <time datetime="{{END}}">{{END_LABEL}}</time></p>
 </div>
 <noscript>This application uses JavaScript. The source guide above links the public records.</noscript>
 <section id="network" hidden></section>
 <section id="canix" hidden class="panel" aria-labelledby="cx-title">
 <h2 id="cx-title">CANIX history by city</h2>
-<p>Choose a city to compare CANIX’s account with the first and latest PeeringDB listings saved here. The dates on the buttons mark an event or, where the day is unknown, a published update.</p>
+<p>Compare CANIX’s announcements with PeeringDB listings.</p>
+<label class="cx-choose">City<select id="cx-select"></select></label>
 <div class="cx-layout">
 <div id="cx-cities" role="group" aria-label="CANIX history by city"></div>
 <article id="cx-story" aria-live="polite" aria-atomic="true"></article>
 </div>
 <details><summary>How we matched the sources</summary>
-<p>We read <a href="https://blog.canix.ca/">CANIX’s own announcements</a> and linked each event to its local PeeringDB exchange number. Names can change while the number stays the same. The list covers the cities documented in these posts. Each snapshot link opens a large CAIDA archive file.</p>
+<p>The dates on the buttons mark an event or, where the day is unknown, a published update. We read <a href="https://blog.canix.ca/">CANIX’s own announcements</a> and linked each event to its local PeeringDB exchange number. Names can change while the number stays the same. The list covers the cities documented in these posts. Each snapshot link opens a large CAIDA archive file.</p>
 <p>For a different question, <a href="https://coolcode.ca/boomerang-meter/">check measured Canadian routes in Boomerang Meter</a>. Two networks listed at one exchange may still send traffic elsewhere.</p></details>
 </section>
 <div id="exchange-view">
 <details id="together" hidden>
-<summary>Where do two networks turn up together?</summary>
+<summary>Which exchanges list both networks?</summary>
 <div class="pair-layout">
  <div>
-  <p>Start with Nova Scotia’s Town of New Glasgow and Microsoft. Change either network to see where the two appear together.</p>
-  <div id="pair-picks" role="group" aria-label="Try a pair in the latest snapshot"></div>
   <div class="pair-fields">
    <label>First network<select id="pair-a"></select></label>
    <label>Second network<select id="pair-b"></select></label>
    <label>Directory date<select id="pair-day"></select></label>
    <a id="pair-link">Link to this pair</a>
   </div>
-  <p class="pair-note">Each choice follows one network number (ASN), even if its name changes. An organization may have several. The menus use the last name we saw for each number.</p>
+  <div id="pair-picks" role="group" aria-label="Try a pair in the latest snapshot"></div>
+  <details class="pair-note">
+   <summary>How names and numbers work</summary>
+   <p>Each choice follows one network number (ASN), even if its name changes. An organization may have several. The menus use the last name we saw for each number.</p>
+  </details>
  </div>
  <div>
   <div class="pair-brief" aria-live="polite" aria-atomic="true"><h2 id="pair-answer"></h2><p id="pair-totals"></p></div>
@@ -91,15 +106,12 @@
 </div>
 </details>
 <section class="switchboard" aria-label="Choose an exchange and dates">
-<div class="leaders" hidden>
- <div class="barhead"><h2 id="ranking">Top exchanges by listed networks</h2><p id="rank-date"></p></div>
- <div id="leaders"></div>
-</div>
 <div class="filters dates">
 <label>Internet exchange<select id="exchange"></select></label>
 <label>Earlier snapshot<select id="from"></select></label>
 <label>Later snapshot<select id="to"></select></label>
 </div>
+<div class="quick-answer"><p id="exchange-answer" role="status"></p><a href="#networks">Network list ↓</a></div>
 <div class="range-tools">
  <button type="button" id="recent" disabled>Last two listings</button>
  <button type="button" id="annual" disabled>≈ 1 year</button>
@@ -112,6 +124,10 @@
 <div id="exchange-plot"></div>
 <small>Ottawa includes Ottawa–Gatineau listings. Map boundaries from Natural Earth.</small>
 </details>
+<div class="leaders" hidden>
+ <div class="barhead"><h2 id="ranking">Top exchanges by listed networks</h2><p id="rank-date"></p></div>
+ <div id="leaders"></div>
+</div>
 </section>
 <div class="sections" aria-label="Jump to results" role="navigation">
  <a href="#title">Changes</a>

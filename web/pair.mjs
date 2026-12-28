@@ -1,5 +1,4 @@
 import {get, node, link, initial, archiveUrl} from './ui.mjs?v=localdates';
-import {directory} from './network-model.mjs?v=fees2';
 import {shortName} from './exchange-names.mjs';
 import {pairHistory} from './pair-model.mjs';
 
@@ -9,9 +8,9 @@ const examples = [
   ['A library and a university', 27623, 239],
 ];
 
-export function pairPanel(editions) {
+export function pairPanel(editions, networksByAsn) {
   const panel = get('together');
-  const entries = directory(editions).sort((a,b) => a.name.localeCompare(b.name, 'en-CA'));
+  const entries = networksByAsn.slice().sort((a,b) => a.name.localeCompare(b.name, 'en-CA'));
   const networks = new Map(entries.map(n => [n.asn, n.name]));
   if (entries.length < 2) return;
   const dates = [...editions.keys()];

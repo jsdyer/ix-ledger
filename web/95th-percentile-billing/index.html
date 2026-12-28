@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#080922">
 <link rel="icon" href="../exchange.svg">
 <link rel="stylesheet" href="../exchange.css">
-<link rel="stylesheet" href="../exchange-guides.css">
+<link rel="stylesheet" href="../exchange-guides.css?v=find1">
 <link rel="stylesheet" href="burst.css?v=2">
 <script type="module" src="burst.mjs?v=2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -24,7 +24,7 @@
 <div class="intro">
 <p class="kicker">Traffic simulator · TorIX · 2026</p>
 <h1>95th percentile billing</h1>
-<p>Set aside the busiest 5% of traffic readings. <strong>The fastest reading left is the speed that counts.</strong> Try two spikes, then see how five minutes can change the annual fee.</p>
+<p>Set aside the busiest 5% of traffic readings. <strong>The fastest reading left is the speed that counts.</strong></p>
 <small data-coolcode-commitments>Free to use. No account or ads. Calculations stay in this tab.</small>
 </div>
 </div>
@@ -35,12 +35,12 @@
 <main class="wrap">
 <section id="twenty">
 <p class="kicker">20 readings · One set aside</p>
-<h2>What happens when traffic spikes twice?</h2>
+<h2>Try a traffic spike</h2>
 <div class="lesson-grid">
 <div>
-<p>Each bar shows a speed in gigabits per second (Gbps), fastest first. With 20 readings, 5% is one bar. Cross out the first and read the second.</p>
 <div class="buttons" id="lesson-buttons" hidden><button data-spikes="1">One spike</button><button data-spikes="2">Add a second spike</button></div>
 <p id="lesson" role="status">One reading hits 6 Gbps. The other 19 are 0.6 Gbps. After the fastest drops out, the speed that counts is 0.6 Gbps.</p>
+<p>Bars show gigabits per second (Gbps), fastest first. With 20 readings, only the first drops out.</p>
 <noscript>With two spikes, only one drops out and the other sets the speed at 6 Gbps. Enable JavaScript to try a full month.</noscript>
 <a href="#demo" class="interactive" hidden>Try a full month ↓</a>
 </div>

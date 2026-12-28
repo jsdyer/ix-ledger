@@ -2,6 +2,13 @@
 
 [Explore the evolution of Canadian internet exchanges](https://coolcode.ca/ix-ledger/)
 
+Search by network, ASN, exchange or city. Try Microsoft, AS8075, TorIX or Montréal.
+Matches show counts from the latest Canadian PeeringDB snapshot or a last-seen
+date for an older listing. Older results open on that last date. Press Enter to open the first record or Escape to
+clear the search. The home lookup runs locally. Opening a result navigates to
+the existing record URL with the selected ASN or exchange ID and, if needed, a snapshot date. The separate
+network map and exchange filters still put their selections in shareable URLs.
+
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
