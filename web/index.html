@@ -22,7 +22,9 @@
 <link rel="stylesheet" href="./books.css?v=operator">
 <link rel="stylesheet" href="./pair.css">
 <link rel="stylesheet" href="./lookup.css">
-<script type="module" src="./app.mjs?v=find1"></script>
+<link rel="stylesheet" href="./ports.css">
+<script type="module" src="./ports.mjs"></script>
+<script type="module" src="./app.mjs?v=ports"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -30,12 +32,14 @@
 <a class="skip" href="#main">Skip to results</a>
 <header>
 <div class="rack">
+ <div class="line-wrap">
  <div class="hero">
   <div class="brand"><h1>{{TITLE}}</h1><span class="signal"><i aria-hidden="true"></i>Canadian internet exchanges</span>
    <details class="guide-menu">
     <summary>Guides</summary>
     <nav class="guides" aria-label="Tools and guides">
      <a class="hub" href="https://coolcode.ca/">← CoolCode.ca</a>
+     <a id="line-home" href="./?line=24-35998#port-story" hidden>Speed chart</a>
      <a id="op-nav" href="?books=2026#nonprofits">Compare non-profits</a>
      <a href="./port-fees/">Port fees</a>
      <a href="./95th-percentile-billing/">95th percentile billing</a>
@@ -57,6 +61,8 @@
    <a id="network-mode" href="?network=Akamai#network"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m-7 4v-4h14v4"/></svg>Networks</a>
    <a id="canix-mode" href="?view=canix#canix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a9 9 0 1 1 1 7M12 7v5l4 2"/></svg>CANIX history</a>
   </nav>
+ </div>
+ {{PORT_STORIES}}
  </div>
 </div>
 </header>
@@ -81,7 +87,7 @@
 </section>
 <div id="exchange-view">
 <details id="together" hidden>
-<summary>Which exchanges list both networks?</summary>
+<summary>Which exchanges list both<span> networks</span>?</summary>
 <div class="pair-layout">
  <div>
   <div class="pair-fields">
@@ -326,6 +332,7 @@
 </section>
 <section class="panel">
 <h2 id="networks" tabindex="-1">Network changes</h2>
+<p id="network-context"></p>
 <div class="filters">
 <label>Show<select id="change">
 <option value="all">All recorded networks</option>
@@ -334,13 +341,13 @@
 <option value="changed">Listed connection changed</option>
 <option value="same">Same listed connection</option>
 </select></label>
-<label>Not listed at this other exchange on the later date<select id="outside"></select></label>
+<label><span id="outside-label">Exclude networks listed here on the later date</span><select id="outside"></select></label>
 <label>Network name or ASN<input type="search" id="query" placeholder="Try AS852"></label>
 </div>
-<p class="fine" id="absence-context">A missing listing does not mean a network ought to connect there. Geography, transport and colocation costs, peering policy and incomplete directory records can all affect participation.</p>
 <button id="reset" type="button" hidden>Clear network filters</button>
 <p id="matches" aria-live="polite"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="Matching networks and listed interfaces"><table role="table" id="records"></table></div>
+<p class="fine" id="absence-context">A missing listing does not mean a network ought to connect there. Geography, transport and colocation costs, peering policy and incomplete directory records can all affect participation.</p>
 <p><button type="button" id="export" disabled>Download this comparison (.csv)</button></p>
 </section>
 <details id="fee-panel" hidden>

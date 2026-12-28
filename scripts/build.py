@@ -101,9 +101,6 @@ def build(root=ROOT):
             day = date.fromisoformat(status[key])
             page = page.replace("{{" + key.upper() + "}}", day.isoformat())
             page = page.replace("{{" + key.upper() + "_LABEL}}", f"{day:%B} {day.day}, {day.year}")
-        if re.search(r"\{\{[A-Z_]+\}\}", page):
-            raise ValueError("Unresolved template placeholder in web/index.html")
-        index.write_text(page, encoding="utf-8")
         # Fetch the whole comparison in one request, keeping the dated downloads public.
         editions = {day: json.loads((stage / "data" / f"{date.fromisoformat(day)}.json").read_text(encoding="utf-8"))
                     for day in status["dates"]}
@@ -112,6 +109,12 @@ def build(root=ROOT):
         (stage / "data/membership-history.json").write_text(
             json.dumps(membership_history(status, editions), separators=(",", ":")) + "\n",
             encoding="utf-8")
+        from port_stories import stories
+        cases = json.loads((stage / "port-stories.json").read_text(encoding="utf-8"))
+        page = page.replace("{{PORT_STORIES}}", stories(cases, editions))
+        if re.search(r"\{\{[A-Z_]+\}\}", page):
+            raise ValueError("Unresolved template placeholder in web/index.html")
+        index.write_text(page, encoding="utf-8")
         (stage / "data/editions.json").write_text(
             json.dumps(dict(status, editions=editions), ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")

@@ -17,7 +17,7 @@ import {showMemberHistory} from './member-history.mjs';
 import {traffic} from './traffic.mjs?v=localdates';
 import {node,get,options,archiveUrl,data,fmt,table,link,csv,initial,share,failure} from './ui.mjs?v=localdates';
 import {compare,usable} from './model.mjs?v=flow1';
-import {drawComparison,networkFields} from './visual.mjs?v=network1';
+import {drawComparison,networkFields} from './visual.mjs?v=network2';
 const ids=['exchange','from','to','change','outside','query','peer'];
 let editions=new Map(),dates=[],visible=[],updateSeries,updateMap,drawOverlap,drawContinuity;
 const names={added:'Appeared',removed:'Disappeared',changed:'Connection changed',same:'Same listed connection',unknown:'Baseline unavailable'};
@@ -91,7 +91,7 @@ function render(cause){
  }
  const rows=compare(a,b);
  drawComparison(a,b,from,to,rows,get('change').value,names);
- traffic(key,from,to,a,b,rows,editions,(left,right)=>{
+ const trafficReady=traffic(key,from,to,a,b,rows,editions,(left,right)=>{
   get('from').value=left;get('to').value=right;render('dates');
  });
  const available=dates.filter(d=>editions.get(d).has(key));
@@ -115,12 +115,23 @@ function render(cause){
 
  visible=usable(rows,get('change').value,get('query').value,other);
  get('reset').hidden=get('change').value==='all'&&!other&&!get('query').value;
- get('matches').textContent=fmt(visible.length)+' matching networks'+(other?' listed here and absent from '+label(other)+' on '+to:'')+'. The small bars compare reported speeds on one scale across these rows. Filters leave the exchange totals above unchanged.';
- table('records',['Network','Change',from,to],networkFields(visible,from,to,names,a,b,key,priceTarget));
+ const single=from===to;
+ get('networks').textContent=single?'Network listings':'Network changes';
+ get('change').parentElement.hidden=single;
+ get('outside-label').textContent=single?'Exclude networks listed at':'Exclude networks listed here on the later date';
+ get('network-context').textContent=shortName(name)+' · '+from+(single?'':' to '+to);
+ if(single)get('network-context').append(' · ',link('PeeringDB snapshot',archiveUrl(from)));
+ get('matches').textContent=fmt(visible.length)+(visible.length===1?' matching network':' matching networks')+(other?' listed here and absent from '+label(other)+' on '+to:'')+'. '+(visible.length>1?'Bars compare listed speeds on one scale. ':'')+'Filters leave the exchange totals above unchanged.';
+ get('records').classList.toggle('single-day',single);
+ table('records',single?['Network','Listed speed']:['Network','Change',from,to],networkFields(visible,from,to,names,a,b,key,priceTarget));
  get('records').parentElement.scrollTop=0;
  get('jump').textContent='View matching networks ('+fmt(visible.length)+') ↓';
  get('export').disabled=!visible.length;
- get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',latest?link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key):link('Last archived exchange entry · '+last+' (large JSON file)',archiveUrl(last)),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));share([...ids,'cohort']);
+ get('sources').replaceChildren(link('Earlier PeeringDB snapshot',archiveUrl(from)),' · ',link('Later snapshot',archiveUrl(to)),' · ',latest?link('Exchange in PeeringDB','https://www.peeringdb.com/ix/'+key):link('Last archived exchange entry · '+last+' (large JSON file)',archiveUrl(last)),' · ',link('CAIDA archive documentation','https://www.caida.org/catalog/datasets/peeringdb/'));
+ // Keep the opening chart address stable while the directory loads. Its own
+ // copy button can still share the current exchange selection.
+ if(cause || get('port-story').hidden) share([...ids,'cohort']);
+ return trafficReady;
 }
 async function start(){
  const state=await data('editions');
@@ -152,6 +163,8 @@ async function start(){
  });
  get('share-exchange').onclick=async()=>{
   const url=new URL(location.href);
+  url.search='';
+  for(const id of [...ids,'cohort'])if(get(id).value)url.searchParams.set(id,get(id).value);
   url.hash='title';
   try{
    await navigator.clipboard.writeText(url.href);
@@ -195,8 +208,12 @@ async function start(){
   render('reset');
   get('networks').focus();
  };
- get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));render();
+ get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));
+ const ready=render();
  pairPanel(editions,networks);
+ // The asynchronous TorIX chart grows above these listings. Anchor only
+ // after its rows are in place so the chosen record stays in view.
+ if(location.hash==='#networks')await Promise.all([ready,document.fonts.ready]);
 }
 window.addEventListener('hashchange',()=>{
  const id=location.hash.slice(1);

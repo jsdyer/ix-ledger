@@ -12,6 +12,7 @@ network map and exchange filters still put their selections in shareable URLs.
 Choose an exchange and a pair of dated PeeringDB snapshots. See unique member ASNs, reported operational interface capacity, and additions, removals and changes. The table can show networks present at the selected exchange and absent from another one on the later date. Filters have shareable URLs and CSV downloads.
 
 <!-- coolcode:guide -->
+How does a school board turn up at an internet exchange? Peel District School Board’s Toronto listing goes from 10 to 20 to 40 Gbps across three dates. Select any bar to see the entry or choose Next to try CBC/Radio-Canada in Montréal. The directory records listed speeds and cannot measure classroom Wi-Fi or actual traffic.
 Try New Glasgow and Microsoft on December 21, 2026. They share one exchange listing in Toronto. Switch Microsoft to Eastlink and Halifax also appears. A listing cannot show which route a message took.
 Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Compare VANIX before and after the advertised Kelowna launch to see why the Vancouver directory cannot tell you how many networks joined in Kelowna.
 Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger.
@@ -22,6 +23,14 @@ Choose a Vancouver service under Port fees to compare its annual cost across thr
 Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
 Choose VANIX or TorIX and open the non-profit record below the exchange name. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus.
 <!-- /coolcode:guide -->
+
+## Listed connections over time
+
+The [opening chart](https://coolcode.ca/ix-ledger/?line=24-35998#port-story) follows the Peel District School Board network (AS35998) at TorIX (exchange 24). In the CAIDA UCSD [PeeringDB Dataset](https://www.caida.org/catalog/datasets/peeringdb/), its single interface was listed at 10 Gbps on November 1, 2018, 20 Gbps on November 1, 2020 and 40 Gbps on May 1, 2023 and December 21, 2026. A listed speed describes the connection at the exchange. These observations cannot establish exact dates of changes, hardware replacements, who exchanges traffic, traffic volume, routes or end-user speeds.
+
+Choose a network to compare four selected dates. Try [CBC/Radio-Canada](https://coolcode.ca/ix-ledger/?line=355-32563#port-story) to follow exchange 355 through a name change. Each bar opens the matching dated network record. Check the figures links each underlying Canadian extract and CAIDA dump. The network map covers the same dates from first to last.
+
+The build reads exchange IDs, network numbers and fixed observation dates from `web/port-stories.json` and looks up the actual labels and rates in the validated archive. The weekly refresh can extend the full directory without shifting these historical examples. For each selection check the exchange and ASN in the corresponding PeeringDB dump, joining ixlan to netixlan as in the collector. The build requires exactly one listed interface with a known positive rate for each date. It converts Mbps to Gbps by dividing by 1,000. Bars start at zero and share a maximum within each chart. The multiplier compares the last rate to the first.
 
 ## Non-profit records
 

@@ -205,6 +205,50 @@ def check_snapshots(page, base):
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
+def check_port_stories(page, base):
+    current = page.locator('#line-cases article:visible')
+    for width in (320, 390, 1280):
+        page.set_viewport_size(dict(width=width, height=844))
+        page.goto(base)
+        page.wait_for_selector('#records tbody tr')
+        assert current.locator('h2').inner_text() == 'Peel District School Board'
+        assert current.locator('.jack b').all_inner_texts() == ['10 Gbps','20 Gbps','40 Gbps','40 Gbps']
+        assert page.locator('#line-next').bounding_box()['y'] + 44 <= 800
+        assert page.locator('#ix-find').bounding_box()['y'] < page.locator('#port-story').bounding_box()['y'] or width > 850
+        if width < 850:
+            assert len(set(current.locator('.jack i').evaluate_all('els=>els.map(el=>el.getBoundingClientRect().bottom)'))) == 1
+        page.focus('#line-next')
+        page.keyboard.press('Enter')
+        assert 'CBC/Radio-Canada' in current.inner_text()
+        assert page.url.endswith('?line=355-32563#port-story')
+        page.select_option('#line-choice','639-16569')
+        page.reload()
+        page.wait_for_selector('#records tbody tr')
+        assert current.locator('h2').inner_text() == 'City of Calgary'
+        assert page.url.endswith('?line=639-16569#port-story')
+        current.locator('summary').click()
+        assert 'AS16569' in current.inner_text()
+        assert current.locator('li a').count() == 8
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.select_option('#line-choice','24-35998')
+        current.locator('.jack').nth(1).click()
+        page.wait_for_selector('#records tbody tr')
+        assert page.is_hidden('#port-story')
+        assert 'TorIX' in page.inner_text('#network-context')
+        assert '2020-11-01' in page.inner_text('#network-context')
+        assert page.locator('#records tbody tr').count() == 1
+        assert 'AS35998' in page.inner_text('#records')
+        assert page.locator('#records .speed strong').all_inner_texts() == ['20 Gbps']
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.wait_for_function('''() => {
+            const r = document.querySelector('#records .speed').getBoundingClientRect();
+            return r.top > 0 && r.bottom < 800;
+        }''')
+        page.select_option('#from','2018-11-01')
+        assert page.locator('#records .speed strong').all_inner_texts() == ['10 Gbps','20 Gbps']
+        assert page.is_visible('#change')
+
+
 def main():
     screenshots = ROOT / "browser-checks"
     screenshots.mkdir(exist_ok=True)
@@ -567,6 +611,7 @@ def main():
                     page.click('#pair-first button')
                     assert page.locator('#pair-grid .twin').count()>=1
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                check_port_stories(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")

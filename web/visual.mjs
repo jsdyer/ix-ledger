@@ -109,6 +109,7 @@ export function networkFields(rows,from,to,names,a,b,key,priceTarget){
    links.append(fees);
   }
   network.append(links);
+  if(from===to)return [network,speedCell(r.now,max,to,b)];
   const status=node('span',names[r.change],'status');
   status.dataset.kind=r.change;
   return [network,status,speedCell(r.old,max,from,a),speedCell(r.now,max,to,b)];
