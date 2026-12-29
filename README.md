@@ -3,6 +3,8 @@
 [Explore the evolution of Canadian internet exchanges](https://coolcode.ca/ix-ledger/)
 
 Search by network, ASN, exchange or city. Try Microsoft, AS8075, TorIX or Montréal.
+Search results distinguish exchange names and cities from individual network numbers. Clear the search to return to the opening chart. Exchange records show the network count on the selected date and the change from the earlier snapshot. A network record lists directory cities on the later date, including multiple exchanges in the same city only once.
+
 Matches show counts from the latest Canadian PeeringDB snapshot or a last-seen
 date for an older listing. Older results open on that last date. Press Enter to open the first record or Escape to
 clear the search. The home lookup runs locally. Opening a result navigates to

@@ -21,10 +21,10 @@
 <link rel="stylesheet" href="./console.css?v=kelowna">
 <link rel="stylesheet" href="./books.css?v=operator">
 <link rel="stylesheet" href="./pair.css">
-<link rel="stylesheet" href="./lookup.css">
+<link rel="stylesheet" href="./lookup.css?v=answers">
 <link rel="stylesheet" href="./ports.css">
 <script type="module" src="./ports.mjs"></script>
-<script type="module" src="./app.mjs?v=ports"></script>
+<script type="module" src="./app.mjs?v=answers"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/ix-ledger/">
 </head>
@@ -49,10 +49,11 @@
   </div>
   <form id="ix-form" role="search" hidden>
    <div class="quick-search">
-    <input type="search" id="ix-find" placeholder="Name, ASN or city" aria-label="Find a network, ASN, exchange or city" aria-controls="ix-hits" autocomplete="off" spellcheck="false">
+    <input type="search" id="ix-find" placeholder="Try VANIX, Rogers or a city" aria-label="Find a network, ASN, exchange or city" aria-controls="ix-hits" autocomplete="off" spellcheck="false">
     <button type="submit">Search</button>
    </div>
-   <div id="ix-count" role="status"></div>
+   <div class="lookup-status"><div id="ix-count" role="status"></div>
+    <button type="button" id="ix-clear" hidden>Clear</button></div>
    <div id="ix-hits"></div>
    <div id="ix-try" hidden>Try <a href="?network=AS8075#network">Microsoft</a> or <a href="?exchange=24#main">TorIX</a></div>
   </form>
@@ -112,12 +113,12 @@
 </div>
 </details>
 <section class="switchboard" aria-label="Choose an exchange and dates">
+<div class="quick-answer" id="exchange-summary"><div id="exchange-answer" role="status"></div><a href="#networks">Network list ↓</a></div>
 <div class="filters dates">
 <label>Internet exchange<select id="exchange"></select></label>
 <label>Earlier snapshot<select id="from"></select></label>
 <label>Later snapshot<select id="to"></select></label>
 </div>
-<div class="quick-answer"><p id="exchange-answer" role="status"></p><a href="#networks">Network list ↓</a></div>
 <div class="range-tools">
  <button type="button" id="recent" disabled>Last two listings</button>
  <button type="button" id="annual" disabled>≈ 1 year</button>

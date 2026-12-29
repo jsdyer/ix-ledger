@@ -128,6 +128,15 @@ def check_lookup(page, base):
         assert page.locator('#ix-hits a').first.evaluate('a=>a===document.activeElement')
         page.keyboard.press('Escape')
         assert page.input_value('#ix-find') == '' and page.is_hidden('#ix-hits a')
+        page.fill('#ix-find', 'VANIX')
+        first = page.locator('#ix-hits a').first
+        assert 'Vancouver' in first.locator('strong').inner_text()
+        assert 'Exchange' in first.locator('.hit-kind').inner_text()
+        assert first.bounding_box()['y'] + first.bounding_box()['height'] < 500
+        if width < 960:
+            assert page.is_hidden('#port-story')
+        page.click('#ix-clear')
+        assert page.is_visible('#port-story')
         page.fill('#ix-find', 'FVIXP')
         assert '&to=2023-11-01#main' in page.locator('#ix-hits a').first.get_attribute('href')
         page.fill('#ix-find', 'Microsoft')
@@ -135,12 +144,15 @@ def check_lookup(page, base):
         page.press('#ix-find', 'Enter')
         page.wait_for_selector('#net-answer')
         assert 'Microsoft' in page.inner_text('#net-answer')
+        assert page.locator('#net-answer').bounding_box()['y'] < page.locator('#net-from').bounding_box()['y']
+        assert page.locator('#net-answer small').inner_text()
         assert 'network=AS8075' in page.url and 'Microsoft' not in page.url
         page.goto(base)
         page.fill('#ix-find', 'TorIX')
         page.click('#ix-form button')
         page.wait_for_selector('#exchange-answer')
         assert 'TorIX' in page.inner_text('#exchange-answer')
+        assert page.locator('#exchange-answer').bounding_box()['y'] < page.locator('#exchange').bounding_box()['y']
         assert page.input_value('#exchange') == '24'
         page.select_option('#exchange', '863')
         assert 'VANIX' in page.inner_text('#exchange-answer')

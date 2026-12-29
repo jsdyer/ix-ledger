@@ -20,13 +20,20 @@ export function directory(editions){
  return [...entries.values()].sort((a,b)=>a.asn-b.asn);
 }
 
+// Names stay unchanged after directory() has assembled the snapshots.
+// Reuse the folded spellings across keystrokes and the example searches.
+const spellings=new WeakMap();
+function searchNames(entry){
+ if(!spellings.has(entry))spellings.set(entry,Array.from(entry.names,fold));
+ return spellings.get(entry);
+}
 export function matching(entries,query){
  const raw=fold(query.trim());
  const q=fold(aliases.get(raw)||raw);
  if(!q)return [];
  const numeric=q.match(/^(?:as(?:n)?\s*)?(\d+)$/);
  return entries.filter(item=>numeric?item.asn===Number(numeric[1]):
-  [...item.names].some(n=>fold(n).includes(q)||fold(n).includes(raw)));
+  searchNames(item).some(n=>n.includes(q)||(q!==raw&&n.includes(raw))));
 }
 
 export function presetSelection(items,preset){

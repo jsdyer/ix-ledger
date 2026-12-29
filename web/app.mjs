@@ -1,12 +1,12 @@
-import {setupLookup} from './lookup.mjs';
-import {directory} from './network-model.mjs?v=fees2';
+import {setupLookup} from './lookup.mjs?v=answers';
+import {directory} from './network-model.mjs?v=answers';
 import {pairPanel} from './pair.mjs?v=find1';
 import {operatorPanel} from './books-ui.mjs?v=operator';
 import {snapshotExplorer} from './scrubber.mjs';
 import {continuityPanel} from './continuity.mjs';
 import {cityFor,historyUrl} from './canix-history.mjs';
 import {overlapPanel} from './overlap.mjs';
-import {networkView} from './network.mjs?v=find1';
+import {networkView} from './network.mjs?v=answers';
 import {regionNote} from './region-note.mjs';
 import {label,shortName} from './exchange-names.mjs';
 import {exchangePicker} from './exchange-picker.mjs';
@@ -97,9 +97,13 @@ function render(cause){
  const available=dates.filter(d=>editions.get(d).has(key));
  const first=available[0],last=available.at(-1);
  const total=ix=>fmt(ix.members.length)+(ix.members.length===1?' network':' networks');
- get('exchange-answer').textContent=shortName(name)+' · '+(b ?
-  total(b)+' listed on '+to+(a&&from!==to?' ('+fmt(a.members.length)+' on '+from+')':'') :
-  'No listing on '+to+'. Last seen on '+last+'.');
+ const summary=get('exchange-answer');
+ summary.replaceChildren(node('strong',shortName(name)),node('span',b?
+  total(b)+' listed on '+to:'No listing on '+to+'. Last seen on '+last+'.'));
+ if(a&&b&&from!==to){
+  const delta=b.members.length-a.members.length;
+  summary.append(node('small',(delta?(delta>0?'Up ':'Down ')+fmt(Math.abs(delta))+' from ':'Unchanged from ')+total(a)+' on '+from));
+ }
  const latest=editions.get(dates.at(-1)).has(key);
  const aliases=[...new Set(available.map(d=>editions.get(d).get(key).name))].filter(n=>n!==name.name);
  get('exchange-note').textContent=(latest?'':'Historical listing. Last seen here on '+last+'. ')+
@@ -180,7 +184,7 @@ async function start(){
   const seen=dates.filter(d=>editions.get(d).has(x.id));
   const aliases=[...new Set(seen.map(d=>editions.get(d).get(x.id).name))].filter(n=>n!==x.name);
   const description=label(x)+(aliases.length?' · Also listed as '+aliases.join(', '):'');
-  return {name:x.name,id:x.id,description,last:seen.at(-1)};
+  return {name:x.name,title:shortName(x),id:x.id,description,last:seen.at(-1)};
  });
  const networks=directory(editions);
  setupLookup(networks,exchanges,latest,dates.at(-1));
@@ -209,8 +213,11 @@ async function start(){
   get('networks').focus();
  };
  get('export').onclick=()=>csv('ix-ledger-'+get('exchange').value,['ASN','Network','Change','Earlier snapshot','Earlier Mbps','Earlier interfaces without rate','Later snapshot','Later Mbps','Later interfaces without rate','Earlier interfaces','Later interfaces'],visible.map(r=>[r.asn,r.name,names[r.change],get('from').value,r.old?.[3],r.old?.[4],get('to').value,r.now?.[3],r.now?.[4],r.old?.[2],r.now?.[2]]));
+ const openRecord=location.hash==='#main'||(initial.has('exchange')&&!location.hash);
+ if(openRecord)get('exchange-summary').closest('.switchboard').after(get('together'));
  const ready=render();
  pairPanel(editions,networks);
+ if(openRecord)get('exchange-summary').scrollIntoView({block:'start'});
  // The asynchronous TorIX chart grows above these listings. Anchor only
  // after its rows are in place so the chosen record stays in view.
  if(location.hash==='#networks')await Promise.all([ready,document.fonts.ready]);

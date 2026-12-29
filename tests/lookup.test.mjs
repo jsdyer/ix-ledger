@@ -25,3 +25,11 @@ test('exchange lookup accepts aliases and unaccented city names', () => {
   assert.deepEqual(find('Formerix'), ['?exchange=77&to=2025-02-01#main']);
   assert.equal(find('EXAMPLE').length,3);
 });
+
+test('an exchange and a similarly named network keep distinct destinations and labels',()=>{
+ const x={name:'Example',id:82,title:'Example · Ottawa, ON',description:'Example · Ottawa, ON — Example Internet Exchange',last:'2026-01-01'};
+ const hits=lookup(networks,[x],'example','2026-01-01');
+ assert.equal(hits.find(hit=>hit.id===82).title,x.title);
+ assert.equal(hits.find(hit=>hit.id===82).href,'?exchange=82#main');
+ assert.equal(hits.find(hit=>hit.asn===100).href,'?network=AS100#network');
+});
