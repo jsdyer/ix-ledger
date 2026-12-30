@@ -283,9 +283,14 @@ def main():
                 assert page.is_hidden('#nonprofits')
                 page.locator('#operator summary').click()
                 assert 'Section 1.9' in page.inner_text('#op-body')
+                vanix_record = page.inner_text('#op-body')
+                assert all(s in vanix_record for s in ('October 1, 2020', 'December 29, 2026', 'no bylaws on file', '942382-6'))
+                assert page.locator('#op-body a[href*="By-Law-1A"][href$="#page=1"]').count() == 1
                 assert page.locator('#op-body a[href="#cira"]').count()==1
                 page.select_option('#exchange','24')
                 assert 'two-year terms' in page.text_content('#op-body')
+                torix_record = page.text_content('#op-body')
+                assert all(s in torix_record for s in ('938891-5', 'soliciting', 'filed December 17', 'December 29, 2026', 'not yet due'))
                 assert 'VANIX' not in page.text_content('#op-body')
                 assert 'CIRA' not in page.text_content('#op-body')
                 page.select_option('#exchange','1169')
@@ -295,6 +300,8 @@ def main():
                 page.locator('#op-nav').click()
                 page.locator('#np-years').wait_for()
                 assert "876,607" in page.inner_text("#np-ledger")
+                assert 'no bylaws on file' in page.inner_text('#nonprofits article[data-exchange="863"]')
+                assert 'not yet due' in page.inner_text('#nonprofits article[data-exchange="24"]')
                 page.locator("#np-years button").first.click()
                 assert "10,743,393" in page.inner_text("#np-ledger")
                 assert page.get_attribute("#np-link","href")=="?books=2025#nonprofits"

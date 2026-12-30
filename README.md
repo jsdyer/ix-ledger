@@ -23,7 +23,7 @@ Start with 20 readings and add a second spike. Then move a simulated traffic bur
 Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing.
 Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately.
 Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list.
-Choose VANIX or TorIX and open the non-profit record below the exchange name. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus.
+Choose VANIX or TorIX and open the non-profit record below the exchange name. Compare the bylaw VANIX publishes with the federal filing record, then check when TorIX first reported soliciting status. Follow the VANIX grant link to see why CIRA’s program expenses cannot give the Okanagan award amount. Compare non-profits opens all three records. Switch CIRA to 2025 to see how the gain on the sale of Fury affected its surplus.
 <!-- /coolcode:guide -->
 
 ## Listed connections over time
@@ -37,6 +37,8 @@ The build reads exchange IDs, network numbers and fixed observation dates from `
 ## Non-profit records
 
 [Vancouver member access](https://coolcode.ca/ix-ledger/?exchange=863#operator) · [Toronto governance and pricing](https://coolcode.ca/ix-ledger/?exchange=24#operator) · [Compare the public evidence](https://coolcode.ca/ix-ledger/?books=2025#nonprofits). The reviewed sources as of December 23, 2026 are VANIX bylaw 1.9 and its October 2025 meeting deck, TorIX’s organization and price pages, and [CIRA’s audited 2026 accounts](https://www.cira.ca/uploads/2026/08/Canadian-Internet-Registration-Authority-signed-fs26.pdf#page=6), printed page 4 and note 1. Only the last of these sources provides comparable organization-wide totals. Member rights and publicly posted documents differ. No inference about charity registration, compliance, grant spending or the availability of additional records follows.
+
+Corporations Canada clarified both filing records in correspondence on December 29, 2026. Vancouver Internet Exchange (942382-6) had no bylaws on file, even though it publishes [General By-law 1A](https://vanix.ca/wp-content/uploads/2025/05/VANIX-By-Law-1A-Approved-and-Confirmed-2020-10-01-1.pdf#page=1). Toronto Internet Exchange Community (938891-5) first identified itself as soliciting on its 2026 annual return filed December 17. Its financial statements were not yet due as of the reply. Keep these findings dated and separate from the public document index. An absent entry alone cannot establish a missing filing.
 
 For a new annual report, transcribe both comparative columns into web/books.mjs. Preserve the dated links, labels and accessible summary in web/index.html. Review any restatement or sale separately. Update the year choices, default year, text and arithmetic tests. The bars share a common maximum. The snapshots and pricing workflows never overwrite this reviewed reference.
 
