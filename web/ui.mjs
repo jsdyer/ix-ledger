@@ -28,6 +28,7 @@ export function share(ids){
  if(['#nonprofits','#cira'].includes(hash))q.set('books',get('np-years').querySelector('[aria-pressed=true]').dataset.year);
  const priceAsn=new URLSearchParams(location.search).get('priceAsn');
  if(priceAsn&&['#pricing','#vanix-pricing','#extra-pricing'].includes(hash))q.set('priceAsn',priceAsn);
+ if(hash==='#vanix-pricing'&&get('vanix-year'))q.set('vanixYear',get('vanix-year').value);
  if(hash==='#ratios'){
   const current=new URLSearchParams(location.search);
   for(const key of ['snapshot','half','sameDay'])if(current.has(key))q.set(key,current.get(key));

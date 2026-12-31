@@ -1,7 +1,7 @@
-import {node,get,link,fmt,options,archiveUrl,initial} from './ui.mjs?v=overlap';
+import {node,get,link,fmt,options,archiveUrl,initial} from './ui.mjs?v=vanix27';
 import {overlap} from './overlap-model.mjs';
 import {label} from './exchange-names.mjs';
-import {hasSchedule} from './pricing.mjs?v=fees2';
+import {hasSchedule} from './pricing.mjs?v=vanix27';
 
 const feesFor=id=>id===24?'pricing':id===863?'vanix-pricing':'extra-pricing';
 

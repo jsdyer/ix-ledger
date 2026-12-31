@@ -1,10 +1,10 @@
-import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=traffic3';
+import {archiveUrl,csv,fmt,get,link,node,options} from './ui.mjs?v=vanix27';
 import {directory,matching,presetSelection,footprint,totals,columns,exportRows,spread,cityPicks} from './network-model.mjs?v=answers';
 import {regionNote} from './region-note.mjs';
 import {cityPlot} from './city-plot.mjs';
 import {label as exchangeLabel} from './exchange-names.mjs';
 import {cities} from './network-map.mjs';
-import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=fees2';
+import {networkPricing,networkSubtotal,hasSchedule,scheduleLabel} from './pricing.mjs?v=vanix27';
 import {spectrumContext} from './spectrum.mjs?v=2';
 
 import {featured,groups,aliases} from './network-presets.mjs?v=fees2';

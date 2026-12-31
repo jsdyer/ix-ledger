@@ -62,7 +62,7 @@ export function subtotal(rows,card,checks,vanixExamples,extraSchedules={},extraE
    const plans=key==='torix'?examples(card,member).map(o=>{
     const q=quote(o);
     return {label:packageName(o),annual:q.annual,install:q.setup};
-   }):extra?extraExamples(id,member):vanixExamples(member);
+   }):extra?extraExamples(id,member):vanixExamples(member,2026);
    if(!plans.length||!plans.every(p=>Number.isFinite(p.annual)&&(p.annual>0||(key==='yycix'&&p.annual===0))&&Number.isFinite(p.install)&&p.install>=0)){
     skipped.push({...item,reason:'no matching service example'});
     continue;

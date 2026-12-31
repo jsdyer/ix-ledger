@@ -600,7 +600,7 @@ def main():
                 assert 'Speed unknown' in page.inner_text('#pricing .member-history')
                 page.select_option('#exchange','863')
                 assert page.is_hidden('#pricing') and page.is_visible('#vanix-pricing')
-                assert '$19,500' in page.inner_text('#vanix-pricing')
+                assert '$18,000' in page.inner_text('#vanix-pricing')
                 page.locator('#records a[aria-label="Map AS20940 across Canada"]').click()
                 page.wait_for_selector('#net-search')
                 assert page.input_value('#net-search')=='AS20940'
@@ -630,12 +630,45 @@ def main():
                     page.click('#pair-first button')
                     assert page.locator('#pair-grid .twin').count()>=1
                     assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                check_vanix_rates(page,base)
                 check_port_stories(page,base)
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: source-backed interaction, CSV and mobile layout")
         finally:
             server.shutdown()
+
+
+def check_vanix_rates(page,base):
+    for width in (320,390,1280):
+        page.set_viewport_size(dict(width=width,height=844))
+        page.goto(base+'?exchange=863&priceAsn=271&from=2026-11-18&to=2026-12-07#vanix-pricing')
+        page.wait_for_selector('#vanix-year')
+        assert page.input_value('#vanix-year')=='2027'
+        assert page.input_value('#vanix-asn')=='271'
+        assert 'same location' in page.inner_text('#vanix-pricing')
+        assert all(v in page.inner_text('#vanix-comparison') for v in ('$18,000','$24,000','$6,000','$22,000'))
+        page.select_option('#vanix-year','2026')
+        assert '$19,500' in page.inner_text('#vanix-comparison')
+        assert 'vanixYear=2026' in page.url
+        page.reload()
+        assert page.input_value('#vanix-year')=='2026'
+        page.select_option('#vanix-service',label='25 Gbps port')
+        trend=page.inner_text('#vanix-trend')
+        assert trend.count('Unlisted')==3 and '$3,000' in trend and '$500' in trend
+        assert 'NaN' not in trend and 'Infinity' not in trend
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.goto(base+'port-fees/#history')
+        page.wait_for_selector('#service option',state='attached')
+        assert '$19,500' in page.inner_text('#bars') and '$18,000' in page.inner_text('#bars')
+        page.select_option('#service',label='25 Gbps port')
+        page.reload()
+        assert page.input_value('#service')=='25 Gbps port'
+        assert page.inner_text('#bars').count('Unlisted')==3
+        assert '$500' in page.inner_text('#bars')
+        page.select_option('#service',label='4 Gbps on a 10 Gbps port')
+        assert 'Last listed in 2024–25' in page.inner_text('#bars')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 
 def bursts(page,base):

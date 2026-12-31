@@ -1,11 +1,11 @@
-import { services } from "./vanix-fees.mjs";
+import { services, periods } from "./vanix-fees.mjs?v=vanix27";
 import { money } from "./fee-table.mjs";
 
 export const rates = services.map(
-  ([label, speed, ports, install, current, middle, first]) => ({
+  ([label, speed, ports, install, ...annual]) => ({
     label,
     install,
-    annual: [first, middle, current],
+    annual: annual.reverse(),
   }),
 );
 export function change(values) {
@@ -28,16 +28,16 @@ if (typeof document !== "undefined") {
     view = document.querySelector("#bars");
   for (const r of rates) pick.add(new Option(r.label, r.label));
   pick.value = new URL(location.href).searchParams.get("service");
-  if (!pick.value) pick.value = "10 Gbps port";
+  if (!pick.value) pick.value = "2 × 100 Gbps bundle";
   function draw() {
     const r = rates[pick.selectedIndex],
-      max = Math.max(...r.annual);
+      max = Math.max(...r.annual.filter(Number.isFinite));
     view.replaceChildren();
     r.annual.forEach((v, i) => {
       const line = document.createElement("p"),
         bar = document.createElement("span");
       line.textContent =
-        ["2022–23", "2024–25", "2026"][i] +
+        periods.at(-1 - i) +
         "   ·   " +
         (v === null ? "Unlisted" : money(v) + " per year");
       if (v !== null) {
@@ -52,9 +52,9 @@ if (typeof document !== "undefined") {
     const note = document.createElement("p");
     note.textContent =
       change(r.annual) +
-      ". A new installation in the latest schedule adds " +
-      money(r.install) +
-      " once.";
+      (r.annual.at(-1) === null
+        ? ". Last listed in " + periods.find((_,i) => r.annual.at(-1-i) !== null) + " with a " + money(r.install) + " installation fee."
+        : ". A new installation in 2027 adds " + money(r.install) + " once.");
     view.append(note);
   }
   pick.onchange = () => {

@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../exchange.css">
 <link rel="stylesheet" href="../exchange-guides.css?v=find1">
 <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
-<script type="module" src="../fee-history.mjs"></script>
+<script type="module" src="../fee-history.mjs?v=vanix27"></script>
 </head>
 <body>
 <a class="skip" href="#toronto">Skip to the fee table</a>
@@ -17,7 +17,7 @@
 <div class="wrap">
 <nav aria-label="IX Ledger"><a href="../"><img src="../exchange.svg" width="30" height="30" alt="">IX Ledger</a><a href="../?network=Meta#network">Map Meta’s network →</a></nav>
 <div class="intro">
-<p class="kicker">Port fees · Canada · 2026</p>
+<p class="kicker">Port fees · Canada · 2026–27</p>
 <h1>What would Meta’s TorIX ports cost?</h1>
 <p><strong>$106,500 CAD in year one</strong> at public rates for three 400 Gbps ports, including setup. Public listings don’t show what Meta paid.</p>
 <small data-coolcode-commitments>Free to compare. No account or ads.</small>
@@ -46,7 +46,7 @@
 <p class="sources"><a href="https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json">CAIDA’s dated PeeringDB file (large JSON)</a> · <a href="https://www.peeringdb.com/ix/24">TorIX directory</a></p>
 </section>
 <section id="compare">
-<p class="kicker">New service · Five exchanges</p>
+<p class="kicker">2026 comparison · Five exchanges</p>
 <h2>What does a new 10 Gbps connection cost?</h2>
 <p>Compare one full year of required fees plus installation. Winnipeg charges by membership. Ask your facility about extra charges for reaching the exchange. Equipment and tax are also separate.</p>
 <div class="fee-table-wrap"><table class="fee-table">
@@ -62,17 +62,19 @@
 <p class="sources">Fee schedules reviewed <time datetime="2026-12-06">6 December 2026</time>. Choose an exchange name to see its published schedule.</p>
 </section>
 <section id="history">
-<p class="kicker">Vancouver · VANIX</p>
-<h2>What happened to Vancouver port prices?</h2>
-<p>The annual price of a 10 Gbps port halved across three <a href="https://vanix.ca/fee-schedule/">VANIX schedules</a>. Choose another service to see how its price changed.</p>
+<p class="kicker">Vancouver · VANIX · Effective 1 January 2027</p>
+<h2>Can two sites share one VANIX rate?</h2>
+<p><strong>Yes. Two 100 Gbps ports on one service cost $18,000 a year in 2027.</strong> One port can be at each of two locations, with independent addresses. Two separate services cost $24,000 a year. Either setup costs $4,000 to install new. Link aggregation (LACP) requires both ports to be at the same location.</p>
+<p>VANIX also added a <a href="?service=25+Gbps+port#history">25 Gbps port</a> for $3,000 a year plus $500 to install. Compare that with two 10 Gbps ports for the same annual price and $1,000 to install.</p>
+<p class="sources"><a href="https://vanix.ca/fee-schedule/">VANIX fee schedules</a> reviewed <time datetime="2026-12-31">31 December 2026</time>. <a href="../?exchange=863&amp;priceAsn=271&amp;vanixYear=2027&amp;from=2026-11-18&amp;to=2026-12-07#vanix-pricing">Try the 200 Gbps example →</a></p>
 <div class="history-grid">
 <div>
 <label for="service">Vancouver service</label>
 <select id="service"></select>
 <p class="aside">Annual fees in CAD. Bars start at zero and scale to the highest listed price for the selected service. An unlisted price is unknown.</p>
-<a href="../data/vanix-history.json" download>Download nine price histories (JSON)</a>
+<a href="../data/vanix-history.json" download>Download all price histories (JSON)</a>
 </div>
-<div id="bars" aria-live="polite">A 10 Gbps port cost $3,000 a year in 2022–23, $2,000 in 2024–25 and $1,500 in 2026.</div>
+<div id="bars" aria-live="polite">The two-port 100 Gbps service cost $22,500 in 2024–25, $19,500 in 2026 and $18,000 in 2027.</div>
 </div>
 </section>
 <aside class="next"><div><p class="kicker">Traffic simulator</p><h2>Can five more minutes change the price?</h2></div>

@@ -1,6 +1,6 @@
-import {node,get,fmt,link,data,initial} from './ui.mjs?v=traffic3';
-import {examples,quote,packageName,subtotal} from './pricing-model.mjs?v=fees2';
-import {vanixPricing,examples as vanixExamples} from './vanix-fees.mjs?v=fees2';
+import {node,get,fmt,link,data,initial} from './ui.mjs?v=vanix27';
+import {examples,quote,packageName,subtotal} from './pricing-model.mjs?v=vanix27';
+import {vanixPricing,examples as vanixExamples} from './vanix-fees.mjs?v=vanix27';
 
 import {extraSchedules,extraExamples,extraNetworkPricing} from './extra-fees.mjs?v=fees2';
 export const hasSchedule=id=>[24,863].includes(Number(id))||Object.hasOwn(extraSchedules,id);
@@ -209,6 +209,11 @@ export function networkSubtotal(rows,to){
     node('p',(skipped.length?'Partial subtotal':'Example subtotal')+' for '+priced.length+' of '+count+' selected network listings on '+date(to)+'.'));
    box.append(summary,node('p',excluded),
     node('p','Backup and optional contributions are extra. A $0 annual port charge can still involve a setup payment. Each row matches total speed and may use different equipment from the actual connection.'));
+   if(priced.some(r=>r.id===863)){
+    const note=node('p','This subtotal uses 2026 rates across all exchanges. The individual VANIX listing below uses the 2027 schedule. ','fine');
+    note.append(link('Compare Vancouver rates by year','./port-fees/#history'));
+    box.append(note);
+   }
    const lines=[];
    for(const r of priced){
     const label=node('span',listing(r)),credit=node('small');
